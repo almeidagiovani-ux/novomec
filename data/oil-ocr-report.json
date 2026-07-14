@@ -1,0 +1,637 @@
+{
+  "valvoline2025": {
+    "source": "Valvoline-Tabela-de-Veiculos-Leves-2025-Digital.pdf",
+    "tablesDetected": 41,
+    "brandsDetected": [
+      "AUDI",
+      "BMW",
+      "CHERY",
+      "CHEVROLET",
+      "CITROEN",
+      "DODGE",
+      "FERRARI",
+      "FIAT",
+      "FORD",
+      "GAC",
+      "HONDA",
+      "HYUNDAI",
+      "JAC",
+      "JAGUAR",
+      "JEEP",
+      "KIA MOTORS",
+      "LAND ROVER",
+      "LEXUS",
+      "LIFAN",
+      "MCLAREN",
+      "MERCEDES-BENZ",
+      "MINI",
+      "MITSUBISHI",
+      "NISSAN",
+      "PEUGEOT",
+      "PORSCHE",
+      "RAM",
+      "RENAULT",
+      "SMART",
+      "SUBARU",
+      "SUZUKI",
+      "TOYOTA",
+      "TROLLER",
+      "VOLKSWAGEN",
+      "VOLVO"
+    ],
+    "brandCounts": {
+      "AUDI": 53,
+      "BMW": 65,
+      "CHERY": 7,
+      "CHEVROLET": 46,
+      "CITROEN": 18,
+      "DODGE": 3,
+      "FIAT": 39,
+      "FORD": 31,
+      "FERRARI": 11,
+      "HONDA": 22,
+      "HYUNDAI": 18,
+      "JAC": 5,
+      "GAC": 9,
+      "JAGUAR": 27,
+      "JEEP": 16,
+      "KIA MOTORS": 23,
+      "LAND ROVER": 33,
+      "LEXUS": 17,
+      "LIFAN": 3,
+      "MCLAREN": 1,
+      "MERCEDES-BENZ": 92,
+      "MINI": 29,
+      "MITSUBISHI": 25,
+      "NISSAN": 21,
+      "PEUGEOT": 19,
+      "PORSCHE": 114,
+      "RAM": 4,
+      "RENAULT": 5,
+      "SMART": 2,
+      "SUBARU": 12,
+      "SUZUKI": 10,
+      "TOYOTA": 36,
+      "TROLLER": 2,
+      "VOLKSWAGEN": 20,
+      "VOLVO": 60
+    },
+    "rows": 898,
+    "medianConfidence": 0.9213,
+    "lowConfidenceRows": 8,
+    "legacyAgreement": {
+      "comparable": 399,
+      "agreements": 257,
+      "rate": 0.6441
+    },
+    "tables": [
+      {
+        "bbox": [
+          63,
+          881,
+          739,
+          1502
+        ],
+        "rows": 53,
+        "rejected": 0,
+        "brand": "AUDI"
+      },
+      {
+        "bbox": [
+          63,
+          2422,
+          739,
+          1840
+        ],
+        "rows": 65,
+        "rejected": 0,
+        "brand": "BMW"
+      },
+      {
+        "bbox": [
+          63,
+          4292,
+          739,
+          317
+        ],
+        "rows": 7,
+        "rejected": 0,
+        "brand": "CHERY"
+      },
+      {
+        "bbox": [
+          840,
+          885,
+          740,
+          304
+        ],
+        "error": "marca_nao_identificada",
+        "brand": null
+      },
+      {
+        "bbox": [
+          840,
+          1228,
+          740,
+          1319
+        ],
+        "rows": 46,
+        "rejected": 0,
+        "brand": "CHEVROLET"
+      },
+      {
+        "bbox": [
+          840,
+          2586,
+          740,
+          584
+        ],
+        "rows": 18,
+        "rejected": 0,
+        "brand": "CITROEN"
+      },
+      {
+        "bbox": [
+          840,
+          3209,
+          740,
+          190
+        ],
+        "rows": 3,
+        "rejected": 0,
+        "brand": "DODGE"
+      },
+      {
+        "bbox": [
+          840,
+          3438,
+          740,
+          1172
+        ],
+        "rows": 39,
+        "rejected": 0,
+        "brand": "FIAT"
+      },
+      {
+        "bbox": [
+          1618,
+          889,
+          739,
+          641
+        ],
+        "error": "marca_nao_identificada",
+        "brand": null
+      },
+      {
+        "bbox": [
+          1618,
+          1569,
+          739,
+          951
+        ],
+        "rows": 31,
+        "rejected": 1,
+        "brand": "FORD"
+      },
+      {
+        "bbox": [
+          1618,
+          2559,
+          739,
+          401
+        ],
+        "rows": 11,
+        "rejected": 0,
+        "brand": "FERRARI"
+      },
+      {
+        "bbox": [
+          1618,
+          2998,
+          739,
+          690
+        ],
+        "rows": 22,
+        "rejected": 0,
+        "brand": "HONDA"
+      },
+      {
+        "bbox": [
+          1618,
+          3726,
+          739,
+          585
+        ],
+        "rows": 18,
+        "rejected": 0,
+        "brand": "HYUNDAI"
+      },
+      {
+        "bbox": [
+          1618,
+          4345,
+          739,
+          268
+        ],
+        "rows": 5,
+        "rejected": 0,
+        "brand": "JAC"
+      },
+      {
+        "bbox": [
+          2396,
+          887,
+          739,
+          310
+        ],
+        "rows": 9,
+        "rejected": 0,
+        "brand": "GAC"
+      },
+      {
+        "bbox": [
+          2396,
+          1236,
+          739,
+          902
+        ],
+        "rows": 28,
+        "rejected": 0,
+        "brand": "JAGUAR"
+      },
+      {
+        "bbox": [
+          2396,
+          2177,
+          739,
+          548
+        ],
+        "rows": 16,
+        "rejected": 0,
+        "brand": "JEEP"
+      },
+      {
+        "bbox": [
+          2396,
+          2764,
+          739,
+          776
+        ],
+        "rows": 24,
+        "rejected": 0,
+        "brand": "KIA MOTORS"
+      },
+      {
+        "bbox": [
+          2396,
+          3578,
+          739,
+          1040
+        ],
+        "rows": 33,
+        "rejected": 0,
+        "brand": "LAND ROVER"
+      },
+      {
+        "bbox": [
+          3174,
+          881,
+          739,
+          558
+        ],
+        "rows": 17,
+        "rejected": 0,
+        "brand": "LEXUS"
+      },
+      {
+        "bbox": [
+          3174,
+          1477,
+          739,
+          191
+        ],
+        "rows": 3,
+        "rejected": 0,
+        "brand": "LIFAN"
+      },
+      {
+        "bbox": [
+          3174,
+          1707,
+          739,
+          138
+        ],
+        "rows": 1,
+        "rejected": 0,
+        "brand": "MCLAREN"
+      },
+      {
+        "bbox": [
+          3174,
+          1884,
+          739,
+          2724
+        ],
+        "rows": 92,
+        "rejected": 0,
+        "brand": "MERCEDES-BENZ"
+      },
+      {
+        "bbox": [
+          3952,
+          889,
+          739,
+          660
+        ],
+        "error": "marca_nao_identificada",
+        "brand": null
+      },
+      {
+        "bbox": [
+          3952,
+          1588,
+          739,
+          872
+        ],
+        "rows": 29,
+        "rejected": 0,
+        "brand": "MINI"
+      },
+      {
+        "bbox": [
+          3952,
+          2499,
+          739,
+          768
+        ],
+        "rows": 25,
+        "rejected": 0,
+        "brand": "MITSUBISHI"
+      },
+      {
+        "bbox": [
+          3952,
+          3306,
+          739,
+          663
+        ],
+        "rows": 21,
+        "rejected": 0,
+        "brand": "NISSAN"
+      },
+      {
+        "bbox": [
+          3952,
+          4007,
+          739,
+          611
+        ],
+        "rows": 19,
+        "rejected": 0,
+        "brand": "PEUGEOT"
+      },
+      {
+        "bbox": [
+          4732,
+          881,
+          739,
+          3160
+        ],
+        "rows": 114,
+        "rejected": 2,
+        "brand": "PORSCHE"
+      },
+      {
+        "bbox": [
+          4732,
+          4071,
+          739,
+          244
+        ],
+        "rows": 5,
+        "rejected": 0,
+        "brand": "RAM"
+      },
+      {
+        "bbox": [
+          4732,
+          4345,
+          739,
+          263
+        ],
+        "rows": 5,
+        "rejected": 0,
+        "brand": "RENAULT"
+      },
+      {
+        "bbox": [
+          5507,
+          885,
+          740,
+          645
+        ],
+        "error": "marca_nao_identificada",
+        "brand": null
+      },
+      {
+        "bbox": [
+          5507,
+          1569,
+          740,
+          164
+        ],
+        "rows": 2,
+        "rejected": 0,
+        "brand": "SMART"
+      },
+      {
+        "bbox": [
+          5507,
+          1772,
+          740,
+          427
+        ],
+        "rows": 12,
+        "rejected": 0,
+        "brand": "SUBARU"
+      },
+      {
+        "bbox": [
+          5507,
+          2238,
+          740,
+          374
+        ],
+        "rows": 10,
+        "rejected": 0,
+        "brand": "SUZUKI"
+      },
+      {
+        "bbox": [
+          5507,
+          2651,
+          740,
+          1056
+        ],
+        "rows": 36,
+        "rejected": 0,
+        "brand": "TOYOTA"
+      },
+      {
+        "bbox": [
+          5507,
+          3746,
+          740,
+          164
+        ],
+        "rows": 2,
+        "rejected": 0,
+        "brand": "TROLLER"
+      },
+      {
+        "bbox": [
+          5507,
+          3949,
+          740,
+          661
+        ],
+        "rows": 20,
+        "rejected": 0,
+        "brand": "VOLKSWAGEN"
+      },
+      {
+        "bbox": [
+          6285,
+          889,
+          739,
+          1428
+        ],
+        "error": "marca_nao_identificada",
+        "brand": null
+      },
+      {
+        "bbox": [
+          6285,
+          2356,
+          739,
+          1739
+        ],
+        "rows": 62,
+        "rejected": 0,
+        "brand": "VOLVO"
+      },
+      {
+        "bbox": [
+          6285,
+          4142,
+          739,
+          476
+        ],
+        "error": "cabecalho_nao_encontrado",
+        "brand": null
+      }
+    ]
+  },
+  "royalLight": {
+    "source": "tabela-de-Indicacao-linha-leve.pdf",
+    "columns": 7,
+    "rows": 395,
+    "exactCapacities": 200,
+    "brands": [
+      "AUDI",
+      "BMW",
+      "CHERY",
+      "CHEVROLET",
+      "CHRYSLER",
+      "CITROEN",
+      "DODGE",
+      "FIAT",
+      "FORD",
+      "HONDA",
+      "HYUNDAI",
+      "JAC",
+      "JAGUAR",
+      "JEEP",
+      "KIA",
+      "LAMBORGHINI",
+      "LAND ROVER",
+      "LIFAN",
+      "MERCEDES-BENZ",
+      "MINI",
+      "MITSUBISHI",
+      "NISSAN",
+      "PEUGEOT",
+      "PORSCHE",
+      "RENAULT",
+      "SSANGYONG",
+      "SUBARU",
+      "SUZUKI",
+      "TOYOTA",
+      "VOLKSWAGEN",
+      "VOLVO"
+    ],
+    "rejected": 0
+  },
+  "gtLight": {
+    "source": "tabela_lubrificacao.pdf",
+    "columns": 7,
+    "rows": 649,
+    "withViscosity": 271,
+    "brands": [
+      "AUDI",
+      "BMW",
+      "CHERY",
+      "CHEVROLET",
+      "CHRYSLER",
+      "CITROEN",
+      "DODGE",
+      "FIAT",
+      "FORD",
+      "HONDA",
+      "HYUNDAI",
+      "JAC",
+      "JAGUAR",
+      "JEEP",
+      "KIA",
+      "LAND ROVER",
+      "MERCEDES-BENZ",
+      "MINI",
+      "MITSUBISHI",
+      "NISSAN",
+      "PEUGEOT",
+      "PORSCHE",
+      "RENAULT",
+      "SMART",
+      "SUBARU",
+      "SUZUKI",
+      "TOYOTA",
+      "TROLLER",
+      "VOLKSWAGEN",
+      "VOLVO"
+    ],
+    "rejected": 0
+  },
+  "gtHeavy": {
+    "source": "tabela-de-lubrificacao-veiculos-pesados.pdf",
+    "columns": 6,
+    "rows": 351,
+    "withViscosity": 317,
+    "brands": [
+      "AGRALE",
+      "DAF",
+      "EFFA",
+      "FORD",
+      "FOTON",
+      "INTERNATIONAL",
+      "IVECO",
+      "KIA",
+      "MAN",
+      "MERCEDES-BENZ",
+      "SCANIA",
+      "SHOCKBLOC",
+      "VOLKSWAGEN",
+      "VOLVO"
+    ],
+    "rejected": 0
+  }
+}

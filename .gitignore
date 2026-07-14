@@ -1,0 +1,62 @@
+# Dependências
+node_modules/
+
+# Arquivos de segredo — NUNCA versionar
+.env
+.env.local
+.env.*
+!.env.example
+
+# Logs
+npm-debug.log*
+*.log
+logs/
+
+# SO
+.DS_Store
+Thumbs.db
+
+# Bancos locais
+# veiculos.db = fonte de verdade (base aprendida + oleo_specs) -> VERSIONADO
+# catalogo.db = catálogo de peças -> ignorado (recriável)
+catalogo.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# PDFs-fonte dos fabricantes (inputs de auditoria; os dados extraídos ficam
+# versionados em data/*.json). Mantidos locais para proveniência, não no repo.
+*.pdf
+oleo/*.pdf
+oleo/*_novo.*
+filtro/*.pdf
+
+# Arquivos de rascunho/QA (doc, não código)
+SDD_*.md
+
+# Next.js
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Prisma (banco local de dev/teste + client gerado)
+/prisma/dev.db
+/prisma/dev.db-journal
+/prisma/test.db
+/prisma/generated/
+/data/manuals/*.pdf
+
+# Testes
+/coverage/
+/playwright-report/
+/test-results/
+/blob-report/
+/.playwright/
+/.tmp/
+/tmp/
+__pycache__/
+*.pyc
+
+/src/generated/prisma

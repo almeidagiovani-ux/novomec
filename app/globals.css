@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+/*
+  Tokens visuais — fonte de verdade: SDD_identidade.md (dark mode industrial quente).
+  Tema único (dark) por decisão de identidade; .dark repete :root para compatibilidade
+  com componentes que alternam classe.
+*/
+
+@custom-variant dark (&:is(.dark *));
+
+:root,
+.dark {
+  --radius: 0.625rem;
+
+  --background: #1f1d1b;
+  --foreground: #f4f0e8;
+
+  --card: #2b2825;
+  --card-foreground: #f4f0e8;
+
+  --popover: #34302c;
+  --popover-foreground: #f4f0e8;
+
+  --primary: #d2a63c;
+  --primary-foreground: #1f1d1b;
+  --primary-hover: #e0bb5a;
+  --primary-pressed: #b68a29;
+  --primary-soft: #3d3420;
+
+  --secondary: #403a35;
+  --secondary-foreground: #f4f0e8;
+
+  --muted: #34302c;
+  --muted-foreground: #a69c90;
+
+  --accent: #3b2921;
+  --accent-foreground: #f4f0e8;
+
+  --destructive: #8e3b32;
+  --destructive-foreground: #f4f0e8;
+
+  --border: #514a43;
+  --input: #514a43;
+  --ring: #e0bb5a;
+
+  /* superfícies e semânticos adicionais (SDD_identidade §7.3) */
+  --surface-elevated: #34302c;
+  --surface-selected: #403a35;
+  --border-subtle: #3c3732;
+
+  --technical: #7391a1;
+  --technical-hover: #8eabba;
+  --technical-pressed: #587585;
+  --technical-soft: #243038;
+
+  --critical: #8e3b32;
+  --critical-hover: #ad5145;
+  --critical-soft: #3a2321;
+
+  --success: #6f8f68;
+  --success-soft: #253127;
+
+  --info: #7391a1;
+  --info-soft: #243038;
+
+  --sidebar: #24211f;
+  --sidebar-foreground: #f4f0e8;
+  --sidebar-primary: #d2a63c;
+  --sidebar-primary-foreground: #1f1d1b;
+  --sidebar-accent: #3b2921;
+  --sidebar-accent-foreground: #f4f0e8;
+  --sidebar-border: #514a43;
+  --sidebar-ring: #e0bb5a;
+
+  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  --font-mono: "Roboto Mono", "SFMono-Regular", Consolas, monospace;
+  --font-brand: "Arial Black", "Avenir Next Heavy", "Segoe UI Black", sans-serif;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-pressed: var(--primary-pressed);
+  --color-primary-soft: var(--primary-soft);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-surface-elevated: var(--surface-elevated);
+  --color-surface-selected: var(--surface-selected);
+  --color-border-subtle: var(--border-subtle);
+  --color-technical: var(--technical);
+  --color-technical-hover: var(--technical-hover);
+  --color-technical-pressed: var(--technical-pressed);
+  --color-technical-soft: var(--technical-soft);
+  --color-critical: var(--critical);
+  --color-critical-hover: var(--critical-hover);
+  --color-critical-soft: var(--critical-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+    background-image:
+      radial-gradient(circle at 20% 0%, rgb(210 166 60 / 0.05), transparent 30%),
+      linear-gradient(135deg, rgb(255 255 255 / 0.025) 0 1px, transparent 1px);
+    background-size: auto, 18px 18px;
+  }
+
+  .font-brand {
+    font-family: var(--font-brand);
+    font-weight: 900;
+    letter-spacing: 0;
+    text-transform: uppercase;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

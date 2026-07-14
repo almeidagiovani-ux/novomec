@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Novomec - Catalogo de Filtros</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:#f4f5f7;color:#1a1a2e;min-height:100vh}
+.header{background:linear-gradient(135deg,#1a1a2e 0%,#16213e 100%);color:#fff;padding:24px 20px;text-align:center}
+.header h1{font-size:22px;font-weight:600}
+.header p{font-size:13px;opacity:.7;margin-top:4px}
+.container{max-width:950px;margin:0 auto;padding:24px 16px}
+.search-card{background:#fff;border-radius:12px;padding:24px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.search-card label{font-size:14px;font-weight:600;color:#555;display:block;margin-bottom:6px}
+.input-row{display:flex;gap:8px}
+.input-row input{flex:1;padding:12px 16px;font-size:16px;border:2px solid #e0e0e0;border-radius:8px;outline:none;text-transform:uppercase;letter-spacing:2px;font-weight:600}
+.input-row input:focus{border-color:#e63946}
+.input-row button{padding:12px 28px;font-size:15px;font-weight:600;background:#e63946;color:#fff;border:none;border-radius:8px;cursor:pointer}
+.input-row button:hover{background:#c1121f}
+.input-row button:disabled{opacity:.5;cursor:wait}
+.placa-helper{font-size:12px;color:#999;margin-top:6px}
+.status{text-align:center;padding:20px;font-size:14px}
+.spinner{display:inline-block;width:20px;height:20px;border:3px solid #e0e0e0;border-top-color:#e63946;border-radius:50%;animation:spin .6s linear infinite;margin-right:8px;vertical-align:middle}
+@keyframes spin{to{transform:rotate(360deg)}}
+.resultado{display:none;margin-top:16px}
+.resultado.show{display:block}
+.card{background:#fff;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.08);margin-bottom:12px;overflow:hidden}
+.card-title{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;padding:14px 20px;background:#f8f9fa;border-bottom:1px solid #eee;color:#555}
+.card-body{padding:14px 20px}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.info-item{text-align:center;padding:12px;background:#fafafa;border-radius:8px}
+.info-item .label{font-size:11px;color:#888;text-transform:uppercase;font-weight:600;margin-bottom:4px}
+.info-item .value{font-size:16px;font-weight:700;color:#1a1a2e}
+.filtro-card{border:1px solid #e0e0e0;border-radius:8px;padding:12px;margin-bottom:10px}
+.filtro-card h4{font-size:11px;color:#888;text-transform:uppercase;margin-bottom:4px}
+.filtro-card .codigo{font-size:18px;font-weight:700;color:#e63946}
+.filtro-card .marcas{margin-top:8px;padding-top:8px;border-top:1px dashed #eee}
+.filtro-card .marcas span{font-size:11px;color:#888;display:block;margin-bottom:4px}
+.filtro-card .marcas .brand-list{display:flex;flex-wrap:wrap;gap:4px}
+.filtro-card .marcas .brand-tag{background:#f0f0f0;color:#555;font-size:11px;padding:3px 8px;border-radius:4px;white-space:nowrap}
+.filtro-card .marcas .brand-tag strong{color:#1a1a2e}
+.not-found{color:#999;font-style:italic;font-size:13px;padding:12px}
+ .fonte-badge{font-size:11px;color:#888;text-align:right;padding:8px 20px 12px}
+ .badge{display:inline-block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;padding:3px 8px;border-radius:4px;vertical-align:middle}
+ .badge-verif{background:#e6f4ea;color:#1b7a3d;border:1px solid #b7e0c4}
+ .badge-sug{background:#fff3e0;color:#b26a00;border:1px solid #ffd699}
+ .badge-cat{background:#e6f4ea;color:#1b7a3d;border:1px solid #b7e0c4}
+ .badge-base{background:#e7f0fd;color:#1a5fb4;border:1px solid #b9d4f5}
+ .badge-sim{background:#fff3e0;color:#b26a00;border:1px solid #ffd699}
+ .badge-ia{background:#f3e8fd;color:#7a3aa8;border:1px solid #dcc4f0}
+ .score-bar{height:6px;border-radius:3px;background:#eee;margin-top:6px;overflow:hidden}
+ .score-bar > i{display:block;height:100%;background:#1b7a3d}
+ .prov-line{font-size:11px;color:#666;margin-top:6px}
+.erro{background:#fff;border-radius:12px;padding:24px;text-align:center;color:#d32f2f;font-size:15px;margin-top:16px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.oleo-card{background:#fff8e1;border:1px solid #ffe082;border-radius:8px;padding:12px;margin-bottom:10px}
+.oleo-card h4{font-size:11px;color:#888;text-transform:uppercase;margin-bottom:4px}
+.oleo-card .dados{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-top:6px}
+.oleo-card .dados .item{text-align:center}
+.oleo-card .dados .item .vl{font-size:11px;color:#888}
+.oleo-card .dados .item .vv{font-size:14px;font-weight:700;color:#e65100}
+@media(max-width:600px){.input-row{flex-direction:column}.input-row button{width:100%}}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Novomec</h1>
+  <p>Consulte filtros e oleos pela placa do veiculo</p>
+</div>
+
+<div class="container">
+  <div class="search-card">
+    <label>Placa do veiculo</label>
+    <div class="input-row">
+      <input type="text" id="placaInput" placeholder="ABC1234 ou ABC1D23" maxlength="7" autofocus>
+      <button id="btnConsultar" onclick="consultar()">Consultar</button>
+    </div>
+    <div class="placa-helper">Formatos aceitos: antiga ABC1234 ou Mercosul ABC1D23</div>
+  </div>
+
+  <div id="status" class="status"></div>
+  <div id="resultado" class="resultado"></div>
+</div>
+
+<script>
+const API = 'http://localhost:3000';
+
+const RE_ANTIGA = /^[A-Z]{3}[0-9]{4}$/;
+const RE_MERCOUL = /^[A-Z]{3}[0-9][A-Z][0-9]{2}$/;
+function validarPlacaCliente(p) {
+  return RE_ANTIGA.test(p) || RE_MERCOUL.test(p);
+}
+
+function esc(s) {
+  if (!s && s !== 0) return '-';
+  const d = document.createElement('div');
+  d.textContent = s;
+  return d.innerHTML;
+}
+
+function mostrarStatus(msg, loading) {
+  const el = document.getElementById('status');
+  el.innerHTML = loading ? '<span class="spinner"></span>' + msg : msg;
+}
+
+function formatarMarca(marca) {
+  const mapa = {
+    WEGA: 'Wega', FRAM: 'Fram', MANN: 'Mann-Filter', MAHLE: 'Mahle',
+    VOX: 'Vox', BOSCH: 'Bosch', FLEETGUARD: 'Fleetguard', BALDWIN: 'Baldwin',
+    DONALDSON: 'Donaldson', 'FILTROS BRASIL': 'Filtros Brasil', AUTHOMIX: 'Authomix',
+    TURBO: 'Turbo', MOTORFIX: 'Motorfix', PURFLUX: 'Purflux',
+    'METAL LEVE': 'Metal Leve', WIX: 'Wix', DELPHI: 'Delphi',
+    HENGST: 'Hengst', KNECHT: 'Knecht', JAPANPARTS: 'Japanparts',
+  };
+  return mapa[marca] || marca;
+}
+
+function mostrarFiltroCard(titulo, filtro) {
+  if (!filtro || !filtro.codigo) return '';
+  let marcasHtml = '';
+  if (filtro.equivalentes) {
+    const marcas = Object.entries(filtro.equivalentes);
+    if (marcas.length > 0) {
+      marcasHtml = '<div class="marcas"><span>Todas as marcas compativeis:</span><div class="brand-list">';
+      marcasHtml += '<div class="brand-tag"><strong>Catalogo</strong> ' + esc(filtro.codigo) + '</div>';
+      for (const [brand, codes] of marcas) {
+        for (const code of codes.slice(0, 3)) {
+          marcasHtml += '<div class="brand-tag"><strong>' + esc(formatarMarca(brand)) + '</strong> ' + esc(code) + '</div>';
+        }
+      }
+      marcasHtml += '</div></div>';
+    }
+  }
+  if (!marcasHtml) {
+    marcasHtml = '<div class="marcas"><span>Marca:</span><div class="brand-list"><div class="brand-tag"><strong>Catalogo</strong> ' + esc(filtro.codigo) + '</div></div></div>';
+  }
+  return '<div class="filtro-card">' +
+    '<h4>' + esc(titulo) + '</h4>' +
+    '<div class="codigo">' + esc(filtro.codigo) + '</div>' +
+    (filtro.nome ? '<div style="font-size:12px;color:#666;margin-top:2px">' + esc(filtro.nome) + '</div>' : '') +
+    marcasHtml +
+    '</div>';
+}
+
+function provenienciaFiltros(data) {
+  const p = data && data.proveniencia && data.proveniencia.filtros;
+  if (!p) return '';
+  const badge = p.origem === 'base_aprendida'
+    ? '<span class="badge badge-base">Base aprendida</span>'
+    : '<span class="badge badge-cat">Catalogo local</span>';
+  const score = p.match_score != null ? ' &middot; ' + p.match_score + '/100 (' + esc(p.nivel_confianca || '') + ')' : '';
+  return ' ' + badge + '<span style="font-weight:400;font-size:11px;color:#666">' + score + '</span>';
+}
+
+function mostrarResultado(data) {
+  const el = document.getElementById('resultado');
+  el.className = 'resultado show';
+
+  if (data.erro) {
+    el.innerHTML = '<div class="erro">' + esc(data.erro) + '</div>';
+    return;
+  }
+
+  const f = data.filtros;
+  const filtros = f && f.filtros ? f.filtros : {};
+  const lub = data.lubrificantes;
+
+  // Oil specs — com sinalizacao de proveniencia (verificado vs sugerido)
+  let oleoHtml = '';
+  if (lub && lub.oleo) {
+    const o = lub.oleo;
+    const verif = !!o.verificado;
+    const badge = verif
+      ? '<span class="badge badge-verif">Verificado fabricante</span>'
+      : '<span class="badge badge-sug">Sugerido — conferir manual</span>';
+    const viscOk = o.viscosidade && (verif || o.viscosidade_verificada);
+    const capOk = o.capacityL && (verif || o.capacidade_verificada);
+    oleoHtml = '<div class="oleo-card" style="' + (verif ? 'background:#e8f7ee;border-color:#a5dbb8' : 'background:#fff8e1;border-color:#ffe082') + '">' +
+      '<h4>Oleo do Motor ' + badge + '</h4>' +
+      '<div class="dados">' +
+      '<div class="item"><div class="vl">Viscosidade</div><div class="vv">' + esc(o.viscosity || '-') + (viscOk ? ' ✓' : '') + '</div></div>' +
+      '<div class="item"><div class="vl">Capacidade</div><div class="vv">' + esc((o.capacityL || 0).toFixed(1).replace('.', ',')) + ' L' + (capOk ? ' ✓' : '') + '</div></div>' +
+      '<div class="item"><div class="vl">Especificacao</div><div class="vv" style="font-size:12px">' + esc(o.certification || '-') + '</div></div>' +
+      '</div>' +
+      '<div class="prov-line">Fonte: ' + esc(o.fonte || '-') + '</div>' +
+      '</div>';
+  } else if (filtros.oleo && filtros.oleo.codigo) {
+    oleoHtml = '<div class="oleo-card">' +
+      '<h4>Oleo do Motor</h4>' +
+      '<div style="color:#888;font-size:13px">Filtro: <strong>' + esc(filtros.oleo.codigo) + '</strong></div>' +
+      '<div style="color:#999;font-size:12px;margin-top:4px">Consulte o manual do veiculo para viscosidade e capacidade</div>' +
+      '</div>';
+  }
+
+  // Filter categories
+  const categorias = [
+    { key: 'ar_cabine', nome: 'Filtro de Ar Cabine' },
+    { key: 'ar_motor', nome: 'Filtro de Ar Motor' },
+    { key: 'oleo', nome: 'Filtro de Oleo' },
+    { key: 'combustivel', nome: 'Filtro de Combustivel' },
+    { key: 'combustivel2', nome: '2o Filtro Combustivel' },
+    { key: 'transmissao', nome: 'Filtro de Transmissao' },
+    { key: 'cambio_auto', nome: 'Filtro de Cambio Automatico' },
+  ];
+
+  let filtrosHtml = '';
+  for (const cat of categorias) {
+    filtrosHtml += mostrarFiltroCard(cat.nome, filtros[cat.key]);
+  }
+
+  el.innerHTML = `
+    <div class="card">
+      <div class="card-title">Veiculo</div>
+      <div class="card-body">
+         <div class="info-grid">
+          <div class="info-item"><div class="label">Placa</div><div class="value">${esc(data.placa)}</div></div>
+          ${data.placa_mercosul && data.placa_mercosul !== data.placa ? '<div class="info-item"><div class="label">Placa Mercosul</div><div class="value">' + esc(data.placa_mercosul) + '</div></div>' : ''}
+          <div class="info-item"><div class="label">Marca</div><div class="value">${esc(data.marca)}</div></div>
+          <div class="info-item"><div class="label">Modelo</div><div class="value">${esc(data.modelo)}</div></div>
+          <div class="info-item"><div class="label">Motor</div><div class="value">${esc(data.motor)}</div></div>
+          <div class="info-item"><div class="label">Ano Modelo</div><div class="value">${esc(data.ano_modelo)}</div></div>
+          <div class="info-item"><div class="label">Ano Fabricacao</div><div class="value">${esc(data.ano_fabricacao)}</div></div>
+          <div class="info-item"><div class="label">Cor</div><div class="value">${esc(data.cor)}</div></div>
+        </div>
+      </div>
+    </div>
+    ${f && f.aplicacao_display ? `
+    <div class="card">
+      <div class="card-title">Aplicacao</div>
+      <div class="card-body" style="font-size:13px;line-height:1.6">
+        ${esc(f.aplicacao_display)}
+      </div>
+    </div>` : ''}
+
+    ${oleoHtml ? '<div class="card"><div class="card-title">Oleo do Motor</div><div class="card-body">' + oleoHtml + '</div></div>' : ''}
+
+    <div class="card">
+      <div class="card-title">Filtros ${provenienciaFiltros(data)}</div>
+      <div class="card-body">
+        ${filtrosHtml ? filtrosHtml : '<div class="not-found">Nenhum filtro encontrado para este veiculo</div>'}
+      </div>
+    </div>
+
+    ${data.ia ? '<div class="card"><div class="card-title">Sugestao da IA <span class="badge badge-ia">Nao verificado</span></div><div class="card-body" style="font-size:13px;line-height:1.6">' + esc(data.ia.mensagem_mecanico || 'Sugestoes geradas por IA — confirme com catalogo.') + '</div></div>' : ''}
+
+    <div class="fonte-badge">Fonte: Novomec — dados verificados do fabricante prevalecem sobre sugestoes de IA/API</div>
+  `;
+}
+
+async function consultar() {
+  const input = document.getElementById('placaInput');
+  const btn = document.getElementById('btnConsultar');
+  const placa = input.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+
+  if (!validarPlacaCliente(placa)) {
+    mostrarStatus('Placa invalida. Use ABC1234 (antiga) ou ABC1D23 (Mercosul)', false);
+    input.focus();
+    return;
+  }
+
+  btn.disabled = true;
+  mostrarStatus('Consultando placa ' + placa + '...', true);
+  document.getElementById('resultado').className = 'resultado';
+
+  try {
+    const resp = await fetch(API + '/consulta/' + placa, { signal: AbortSignal.timeout(90000) });
+    const data = await resp.json();
+    mostrarStatus('');
+    mostrarResultado(data);
+  } catch (err) {
+    if (err.name === 'TimeoutError') {
+      mostrarStatus('A consulta demorou muito. Tente novamente.', false);
+    } else if (err.message === 'Failed to fetch' || err.name === 'TypeError') {
+      mostrarStatus('Servidor nao esta rodando. Execute <strong>npm start</strong> no terminal.', false);
+    } else {
+      mostrarStatus('Erro: ' + err.message, false);
+    }
+  }
+
+  btn.disabled = false;
+}
+
+document.getElementById('placaInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') consultar();
+});
+
+document.getElementById('placaInput').addEventListener('input', function() {
+  this.value = this.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 7);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+opencv-python-headless>=4.10,<6
+pillow>=11,<13
+pypdfium2>=4.30,<6
+rapidocr-onnxruntime==1.4.4

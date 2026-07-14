@@ -1,0 +1,20 @@
+services:
+  novomec:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: "3000"
+      DATABASE_URL: "file:/data/novomec.db"
+      ENABLE_APIBRASIL: "${ENABLE_APIBRASIL:-false}"
+      PLACA_API_URL: "${PLACA_API_URL:-}"
+      PLACA_API_TOKEN: "${PLACA_API_TOKEN:-}"
+      FIPE_API_TOKEN: "${FIPE_API_TOKEN:-}"
+      X_RAPIDAPI_KEY: "${X_RAPIDAPI_KEY:-}"
+      NOVOMEC_WRITE_TOKEN: "${NOVOMEC_WRITE_TOKEN:-}"
+    volumes:
+      - novomec-data:/data
+
+volumes:
+  novomec-data:

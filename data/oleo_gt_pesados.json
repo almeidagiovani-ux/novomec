@@ -1,0 +1,5550 @@
+[
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "710",
+    "motor": "OM 364 LA",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 10.8,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9792
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "912",
+    "motor": "OM 364 LA",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 15.8,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9792
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "914",
+    "motor": "OM 904 LA",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 15.8,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9792
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "915",
+    "motor": "OM 366 LA",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 16.3,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9709
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "1214",
+    "motor": "OM 366 LA",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 16.3,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9709
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "1215",
+    "motor": "OM 366 LA",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 16.3,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9709
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "1218",
+    "motor": "OM 904 LA",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 15.8,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9792
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "1318",
+    "motor": "OM 366 LA",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 16.3,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9792
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "1414",
+    "motor": "OM 366 LA",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 16.3,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9792
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "1418",
+    "motor": "OM 904 LA",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 15.8,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9559
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "1420",
+    "motor": "OM 366 LA",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 16.3,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9792
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "1614",
+    "motor": "OM 366 LA",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 16.3,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9792
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "1618",
+    "motor": "OM 904 LA",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 15.8,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9792
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "1620",
+    "motor": "OM 906 LA",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 29.3,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9532
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "1622",
+    "motor": "OM 924 LA",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 15.8,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9792
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "1624",
+    "motor": "OM 366 LA",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 16.3,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9784
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "1628",
+    "motor": "OM 449 LA",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 27.5,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9792
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "1630",
+    "motor": "OM 449 LA",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 27.5,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9792
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "1632",
+    "motor": "OM 449 LA",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 27.5,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9792
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "1634",
+    "motor": "OM 457 LA",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 39.0,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9792
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "1718",
+    "motor": "OM 904 LA",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 15.8,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9792
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "1720",
+    "motor": "OM 366 LA",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 16.3,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9606
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "1721",
+    "motor": "OM 366 LA",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 16.3,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9606
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "1728",
+    "motor": "OM 906 LA",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 29.3,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9792
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "1935",
+    "motor": "OM 447 LA",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 29.5,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9792
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "1938",
+    "motor": "OM 447 LA",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 29.5,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9792
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "1941",
+    "motor": "OM 447 LA",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 29.5,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9792
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "1944",
+    "motor": "OM 457 LA",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 39.0,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9792
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "2038",
+    "motor": "OM 457 LA",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 39.0,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9792
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "2325",
+    "motor": "OM 449 LA",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 27.5,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9397
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "2423",
+    "motor": "OM 406 LA",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 29.3,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9792
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "2428",
+    "motor": "OM 406 LA",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 29.3,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9792
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "2635",
+    "motor": "OM 447 LA",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 29.5,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9792
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "SBENZ 2638",
+    "motor": "OM 457 LA",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 32.0,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9792
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "2726",
+    "motor": "OM 906 LA",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 29.3,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9792
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "ACCEL0 715 C",
+    "motor": "OM 612 LA",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 10.8,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.8889
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "ACCELO 915 C",
+    "motor": "OM 612 LA",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 10.8,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.8889
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "M",
+    "motor": "OM 904 LA",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 15.8,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.8889
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "ATEGO 1315",
+    "motor": "OM 904 LA",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 15.8,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.8889
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "ATEGO 1418",
+    "motor": "OM 904 LA",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 15.8,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.8889
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "ATEGO 1518",
+    "motor": "OM 904 LA",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 15.8,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.8889
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "ATEGO 1718",
+    "motor": "OM 906 LA",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 15.8,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.8889
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "ATEGO 1725",
+    "motor": "OM 906 LA",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 29.3,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.8889
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "ATEGO 1728",
+    "motor": "OM 926 LA",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 29.3,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.8889
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "ATEGO 2425",
+    "motor": "OM 906 LA",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 29.3,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.8889
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "ATEGO 2428",
+    "motor": "OM 926 LA",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 29.3,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.8889
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "AXOR 1933 S",
+    "motor": "OM 926 LA",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 29.3,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.8889
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "AXOR 2035 S",
+    "motor": "OM 457 LA - 12.0",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 39.0,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.8889
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "AXOR 2040 S",
+    "motor": "OM 457 LA - 7.2",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 39.0,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.8889
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "AXOR 2044 S",
+    "motor": "OM 457 LA - 12.0",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 39.0,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.8889
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "AXOR 2533",
+    "motor": "OM 926 LA - 7.2 - 6X2",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 29.3,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.8889
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "AXOR 2535",
+    "motor": "OM 926 LA - 7.2 - 6X2",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 29.3,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.8889
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "AXOR 2540 S",
+    "motor": "OM 457 LA - 12.0 - 6X2",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 39.0,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.8889
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "AXOR 2544 S",
+    "motor": "OM 457 LA - 12.0 - 6X2",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 39.0,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.8889
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "AXOR 2640 S",
+    "motor": "OM 457 LA - 12.0 - 6X2",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 39.0,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.8889
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "AXOR 2644 S",
+    "motor": "OM 926 LA - 6.2 - 6X4",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 29.3,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.8889
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "AXOR 2826",
+    "motor": "OM 926 LA - 6.2 - 6X4",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 29.3,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.8889
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "AXOR 2831",
+    "motor": "OM 926 LA - 7.2 - 6X4",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 29.3,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.8889
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "AXOR 3340 SK",
+    "motor": "OM 926 LA - 7.2 - 6X4",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 39.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.8889
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "AXOR 3344 SK",
+    "motor": "OM 457 LA - 12.0 - 6X4",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 39.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.8889
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "AXOR 4140 K",
+    "motor": "OM 457 LA - 12.0 - 6X4",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 39.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.8889
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "AXOR 4144 K",
+    "motor": "OM 457 LA - 12.0 - 6X4",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 39.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.8889
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "ACCELO 815",
+    "motor": "OM 924 LA EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 15.8,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.8889
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "ACCELO 1016",
+    "motor": "OM 924 LA EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 15.8,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.8889
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "ATEGO 1419",
+    "motor": "OM 924 LA EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 15.8,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.8889
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "ATEGO 1719",
+    "motor": "OM 924 LA EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 15.8,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.8889
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "ATEGO 1726",
+    "motor": "OM 926 LA EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 15.8,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.8889
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "ATEGO 1729",
+    "motor": "OM 926 LA EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 15.8,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.8889
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "ATEGO 2426",
+    "motor": "OM 926 LA EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 15.8,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.8889
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "ATEGO 2429",
+    "motor": "6",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 15.8,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.7347
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "ATRON 1319",
+    "motor": "6",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 15.8,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.7347
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "ATRON 1635",
+    "motor": "OM 457 LA EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 39.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.8889
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "ATRON 2324",
+    "motor": "OM 926 LA EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": null,
+    "capacidade_litros": 29.3,
+    "certificacao": null,
+    "codigos_produto": [],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.8552
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "ATRON 2729",
+    "motor": "OM 926 LA EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": null,
+    "capacidade_litros": 29.3,
+    "certificacao": null,
+    "codigos_produto": [],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.8552
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "AXOR 1933",
+    "motor": "OM 926 LA EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": null,
+    "capacidade_litros": 29.3,
+    "certificacao": null,
+    "codigos_produto": [],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.8552
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "AXOR 2533",
+    "motor": "OM 926 LA EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": null,
+    "capacidade_litros": 29.3,
+    "certificacao": null,
+    "codigos_produto": [],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.8552
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "AXOR 2831",
+    "motor": "OM 926 LA EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": null,
+    "capacidade_litros": 29.3,
+    "certificacao": null,
+    "codigos_produto": [],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.8552
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "AXOR 2041",
+    "motor": "OM 926 LA EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": null,
+    "capacidade_litros": 29.3,
+    "certificacao": null,
+    "codigos_produto": [],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.8552
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "AXOR 2536",
+    "motor": "OM 457 LA EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": null,
+    "capacidade_litros": 39.0,
+    "certificacao": null,
+    "codigos_produto": [],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.8552
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "ED AXOR 2541",
+    "motor": "OM 457 LA EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": null,
+    "capacidade_litros": 39.0,
+    "certificacao": null,
+    "codigos_produto": [],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.8552
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "IERCE AXOR 2544",
+    "motor": "OM 457 LA EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": null,
+    "capacidade_litros": 39.0,
+    "certificacao": null,
+    "codigos_produto": [],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.8552
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "M AXOR 2641",
+    "motor": "OM 457 LA EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": null,
+    "capacidade_litros": 39.0,
+    "certificacao": null,
+    "codigos_produto": [],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.8279
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "AXOR 2644",
+    "motor": "OM 457 LA EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": null,
+    "capacidade_litros": 39.0,
+    "certificacao": null,
+    "codigos_produto": [],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.8552
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "AXOR 3341",
+    "motor": "OM 457 LA EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": null,
+    "capacidade_litros": 39.0,
+    "certificacao": null,
+    "codigos_produto": [],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.8552
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "AXOR 3344",
+    "motor": "OM 501 LA EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": null,
+    "capacidade_litros": 40.0,
+    "certificacao": null,
+    "codigos_produto": [],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.8552
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "AXOR 4144",
+    "motor": "OM 501 LA EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": null,
+    "capacidade_litros": 40.0,
+    "certificacao": null,
+    "codigos_produto": [],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.8552
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "ACTROS 4844K",
+    "motor": "OM 501 LA EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": null,
+    "capacidade_litros": 40.0,
+    "certificacao": null,
+    "codigos_produto": [],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.8552
+  },
+  {
+    "marca": "MERCEDES-BENZ",
+    "modelo": "4.500",
+    "motor": "4.3 L 8V L4 MWM 229.3",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": null,
+    "capacidade_litros": 40.0,
+    "certificacao": null,
+    "codigos_produto": [],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.8552
+  },
+  {
+    "marca": "AGRALE",
+    "modelo": "5.000",
+    "motor": "4.3 L 8V L4 MWWM 229.4",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": null,
+    "capacidade_litros": 10.3,
+    "certificacao": null,
+    "codigos_produto": [],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9677
+  },
+  {
+    "marca": "AGRALE",
+    "modelo": "7.000",
+    "motor": "4.3 L L4 MWM 4.10",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": null,
+    "capacidade_litros": 10.3,
+    "certificacao": null,
+    "codigos_produto": [],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9849
+  },
+  {
+    "marca": "AGRALE",
+    "modelo": "7.500",
+    "motor": "4.3 L 8V L4",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": null,
+    "capacidade_litros": 9.2,
+    "certificacao": null,
+    "codigos_produto": [],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.95
+  },
+  {
+    "marca": "AGRALE",
+    "modelo": "9.200",
+    "motor": "4.3 L 8V L4",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": null,
+    "capacidade_litros": 9.2,
+    "certificacao": null,
+    "codigos_produto": [],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9774
+  },
+  {
+    "marca": "AGRALE",
+    "modelo": "9.200 CE",
+    "motor": "MWM 4.12",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": null,
+    "capacidade_litros": 8.5,
+    "certificacao": null,
+    "codigos_produto": [],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9747
+  },
+  {
+    "marca": "AGRALE",
+    "modelo": "6.000 RS RD",
+    "motor": "2.8 L 12V L4",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": null,
+    "capacidade_litros": 8.5,
+    "certificacao": null,
+    "codigos_produto": [],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9747
+  },
+  {
+    "marca": "AGRALE",
+    "modelo": "E",
+    "motor": "2.8 L 12V L4",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": null,
+    "capacidade_litros": 8.5,
+    "certificacao": null,
+    "codigos_produto": [],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.922
+  },
+  {
+    "marca": "AGRALE",
+    "modelo": "AGRALE 8.500",
+    "motor": "4.8 L 8V L4",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": null,
+    "capacidade_litros": 8.5,
+    "certificacao": null,
+    "codigos_produto": [],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9747
+  },
+  {
+    "marca": "AGRALE",
+    "modelo": "8.500 E",
+    "motor": "4.8 L 8V L4",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": null,
+    "capacidade_litros": 9.2,
+    "certificacao": null,
+    "codigos_produto": [],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9832
+  },
+  {
+    "marca": "AGRALE",
+    "modelo": "9.200 E",
+    "motor": "MWM 6.10",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": null,
+    "capacidade_litros": 9.2,
+    "certificacao": null,
+    "codigos_produto": [],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9852
+  },
+  {
+    "marca": "AGRALE",
+    "modelo": "13.000",
+    "motor": "MWM 6.10",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": null,
+    "capacidade_litros": 18.7,
+    "certificacao": null,
+    "codigos_produto": [],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9852
+  },
+  {
+    "marca": "AGRALE",
+    "modelo": "6.500",
+    "motor": "MWM 6.10",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": null,
+    "capacidade_litros": 18.7,
+    "certificacao": null,
+    "codigos_produto": [],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9852
+  },
+  {
+    "marca": "AGRALE",
+    "modelo": "8.700",
+    "motor": "3.8 CUMMINS EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": null,
+    "capacidade_litros": 10.6,
+    "certificacao": null,
+    "codigos_produto": [],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9534
+  },
+  {
+    "marca": "AGRALE",
+    "modelo": "10.000",
+    "motor": "3.8 CUMMINS EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": null,
+    "capacidade_litros": 10.6,
+    "certificacao": null,
+    "codigos_produto": [],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9828
+  },
+  {
+    "marca": "AGRALE",
+    "modelo": "10.000",
+    "motor": "4.8 MWM EURO5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": null,
+    "capacidade_litros": 9.3,
+    "certificacao": null,
+    "codigos_produto": [],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9811
+  },
+  {
+    "marca": "AGRALE",
+    "modelo": "14.000",
+    "motor": "4.8 MWM EURO5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": null,
+    "capacidade_litros": 9.3,
+    "certificacao": null,
+    "codigos_produto": [],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9811
+  },
+  {
+    "marca": "DAF",
+    "modelo": "FTT XF 105",
+    "motor": "MX 13",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": null,
+    "capacidade_litros": 34.0,
+    "certificacao": null,
+    "codigos_produto": [],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9076
+  },
+  {
+    "marca": "DAF",
+    "modelo": "FTS XF 105",
+    "motor": "MX 13",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": null,
+    "capacidade_litros": 34.0,
+    "certificacao": null,
+    "codigos_produto": [],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9444
+  },
+  {
+    "marca": "EFFA",
+    "modelo": "JMC N601",
+    "motor": "2.7 L4 Dci",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 9.2,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9915
+  },
+  {
+    "marca": "EFFA",
+    "modelo": "JMC N900",
+    "motor": "2.7 L4 Dci",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 9.2,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9769
+  },
+  {
+    "marca": "FOTON",
+    "modelo": "3.5 - 11DT",
+    "motor": "CUMMINS ISF 2.8",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 5.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.955
+  },
+  {
+    "marca": "FOTON",
+    "modelo": "3.5 - 11ST",
+    "motor": "CUMMINS ISF 2.8",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 5.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9886
+  },
+  {
+    "marca": "FOTON",
+    "modelo": "3.5 - 14ST",
+    "motor": "CUMMINS ISF 3.8",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 5.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9585
+  },
+  {
+    "marca": "FOTON",
+    "modelo": "10 - 16DT",
+    "motor": "CUMMINS ISF 3.8",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 7.5,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.8817
+  },
+  {
+    "marca": "INTERNATIONAL",
+    "modelo": "TERNATIONAL DURASTAR 4400",
+    "motor": "10.8 CUMMINS (EURO 5)",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 36.6,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9708
+  },
+  {
+    "marca": "INTERNATIONAL",
+    "modelo": "98001",
+    "motor": "7.2 MWM MAXXFORCE",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 19.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9742
+  },
+  {
+    "marca": "KIA",
+    "modelo": "CERES",
+    "motor": "2.2 L Diesel",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 5.4,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.987
+  },
+  {
+    "marca": "KIA",
+    "modelo": "BONGO K2400",
+    "motor": "2.4 L Diesel",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 5.4,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.987
+  },
+  {
+    "marca": "KIA",
+    "modelo": "BONGO K2500",
+    "motor": "2.5 L Tubodiesel TCI",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 3.5,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9087
+  },
+  {
+    "marca": "INTERNATIONAL",
+    "modelo": "(2007 a 2011)",
+    "motor": "2.5 L Tubodiesel TCI",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 3.5,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9087
+  },
+  {
+    "marca": "KIA",
+    "modelo": "BONGO K2700",
+    "motor": "2.7 L 8V OHV L4",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 7.4,
+    "certificacao": "API CK-4; ACEA E9/E7-16",
+    "codigos_produto": [
+      2
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9569
+  },
+  {
+    "marca": "INTERNATIONAL",
+    "modelo": "(1998 a 2011)",
+    "motor": "2.7 L 8V OHV L4",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 7.9,
+    "certificacao": "API CK-4; ACEA E9/E7-16",
+    "codigos_produto": [
+      2
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9501
+  },
+  {
+    "marca": "KIA",
+    "modelo": "K 3500S",
+    "motor": "3.5 L Diesel",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 7.0,
+    "certificacao": "API CK-4; ACEA E9/E7-16",
+    "codigos_produto": [
+      2
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9904
+  },
+  {
+    "marca": "KIA",
+    "modelo": "K 3600S",
+    "motor": "3.6 L Diesel",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 7.2,
+    "certificacao": "API CK-4; ACEA E9/E7-16",
+    "codigos_produto": [
+      2
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.8681
+  },
+  {
+    "marca": "MAN",
+    "modelo": "TGX 28.440",
+    "motor": "12.4 L MAN D2676",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 42.0,
+    "certificacao": "API CK-4; ACEA E9/E7-16",
+    "codigos_produto": [
+      2
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.974
+  },
+  {
+    "marca": "MAN",
+    "modelo": "TGX 29.440",
+    "motor": "12.4 L MAN D2676",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 42.0,
+    "certificacao": "API CK-4; ACEA E9/E7-16",
+    "codigos_produto": [
+      2
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.974
+  },
+  {
+    "marca": "MAN",
+    "modelo": "TGX 29.480",
+    "motor": "12.4 L MAN D2676",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 42.0,
+    "certificacao": "API CK-4; ACEA E9/E7-16",
+    "codigos_produto": [
+      2
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.974
+  },
+  {
+    "marca": "MAN",
+    "modelo": "TGX 33.440",
+    "motor": "12.4 L MAN D2676",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 42.0,
+    "certificacao": "API CK-4; ACEA E9/E7-16",
+    "codigos_produto": [
+      2
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.974
+  },
+  {
+    "marca": "FORD",
+    "modelo": "CARGO 1215",
+    "motor": "5.9 L6 12V SOHV",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 16.4,
+    "certificacao": "API CH-4",
+    "codigos_produto": [
+      5
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9913
+  },
+  {
+    "marca": "FORD",
+    "modelo": "CARGO 1217",
+    "motor": "5.9 L6 12V SOHV",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 16.4,
+    "certificacao": "API CH-4",
+    "codigos_produto": [
+      5
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9922
+  },
+  {
+    "marca": "FORD",
+    "modelo": "CARGO 1415",
+    "motor": "5.9 L6 12V SOHV",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 16.4,
+    "certificacao": "API CH-4",
+    "codigos_produto": [
+      5
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9922
+  },
+  {
+    "marca": "FORD",
+    "modelo": "CARGO 1417",
+    "motor": "5.9 L6 12V SOHV",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 16.4,
+    "certificacao": "API CH-4",
+    "codigos_produto": [
+      5
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9887
+  },
+  {
+    "marca": "FORD",
+    "modelo": "CARGO 1421",
+    "motor": "5.9 L6 12V SOHV",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 16.4,
+    "certificacao": "API CH-4",
+    "codigos_produto": [
+      5
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9922
+  },
+  {
+    "marca": "FORD",
+    "modelo": "CARGO 1521",
+    "motor": "(CUMMINS 6 BTAA)",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 16.4,
+    "certificacao": "API CH-4",
+    "codigos_produto": [
+      5
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9841
+  },
+  {
+    "marca": "FORD",
+    "modelo": "CARGO 1621",
+    "motor": "(CUMMINS 6 BTAA)",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 16.4,
+    "certificacao": "API CH-4",
+    "codigos_produto": [
+      5
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9841
+  },
+  {
+    "marca": "FORD",
+    "modelo": "CARGO 1717",
+    "motor": "(CUMMINS 6 BTAA)",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 16.4,
+    "certificacao": "API CH-4",
+    "codigos_produto": [
+      5
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9841
+  },
+  {
+    "marca": "FORD",
+    "modelo": "CARGO 1721",
+    "motor": "(CUMMINS 6 BTAA)",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 16.4,
+    "certificacao": "API CH-4",
+    "codigos_produto": [
+      5
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9841
+  },
+  {
+    "marca": "FORD",
+    "modelo": "CARGO 2421",
+    "motor": "(CUMMINS 6 BTAA)",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 16.4,
+    "certificacao": "API CH-4",
+    "codigos_produto": [
+      5
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9841
+  },
+  {
+    "marca": "FORD",
+    "modelo": "CARGO 1422",
+    "motor": "(CUMMINS 6 BTAA)",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 16.4,
+    "certificacao": "API CH-4",
+    "codigos_produto": [
+      5
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9841
+  },
+  {
+    "marca": "FORD",
+    "modelo": "CARGO 1617",
+    "motor": "8.3 L6 12V SOHV",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 23.5,
+    "certificacao": "API CH-4",
+    "codigos_produto": [
+      5
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9857
+  },
+  {
+    "marca": "FORD",
+    "modelo": "CARGO 1622",
+    "motor": "8.3 L6 12V SOHV",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 23.5,
+    "certificacao": "API CH-4",
+    "codigos_produto": [
+      5
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9857
+  },
+  {
+    "marca": "FORD",
+    "modelo": "CARGO 2322",
+    "motor": "8.3 L6 12V SOHV",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 23.5,
+    "certificacao": "API CH-4",
+    "codigos_produto": [
+      5
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9857
+  },
+  {
+    "marca": "FORD",
+    "modelo": "CARGO 2422",
+    "motor": "8.3 L6 12V SOHV",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 23.5,
+    "certificacao": "API CH-4",
+    "codigos_produto": [
+      5
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9857
+  },
+  {
+    "marca": "FORD",
+    "modelo": "CARGO 2425",
+    "motor": "8.3 L6 12V SOHV",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 23.5,
+    "certificacao": "API CH-4",
+    "codigos_produto": [
+      5
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9857
+  },
+  {
+    "marca": "FORD",
+    "modelo": "CARGO 2626",
+    "motor": "8.3 L6 12V SOHV",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 23.5,
+    "certificacao": "API CH-4",
+    "codigos_produto": [
+      5
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9857
+  },
+  {
+    "marca": "FORD",
+    "modelo": "CARGO 2630",
+    "motor": "(CUMMINS 6 CTAA)",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 23.5,
+    "certificacao": "API CH-4",
+    "codigos_produto": [
+      5
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9804
+  },
+  {
+    "marca": "FORD",
+    "modelo": "CARGO 2831",
+    "motor": "(CUMMINS 6 CTAA)",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 23.5,
+    "certificacao": "API CH-4",
+    "codigos_produto": [
+      5
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9509
+  },
+  {
+    "marca": "FORD",
+    "modelo": "CARGO 3222",
+    "motor": "(CUMMINS 6 CTAA)",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 23.5,
+    "certificacao": "API CH-4",
+    "codigos_produto": [
+      5
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9804
+  },
+  {
+    "marca": "FORD",
+    "modelo": "CARGO 3224",
+    "motor": "(CUMMINS 6 CTAA)",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 23.5,
+    "certificacao": "API CH-4",
+    "codigos_produto": [
+      5
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9804
+  },
+  {
+    "marca": "FORD",
+    "modelo": "CARGO 3530",
+    "motor": "(CUMMINS 6 CTAA)",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 23.5,
+    "certificacao": "API CH-4",
+    "codigos_produto": [
+      5
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9804
+  },
+  {
+    "marca": "FORD",
+    "modelo": "CARGO 4030",
+    "motor": "(CUMMINS 6 CTAA)",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 23.5,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9804
+  },
+  {
+    "marca": "FORD",
+    "modelo": "CARGO 4031",
+    "motor": "3.9 L4 16V SOHV",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 13.0,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9922
+  },
+  {
+    "marca": "FORD",
+    "modelo": "CARGO 5031",
+    "motor": "3.9 L4 16V SOHV",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 13.0,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9922
+  },
+  {
+    "marca": "FORD",
+    "modelo": "CARGO 1317 E",
+    "motor": "3.9 L4 16V SOHV",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 13.0,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9922
+  },
+  {
+    "marca": "FORD",
+    "modelo": "CARGO 1517 E",
+    "motor": "3.9 L4 16V SOHV",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 13.0,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9922
+  },
+  {
+    "marca": "FORD",
+    "modelo": "FORD CARGO 1717 E",
+    "motor": "3.9 L4 16V SOHV",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 13.0,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9876
+  },
+  {
+    "marca": "FORD",
+    "modelo": "CARGO 712 E",
+    "motor": "3.9 L4 16V SOHV",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 13.0,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9899
+  },
+  {
+    "marca": "FORD",
+    "modelo": "CARGO 814",
+    "motor": "(CUMMINS INTERACT 4 ISBE/150)",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 13.0,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.979
+  },
+  {
+    "marca": "FORD",
+    "modelo": "CARGO 815 E",
+    "motor": "(CUMMINS INTERACT 4 ISBE/150)",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 13.0,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.979
+  },
+  {
+    "marca": "FORD",
+    "modelo": "CARGO 815 S",
+    "motor": "(CUMMINS INTERACT 4 ISBE/150)",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 13.0,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.979
+  },
+  {
+    "marca": "FORD",
+    "modelo": "CARGO 915 E",
+    "motor": "6.6 L6 12V SOHV",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 19.4,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.991
+  },
+  {
+    "marca": "FORD",
+    "modelo": "CARGO 1215",
+    "motor": "6.6 L6 12V SOHV",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 19.4,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9922
+  },
+  {
+    "marca": "FORD",
+    "modelo": "CARGO 1419",
+    "motor": "(FORD FTO MWM BSD 666)",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 19.4,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9824
+  },
+  {
+    "marca": "FORD",
+    "modelo": "CARGO 1619",
+    "motor": "(FORD FTO MWM BSD 666)",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 19.5,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9824
+  },
+  {
+    "marca": "FORD",
+    "modelo": "CARGO 2324",
+    "motor": "7.8 L 12V SOHV L6 (LTC)",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 19.5,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9887
+  },
+  {
+    "marca": "FORD",
+    "modelo": "F 12.000",
+    "motor": "(CUMMINS 6BTAA)",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 16.4,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9845
+  },
+  {
+    "marca": "FORD",
+    "modelo": "F 14.000",
+    "motor": "5.9 (CUMMINS 6BTAA)",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 16.4,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9889
+  },
+  {
+    "marca": "FORD",
+    "modelo": "F 16.000",
+    "motor": "CUMMINS 6BTAA/2",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 14.0,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9691
+  },
+  {
+    "marca": "FORD",
+    "modelo": "F 350",
+    "motor": "3.9 EUROMEC-II CUMMINS",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 3.9,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9494
+  },
+  {
+    "marca": "FORD",
+    "modelo": "F 4.000",
+    "motor": "MWM 4.3T / 226-6 / 299-4",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 10.0,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9648
+  },
+  {
+    "marca": "FORD",
+    "modelo": "F 350",
+    "motor": "3.9 CUMMINS (EURO 5)",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 3.9,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9599
+  },
+  {
+    "marca": "FORD",
+    "modelo": "F 4000",
+    "motor": "3.9 CUMMINS (EURO 5)",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 3.9,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9599
+  },
+  {
+    "marca": "FORD",
+    "modelo": "CARGO 712",
+    "motor": "3.9 CUMMINS (EURO 5)",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 3.9,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9599
+  },
+  {
+    "marca": "FORD",
+    "modelo": "CARGO 816",
+    "motor": "3.9 CUMMINS (EURO 5)",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 3.9,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9599
+  },
+  {
+    "marca": "FORD",
+    "modelo": "CARGO 1119",
+    "motor": "4.5 CUMMINS (EURO 5)",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 13.0,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9922
+  },
+  {
+    "marca": "FORD",
+    "modelo": "CARGO 1319",
+    "motor": "4.5 CUMMINS (EURO 5)",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 13.0,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9922
+  },
+  {
+    "marca": "FORD",
+    "modelo": "CARGO 1419",
+    "motor": "4.5 CUMMINS (EURO 5)",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 13.0,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9922
+  },
+  {
+    "marca": "FORD",
+    "modelo": "CARGO 1519",
+    "motor": "4.5 CUMMINS (EURO 5)",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 13.0,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9922
+  },
+  {
+    "marca": "FORD",
+    "modelo": "CARGO 1719",
+    "motor": "4.5 CUMMINS (EURO 5)",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 13.0,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9922
+  },
+  {
+    "marca": "FORD",
+    "modelo": "CARGO 1723",
+    "motor": "6.7 CUMMINS (EURO 5)",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 19.5,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9065
+  },
+  {
+    "marca": "FORD",
+    "modelo": "CARGO 1729",
+    "motor": "6.7 CUMMINS (EURO 5)",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 19.5,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9065
+  },
+  {
+    "marca": "FORD",
+    "modelo": "CARGO 2423",
+    "motor": "6.7 CUMMINS (EURO 5)",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 19.5,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9065
+  },
+  {
+    "marca": "FORD",
+    "modelo": "CARGO 2429",
+    "motor": "6.7 CUMMINS (EURO 5)",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 19.5,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9065
+  },
+  {
+    "marca": "FORD",
+    "modelo": "CARGO 2623",
+    "motor": "6.7 CUMMINS (EURO 5)",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 19.5,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9065
+  },
+  {
+    "marca": "FORD",
+    "modelo": "CARGO 3129",
+    "motor": "6.7 CUMMINS (EURO 5)",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 19.5,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9065
+  },
+  {
+    "marca": "FORD",
+    "modelo": "CARGO 2629",
+    "motor": "8.9 CUMMINS (EURO 5)",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 25.6,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.952
+  },
+  {
+    "marca": "FORD",
+    "modelo": "CARGO 3133",
+    "motor": "8.9 CUMMINS (EURO 5)",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 25.6,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.952
+  },
+  {
+    "marca": "FORD",
+    "modelo": "CARGO 1933",
+    "motor": "8.9 CUMMINS (EURO 5)",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 25.6,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.952
+  },
+  {
+    "marca": "IVECO",
+    "modelo": "EUROCARGO 120 E 25",
+    "motor": "5.9 25V IVECO 8060",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 13.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "IVECO",
+    "modelo": "EUROCARGO 150 E 18",
+    "motor": "5.9 25V IVECO 8060",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 13.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "IVECO",
+    "modelo": "EUROCARGO 150 E 23",
+    "motor": "5.9 25V IVECO 8060",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 13.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "IVECO",
+    "modelo": "EUROCARGO 160 E 21",
+    "motor": "5.9 25V IVECO 8060",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 13.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "IVECO",
+    "modelo": "EUROCARGO 160 E 22",
+    "motor": "6.5 MWM 6.10 TCA",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 21.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "IVECO",
+    "modelo": "EUROCARGO 160 E 23",
+    "motor": "6.5 MWM 6.10 TCA",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 21.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "IVECO",
+    "modelo": "EUROCARGO 170 E 21",
+    "motor": "6.5 MWM 6.10 TCA",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 21.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "IVECO",
+    "modelo": "EUROCARGO 170 E 22",
+    "motor": "5.9 24V IVECO F4AE",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 11.6,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "IVECO",
+    "modelo": "EUROCARGO 230 E 24",
+    "motor": "5.9 24V IVECO F4AE",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 11.6,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "IVECO",
+    "modelo": "EUROCARGO 260 E 25",
+    "motor": "5.9 24V IVECO F4AE",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 11.6,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "IVECO",
+    "modelo": "EUROCARGO 180 E 31",
+    "motor": "7.7 18V IVECO F4AE",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 16.3,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.8908
+  },
+  {
+    "marca": "IVECO",
+    "modelo": "EUROCARGO 230 E 22",
+    "motor": "7.7 18V IVECO F4AE",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 16.3,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.8908
+  },
+  {
+    "marca": "IVECO",
+    "modelo": "EUROTECH 370 E 37",
+    "motor": "7.7 18V IVECO F4AE",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 16.3,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.8908
+  },
+  {
+    "marca": "IVECO",
+    "modelo": "EUROTECH 450 E 37",
+    "motor": "13.8 18V IVECO 8210",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 27.0,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "IVECO",
+    "modelo": "EUROTECH 740 E 42",
+    "motor": "13.8 18V IVECO 8210",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 27.0,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "IVECO",
+    "modelo": "EUROTRAKKER",
+    "motor": "13.8 18V IVECO 8210",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 27.0,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "IVECO",
+    "modelo": "380 E 37",
+    "motor": "13.8 18V IVECO 8210",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 27.0,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "IVECO",
+    "modelo": "450 E 31",
+    "motor": "13.8 18V IVECO 8210",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 27.0,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "IVECO",
+    "modelo": "450 E 37",
+    "motor": "13.0 24V IVECO CURSOR 13",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 32.0,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "IVECO",
+    "modelo": "STRALIS HD 380",
+    "motor": "13.0 24V IVECO CURSOR 13",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 32.0,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "IVECO",
+    "modelo": "STRALIS HD 450 S 38",
+    "motor": "13.0 24V IVECO CURSOR 13",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 32.0,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "IVECO",
+    "modelo": "STRALIS HD 450 S 42",
+    "motor": "13.0 24V IVECO CURSOR 13",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 32.0,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "IVECO",
+    "modelo": "STRALIS HD 450 E 38",
+    "motor": "13.0 24V IVECO CURSOR 13",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 32.0,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "IVECO",
+    "modelo": "TECTOR 170 E 25T",
+    "motor": "6.0 24V EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 11.6,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "IVECO",
+    "modelo": "TECTOR 240 E 25",
+    "motor": "6.0 24V EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 11.6,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "IVECO",
+    "modelo": "TECTOR 240 E 25S",
+    "motor": "6.0 24V EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 11.6,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "IVECO",
+    "modelo": "TECTOR 260 E 25",
+    "motor": "6.0 24V EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 11.6,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "IVECO",
+    "modelo": "DAILY 40.13",
+    "motor": "2.8 IVECO 8140.43 EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 7.0,
+    "certificacao": "API CI-4",
+    "codigos_produto": [
+      6
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "IVECO",
+    "modelo": "DAILY 49.10",
+    "motor": "2.8 IVECO 8140.43 EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 7.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "IVECO",
+    "modelo": "DAILY 50.13",
+    "motor": "2.8 IVECO 8140.43 EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 7.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "IVECO",
+    "modelo": "DAILY 60.13",
+    "motor": "2.8 IVECO 8140.43 EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 7.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "IVECO",
+    "modelo": "DAILY 35 S 14",
+    "motor": "3.0 16V IVECO F1 EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 7.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "IVECO",
+    "modelo": "DAILY 45 S 17",
+    "motor": "3.0 16V IVECO F1 EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 7.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "IVECO",
+    "modelo": "DAILY 55 S 17",
+    "motor": "3.0 16V IVECO F1 EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 7.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "IVECO",
+    "modelo": "DAILY 70 S 17",
+    "motor": "3.0 16V IVECO F1 EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 7.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "IVECO",
+    "modelo": "VERTS 90 V18",
+    "motor": "4.0 16V FPT NEF4 EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 9.3,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "IVECO",
+    "modelo": "VERTS 130 V18",
+    "motor": "4.0 16V FPT NEF4 EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 9.3,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "IVECO",
+    "modelo": "TECTOR ATTACK",
+    "motor": "4.0 16V FPT NEF4 EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 9.3,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "IVECO",
+    "modelo": "170 E 22",
+    "motor": "4.0 16V FPT NEF4 EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 9.3,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "IVECO",
+    "modelo": "TECTOR ATTACK",
+    "motor": "6.0 16V FPT NEF6 EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 20.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "IVECO",
+    "modelo": "240 E 28",
+    "motor": "6.0 16V FPT NEF6 EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 20.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "IVECO",
+    "modelo": "TECTOR 170 E 28",
+    "motor": "6.0 16V FPT NEF6 EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 20.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "IVECO",
+    "modelo": "TECTOR 170 E 28 S",
+    "motor": "6.0 16V FPT NEF6 EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 20.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "IVECO",
+    "modelo": "TECTOR 240 E 28",
+    "motor": "8.0 24V EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 25.5,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "IVECO",
+    "modelo": "CURSOR 450 E 33 T",
+    "motor": "8.0 24V EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 25.5,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "IVECO",
+    "modelo": "TRAKKER 410 T44",
+    "motor": "8.0 24V EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 25.5,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "IVECO",
+    "modelo": "TRAKKER 410 T48",
+    "motor": "8.0 24V EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 25.5,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "IVECO",
+    "modelo": "TRAKKER 740 T44 T",
+    "motor": "8.0 24V EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 25.5,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "IVECO",
+    "modelo": "TRAKKER 740 T48 T",
+    "motor": "13.0 24V EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 32.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "IVECO",
+    "modelo": "STRALIS 490 S38 T",
+    "motor": "13.0 24V EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 32.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "IVECO",
+    "modelo": "STRALIS 490 S41 T",
+    "motor": "13.0 24V EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 32.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "IVECO",
+    "modelo": "STRALIS 490 S46 T",
+    "motor": "13.0 24V EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 32.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "IVECO",
+    "modelo": "STRALIS 570 S38 T",
+    "motor": "13.0 24V EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 32.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "IVECO",
+    "modelo": "STRALIS 570 S41 T",
+    "motor": "13.0 24V EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 32.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "IVECO",
+    "modelo": "STRALIS 570 S46 T",
+    "motor": "13.0 24V EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 32.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "IVECO",
+    "modelo": "STRALIS 740 S41",
+    "motor": "13.0 24V EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 32.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "IVECO",
+    "modelo": "STRALIS 740 S46",
+    "motor": "13.0 24V EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 32.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "VOLVO",
+    "modelo": "FH 12.340",
+    "motor": "D 12D",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 33.0,
+    "certificacao": "API CK-4; ACEA E9/E7-16",
+    "codigos_produto": [
+      2
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9858
+  },
+  {
+    "marca": "VOLVO",
+    "modelo": "FH 12.380",
+    "motor": "D 12D",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 33.0,
+    "certificacao": "API CK-4; ACEA E9/E7-16",
+    "codigos_produto": [
+      2
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9858
+  },
+  {
+    "marca": "VOLVO",
+    "modelo": "FH 12.400",
+    "motor": "D 13A",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 33.0,
+    "certificacao": "API CK-4; ACEA E9/E7-16",
+    "codigos_produto": [
+      2
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9459
+  },
+  {
+    "marca": "VOLVO",
+    "modelo": "FH 12.420",
+    "motor": "D 12D",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 33.0,
+    "certificacao": "API CK-4; ACEA E9/E7-16",
+    "codigos_produto": [
+      2
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9858
+  },
+  {
+    "marca": "VOLVO",
+    "modelo": "FH 12.460",
+    "motor": "D 12D",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 33.0,
+    "certificacao": "API CK-4; ACEA E9/E7-16",
+    "codigos_produto": [
+      2
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9447
+  },
+  {
+    "marca": "VOLVO",
+    "modelo": "FH 12.520",
+    "motor": "D 13A",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 33.0,
+    "certificacao": "API CK-4; ACEA E9/E7-16",
+    "codigos_produto": [
+      2
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9858
+  },
+  {
+    "marca": "VOLVO",
+    "modelo": "FM 12.340",
+    "motor": "D 12D",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 33.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9858
+  },
+  {
+    "marca": "VOLVO",
+    "modelo": "FM 12.380",
+    "motor": "D 12D",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 33.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9858
+  },
+  {
+    "marca": "VOLVO",
+    "modelo": "FM 12.400",
+    "motor": "D 13A 33,0",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 33.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9703
+  },
+  {
+    "marca": "VOLVO",
+    "modelo": "FM 12.420",
+    "motor": "D 12D",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 33.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.951
+  },
+  {
+    "marca": "VOLVO",
+    "modelo": "FM 12.460",
+    "motor": "D 12D",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 33.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.951
+  },
+  {
+    "marca": "VOLVO",
+    "modelo": "FM 12.480",
+    "motor": "D 13A",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 33.0,
+    "certificacao": "API CJ-4/SN",
+    "codigos_produto": [
+      4
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9858
+  },
+  {
+    "marca": "VOLVO",
+    "modelo": "FM 12.520",
+    "motor": "D 13A",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 33.0,
+    "certificacao": "API CJ-4/SN",
+    "codigos_produto": [
+      4
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9858
+  },
+  {
+    "marca": "VOLVO",
+    "modelo": "NH 12.340",
+    "motor": "D 13A",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 33.0,
+    "certificacao": "API CJ-4/SN",
+    "codigos_produto": [
+      4
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9858
+  },
+  {
+    "marca": "VOLVO",
+    "modelo": "NH 12.380",
+    "motor": "D 12D",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 33.0,
+    "certificacao": "API CJ-4/SN",
+    "codigos_produto": [
+      4
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9858
+  },
+  {
+    "marca": "VOLVO",
+    "modelo": "NH 12.420",
+    "motor": "D 12D",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 33.0,
+    "certificacao": "API CJ-4/SN",
+    "codigos_produto": [
+      4
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9858
+  },
+  {
+    "marca": "VOLVO",
+    "modelo": "NH 12.460",
+    "motor": "D 12A 36,0",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 33.0,
+    "certificacao": "API CJ-4/SN",
+    "codigos_produto": [
+      4
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9858
+  },
+  {
+    "marca": "VOLVO",
+    "modelo": "FM 370",
+    "motor": "D 12A 36,0",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 33.0,
+    "certificacao": "API CJ-4/SN",
+    "codigos_produto": [
+      4
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9305
+  },
+  {
+    "marca": "VOLVO",
+    "modelo": "FM 400",
+    "motor": "D 12A 36,0",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 33.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9858
+  },
+  {
+    "marca": "VOLVO",
+    "modelo": "FM 440",
+    "motor": "D 12A 36,0",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 33.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9447
+  },
+  {
+    "marca": "VOLVO",
+    "modelo": "FM 480",
+    "motor": "D 13A 37.0",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 33.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9185
+  },
+  {
+    "marca": "VOLVO",
+    "modelo": "FMX 370",
+    "motor": "D 13A 37.0",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 33.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9185
+  },
+  {
+    "marca": "VOLVO",
+    "modelo": "FMX 400",
+    "motor": "D 13A 37.0",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 33.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9185
+  },
+  {
+    "marca": "VOLVO",
+    "modelo": "FMX 440",
+    "motor": "D 13A 37.0",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 33.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9185
+  },
+  {
+    "marca": "VOLVO",
+    "modelo": "FMX 480",
+    "motor": "D 13A 37.0",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 33.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9185
+  },
+  {
+    "marca": "VOLVO",
+    "modelo": "FH 400",
+    "motor": "D 13A 37.0",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 33.0,
+    "certificacao": "API CK-4; ACEA E9/E7-16",
+    "codigos_produto": [
+      2
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9185
+  },
+  {
+    "marca": "VOLVO",
+    "modelo": "FH 440",
+    "motor": "D 13A 37.0",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 33.0,
+    "certificacao": "API CK-4; ACEA E9/E7-16",
+    "codigos_produto": [
+      2
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9185
+  },
+  {
+    "marca": "VOLVO",
+    "modelo": "FH 480",
+    "motor": "D 13C 33,0",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 33.0,
+    "certificacao": "API CK-4; ACEA E9/E7-16",
+    "codigos_produto": [
+      2
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9606
+  },
+  {
+    "marca": "VOLVO",
+    "modelo": "FH 520",
+    "motor": "D 13C 33,0",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 33.0,
+    "certificacao": "API CK-4; ACEA E9/E7-16",
+    "codigos_produto": [
+      2
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9606
+  },
+  {
+    "marca": "VOLVO",
+    "modelo": "FH 420",
+    "motor": "D 13C 33,0",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 33.0,
+    "certificacao": "API CK-4; ACEA E9/E7-16",
+    "codigos_produto": [
+      2
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9606
+  },
+  {
+    "marca": "VOLVO",
+    "modelo": "FH 460",
+    "motor": "D 13C 33,0",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 33.0,
+    "certificacao": "API CK-4; ACEA E9/E7-16",
+    "codigos_produto": [
+      2
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9606
+  },
+  {
+    "marca": "VOLVO",
+    "modelo": "FH 500",
+    "motor": "D 13C 33,0",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 33.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9141
+  },
+  {
+    "marca": "VOLVO",
+    "modelo": "FH 540",
+    "motor": "D 13C 33,0",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 33.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9606
+  },
+  {
+    "marca": "VOLVO",
+    "modelo": "FM 11",
+    "motor": "370 36,5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 33.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9396
+  },
+  {
+    "marca": "VOLVO",
+    "modelo": "FMX 13",
+    "motor": "D 13C",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 33.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9858
+  },
+  {
+    "marca": "VOLVO",
+    "modelo": "FMX 11",
+    "motor": "370 36,0",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 37.0,
+    "certificacao": "API CJ-4/SN",
+    "codigos_produto": [
+      4
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9147
+  },
+  {
+    "marca": "VOLVO",
+    "modelo": "VM 220",
+    "motor": "220 16.9",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 37.0,
+    "certificacao": "API CJ-4/SN",
+    "codigos_produto": [
+      4
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9147
+  },
+  {
+    "marca": "VOLVO",
+    "modelo": "VM 270",
+    "motor": "270",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 37.0,
+    "certificacao": "API CJ-4/SN",
+    "codigos_produto": [
+      4
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9147
+  },
+  {
+    "marca": "VOLKSWAGEN",
+    "modelo": "VM 330",
+    "motor": "330",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 23.0,
+    "certificacao": "API CK-4; ACEA E9/E7-16",
+    "codigos_produto": [
+      2
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.988
+  },
+  {
+    "marca": "VOLKSWAGEN",
+    "modelo": "13.170 E",
+    "motor": "CUMMINS INT 4 ISBE",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 9.2,
+    "certificacao": "API CK-4; ACEA E9/E7-16",
+    "codigos_produto": [
+      2
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9621
+  },
+  {
+    "marca": "VOLKSWAGEN",
+    "modelo": "13.180 E",
+    "motor": "MWM 4.12 TCE",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 14.3,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9242
+  },
+  {
+    "marca": "VOLKSWAGEN",
+    "modelo": "15.170 E",
+    "motor": "MWM 229",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 14.3,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9839
+  },
+  {
+    "marca": "VOLKSWAGEN",
+    "modelo": "15.180 E",
+    "motor": "MWM 4.12 TCE",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 14.3,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.976
+  },
+  {
+    "marca": "VOLKSWAGEN",
+    "modelo": "17.250 E",
+    "motor": "CUMMINS ISC 320",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 17.5,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.8537
+  },
+  {
+    "marca": "VOLKSWAGEN",
+    "modelo": "19.320 E",
+    "motor": "CUMMINS INT. 6 ISBE",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 20.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9791
+  },
+  {
+    "marca": "VOLKSWAGEN",
+    "modelo": "19.370 E",
+    "motor": "MWM INT. NGD 370",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 44.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9707
+  },
+  {
+    "marca": "VOLKSWAGEN",
+    "modelo": "23.250 E",
+    "motor": "CUMMINS INT. 4 ISBE",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 44.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9674
+  },
+  {
+    "marca": "VOLKSWAGEN",
+    "modelo": "24.320 E",
+    "motor": "CUMMINS ISC T. INTERCOOLER",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 21.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9588
+  },
+  {
+    "marca": "VOLKSWAGEN",
+    "modelo": "25.370 E",
+    "motor": "MWM INT. NGD 370",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 44.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.988
+  },
+  {
+    "marca": "VOLKSWAGEN",
+    "modelo": "26.260 E",
+    "motor": "MWM 6.12 TCE",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 22.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.988
+  },
+  {
+    "marca": "VOLKSWAGEN",
+    "modelo": "31.260 E",
+    "motor": "MWM 6.12 TCE",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 22.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9467
+  },
+  {
+    "marca": "VOLKSWAGEN",
+    "modelo": "31.320 E",
+    "motor": "CUMMINS CONST. 6X6",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 21.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.988
+  },
+  {
+    "marca": "VOLKSWAGEN",
+    "modelo": "31.370 E",
+    "motor": "MWM INT. NGD 370",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 44.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9825
+  },
+  {
+    "marca": "VOLKSWAGEN",
+    "modelo": "5.140 E",
+    "motor": "MWM 6.12 TCE",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 22.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9503
+  },
+  {
+    "marca": "VOLKSWAGEN",
+    "modelo": "8.150 E",
+    "motor": "MWM 4.10 TCA",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 14.2,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9682
+  },
+  {
+    "marca": "VOLKSWAGEN",
+    "modelo": "8.150 E",
+    "motor": "MWM 4.08 TCE",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 8.5,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9834
+  },
+  {
+    "marca": "VOLKSWAGEN",
+    "modelo": "9.150 E",
+    "motor": "5.9 L SOHC INT. 6",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 9.5,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9489
+  },
+  {
+    "marca": "VOLKSWAGEN",
+    "modelo": "9.150 E",
+    "motor": "CUMMINS INT. 6",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 9.5,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9769
+  },
+  {
+    "marca": "VOLKSWAGEN",
+    "modelo": "DELIVERY 5.150",
+    "motor": "CUMMINS ISF 150",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 13.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.988
+  },
+  {
+    "marca": "VOLKSWAGEN",
+    "modelo": "DELIVERY 8.160",
+    "motor": "CUMMINS ISF 160",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 13.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.988
+  },
+  {
+    "marca": "VOLKSWAGEN",
+    "modelo": "DELIVERY 9.160",
+    "motor": "CUMMINS ISF 160",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 13.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.988
+  },
+  {
+    "marca": "VOLKSWAGEN",
+    "modelo": "DELIVERY 10.160",
+    "motor": "CUMMINS ISF 160",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 13.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.988
+  },
+  {
+    "marca": "VOLKSWAGEN",
+    "modelo": "CONSTELATION 17.280",
+    "motor": "MAN D08 36 280",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 27.5,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9774
+  },
+  {
+    "marca": "VOLKSWAGEN",
+    "modelo": "CONSTELATION 24.280",
+    "motor": "MAN D08 36 280",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 27.5,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9774
+  },
+  {
+    "marca": "VOLKSWAGEN",
+    "modelo": "CONSTELATION 26.280",
+    "motor": "MAN D08 36 280",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 27.5,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9774
+  },
+  {
+    "marca": "VOLKSWAGEN",
+    "modelo": "CONSTELATION 31.280",
+    "motor": "MAN D08 36 280",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 27.5,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9774
+  },
+  {
+    "marca": "VOLKSWAGEN",
+    "modelo": "CONST / WORKER",
+    "motor": "MAN D08 34 190",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 16.5,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9417
+  },
+  {
+    "marca": "VOLKSWAGEN",
+    "modelo": "13.190",
+    "motor": "MAN D08 34 190",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 16.5,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.988
+  },
+  {
+    "marca": "VOLKSWAGEN",
+    "modelo": "15.190",
+    "motor": "MAN D08 34 190",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 16.5,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.988
+  },
+  {
+    "marca": "VOLKSWAGEN",
+    "modelo": "17.190",
+    "motor": "MAN D08 34 190",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 16.5,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.988
+  },
+  {
+    "marca": "SCANIA",
+    "modelo": "G 380/ G 420/ G 470",
+    "motor": "D 12",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 33.0,
+    "certificacao": "API CK-4; ACEA E9/E7-16",
+    "codigos_produto": [
+      2
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "SCANIA",
+    "modelo": "P/R/T/124",
+    "motor": "DSC 12",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 31.0,
+    "certificacao": "API CK-4; ACEA E9/E7-16",
+    "codigos_produto": [
+      2
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "SCANIA",
+    "modelo": "P 93 / P94",
+    "motor": "DC9 24V SOHV L6",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 29.5,
+    "certificacao": "API CK-4; ACEA E9/E7-16",
+    "codigos_produto": [
+      2
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "SCANIA",
+    "modelo": "P 93 / P94",
+    "motor": "DC9 03 / 02",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 29.5,
+    "certificacao": "API CK-4; ACEA E9/E7-16",
+    "codigos_produto": [
+      2
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "SCANIA",
+    "modelo": "R 112",
+    "motor": "DC 11",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 25.0,
+    "certificacao": "API CK-4; ACEA E9/E7-16",
+    "codigos_produto": [
+      2
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.8803
+  },
+  {
+    "marca": "SCANIA",
+    "modelo": "R 113 (H)",
+    "motor": "DSC 11 75",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 25.0,
+    "certificacao": "API CK-4; ACEA E9/E7-16",
+    "codigos_produto": [
+      2
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.8803
+  },
+  {
+    "marca": "SCANIA",
+    "modelo": "R 113 (H)",
+    "motor": "DSC 14",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 25.0,
+    "certificacao": "API CK-4; ACEA E9/E7-16",
+    "codigos_produto": [
+      2
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.8803
+  },
+  {
+    "marca": "SCANIA",
+    "modelo": "R 143",
+    "motor": "DSC 12 02 H",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 30.0,
+    "certificacao": "API CK-4; ACEA E9/E7-16",
+    "codigos_produto": [
+      2
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "SCANIA",
+    "modelo": "R 143",
+    "motor": "DSC 14 03, 04, 06 H",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 30.0,
+    "certificacao": "API CK-4; ACEA E9/E7-16",
+    "codigos_produto": [
+      2
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "SCANIA",
+    "modelo": "R 164",
+    "motor": "DC 16",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 25.0,
+    "certificacao": "API CK-4; ACEA E9/E7-16",
+    "codigos_produto": [
+      2
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "SCANIA",
+    "modelo": "R 164",
+    "motor": "DC 16 02",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 31.6,
+    "certificacao": "API CK-4; ACEA E9/E7-16",
+    "codigos_produto": [
+      2
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "SCANIA",
+    "modelo": "R 420",
+    "motor": "DC 12 01",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 31.6,
+    "certificacao": "API CK-4; ACEA E9/E7-16",
+    "codigos_produto": [
+      2
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "SCANIA",
+    "modelo": "R 420",
+    "motor": "DT 12 06",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 33.0,
+    "certificacao": "API CK-4; ACEA E9/E7-16",
+    "codigos_produto": [
+      2
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "SCANIA",
+    "modelo": "R 440",
+    "motor": "DT 12 06",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 33.0,
+    "certificacao": "API CK-4; ACEA E9/E7-16",
+    "codigos_produto": [
+      2
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "SCANIA",
+    "modelo": "R 470",
+    "motor": "DC 11",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 30.0,
+    "certificacao": "API CK-4; ACEA E9/E7-16",
+    "codigos_produto": [
+      2
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "SCANIA",
+    "modelo": "R 500",
+    "motor": "DT 12 06",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 30.0,
+    "certificacao": "API CK-4; ACEA E9/E7-16",
+    "codigos_produto": [
+      2
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "SCANIA",
+    "modelo": "R 580",
+    "motor": "DC 16 03",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 30.0,
+    "certificacao": "API CK-4; ACEA E9/E7-16",
+    "codigos_produto": [
+      2
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "SCANIA",
+    "modelo": "T 112",
+    "motor": "DSC 11 ES",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 29.5,
+    "certificacao": "API CK-4; ACEA E9/E7-16",
+    "codigos_produto": [
+      2
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "SCANIA",
+    "modelo": "T 113",
+    "motor": "DSC11",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 23.0,
+    "certificacao": "API CK-4; ACEA E9/E7-16",
+    "codigos_produto": [
+      2
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "SCANIA",
+    "modelo": "T113",
+    "motor": "DS 14",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 22.0,
+    "certificacao": "API CK-4; ACEA E9/E7-16",
+    "codigos_produto": [
+      2
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "SCANIA",
+    "modelo": "T 114",
+    "motor": "DSC11 01 UI/EDC EURO 2",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 23.0,
+    "certificacao": "API CK-4; ACEA E9/E7-16",
+    "codigos_produto": [
+      2
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "SCANIA",
+    "modelo": "T 142",
+    "motor": "DSC12 02 H",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 30.0,
+    "certificacao": "API CK-4; ACEA E9/E7-16",
+    "codigos_produto": [
+      2
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "SCANIA",
+    "modelo": "T 143",
+    "motor": "DSC12 02 H",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 25.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "SCANIA",
+    "modelo": "T 143",
+    "motor": "DSC 14 03, 04, 06 H",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 25.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "SCANIA",
+    "modelo": "P 250",
+    "motor": "DSC 14 03, 04, 06 H",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 25.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "SCANIA",
+    "modelo": "P 270",
+    "motor": "9.3 DC9 EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 31.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "SCANIA",
+    "modelo": "P 310",
+    "motor": "9.3 DC9 EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 31.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "SCANIA",
+    "modelo": "P 360",
+    "motor": "9.3 DC9 EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 31.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "SCANIA",
+    "modelo": "G 360",
+    "motor": "12.7 DC13 EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 36.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "SCANIA",
+    "modelo": "G 400",
+    "motor": "12.7 DC13 EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 36.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "SCANIA",
+    "modelo": "G 440",
+    "motor": "12.7 DC13 EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 36.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "SCANIA",
+    "modelo": "G 480",
+    "motor": "12.7 DC13 EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 36.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "SCANIA",
+    "modelo": "R 400",
+    "motor": "12.7 DC13 EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 36.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "SCANIA",
+    "modelo": "R 440",
+    "motor": "15.6 DC16 EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 32.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "SCANIA",
+    "modelo": "R 480",
+    "motor": "15.6 DC16 EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 32.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "SCANIA",
+    "modelo": "R 560",
+    "motor": "15.6 DC16 EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 32.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "SCANIA",
+    "modelo": "R 620",
+    "motor": "15.6 DC16 EURO 5",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 32.0,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  },
+  {
+    "marca": "SHOCKBLOC",
+    "modelo": "R 620",
+    "motor": "9.7",
+    "ano_inicio": null,
+    "ano_fim": null,
+    "viscosidade": "15W-40",
+    "capacidade_litros": 36.6,
+    "certificacao": "API CI-4; MB-Approval 228.3",
+    "codigos_produto": [
+      3
+    ],
+    "tipo_veiculo": "pesado",
+    "status": "extraida_ocr_validada",
+    "confianca_ocr": 0.9
+  }
+]

@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": "wega-linha-leve-catalogo",
+      "filename": "wega.pdf",
+      "manufacturer": "WEGA",
+      "title": "Catalogo Wega Linha Leve",
+      "type": "catalogo_aplicacao_correspondencia",
+      "parser": "wega_light"
+    },
+    {
+      "id": "mann-crossref-oleo-2022-09",
+      "filename": "Tabela_CrossRef_Blindados.2022.09.pdf",
+      "manufacturer": "MANN-FILTER",
+      "title": "Tabela de conversao de filtros de oleo",
+      "type": "tabela_correspondencia",
+      "parser": "mann_oil_cross"
+    },
+    {
+      "id": "mann-crossref-ar-combustivel",
+      "filename": "SAIDA_WEB_Folheto_Cross_Filtros_do_Ar_e_Combust\u00edvel_op2.pdf",
+      "manufacturer": "MANN-FILTER",
+      "title": "Tabela de conversao de filtros de ar e combustivel",
+      "type": "tabela_correspondencia",
+      "parser": "mann_air_fuel_cross"
+    },
+    {
+      "id": "mann-linha-leve-2021-06",
+      "filename": "Tabela_de_Parede_Linha_Leve_-_Junho_2021_-_WEB.pdf",
+      "manufacturer": "MANN-FILTER",
+      "title": "Tabela de aplicacao linha leve junho 2021",
+      "type": "catalogo_aplicacao",
+      "parser": "page_index"
+    },
+    {
+      "id": "mann-linha-pesada-2022-04",
+      "filename": "tabela_de_parede_linha_pesada_abril_2022_web.pdf",
+      "manufacturer": "MANN-FILTER",
+      "title": "Tabela de aplicacao linha pesada abril 2022",
+      "type": "catalogo_aplicacao",
+      "parser": "page_index"
+    },
+    {
+      "id": "wega-cambio-automatico-2023-2024",
+      "filename": "catalogo-cambio-aut-wega-2023-2024.pdf",
+      "manufacturer": "WEGA",
+      "title": "Catalogo de filtros de cambio automatico 2023-2024",
+      "type": "catalogo_aplicacao",
+      "parser": "page_index"
+    },
+    {
+      "id": "wega-motos-2019",
+      "filename": "CATALOGO-WEGA-LINHA-MOTOS-2019.pdf",
+      "manufacturer": "WEGA",
+      "title": "Catalogo Wega linha motos 2019",
+      "type": "catalogo_aplicacao",
+      "parser": "page_index"
+    },
+    {
+      "id": "tecfil-max-vision-v2",
+      "filename": "catalogo-tecfil-max-vision_v2.pdf",
+      "manufacturer": "TECFIL",
+      "title": "Catalogo Tecfil Max Vision v2",
+      "type": "catalogo_produto",
+      "parser": "page_index"
+    }
+  ]
+}

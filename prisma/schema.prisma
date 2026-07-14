@@ -1,0 +1,427 @@
+// Prisma schema — Novomec (migração full stack, Fase 4).
+// Unifica veiculos.db + catalogo.db em um único SQLite (prisma/dev.db).
+// Nomes de tabela/coluna preservam o legado (@@map/@map) para que o SQL de
+// ranking portado de server.js funcione sem alterações. Colunas vestigiais de
+// `aplicacoes` são preservadas por ora (D-003); remoção fica para a Fase 5.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model aplicacoes {
+  CodigoAplicacao          Int     @id @default(autoincrement())
+  DescricaoFabricante      String?
+  DescricaoAplicacao       String?
+  Versao                   String?
+  Motor                    String?
+  AnoInicial               String?
+  AnoFinal                 String?
+  Combustivel              String?
+  FiltroArCabine           String?
+  LocalArCabine            String?
+  FiltroAr1                String?
+  FiltroLub1               String?
+  FiltroComb1              String?
+  FiltroComb2              String?
+  FiltroTransmissao        String?
+  FiltroCambioAuto         String?
+  search_text              String?
+  ComplementoAplicacao3_1  String?
+  ComplementoAplicacao3_2  String?
+  ComplementoAplicacao3_3  String?
+  ComplementoAplicacao3_4  String?
+  ComplementoAplicacao3_5  String?
+  ComplementoAplicacao3_6  String?
+  ComplementoAplicacao3_7  String?
+  ComplementoAplicacao3_8  String?
+  ComplementoAplicacao3_9  String?
+  ComplementoAplicacao3_10 String?
+  ComplementoAplicacao3_11 String?
+  ComplementoAplicacao3_12 String?
+  ComplementoAplicacao3_13 String?
+  ComplementoAplicacao3_14 String?
+  ComplementoAplicacao3_15 String?
+  ComplementoAplicacao3_16 String?
+  ComplementoAplicacao3_17 String?
+  ComplementoAplicacao3_18 String?
+  ComplementoAplicacao3_19 String?
+  ComplementoAplicacao3_20 String?
+  ComplementoAplicacao3_21 String?
+  ComplementoAplicacao3_22 String?
+  ComplementoAplicacao3_23 String?
+  ComplementoAplicacao3_24 String?
+  ComplementoAplicacao3_25 String?
+  ComplementoAplicacao3_26 String?
+  ComplementoAplicacao3_27 String?
+  ComplementoAplicacao3_28 String?
+  ComplementoAplicacao3_29 String?
+  ComplementoAplicacao3_30 String?
+  ComplementoAplicacao3_31 String?
+  ComplementoAplicacao3_32 String?
+  ComplementoAplicacao3_33 String?
+  ComplementoAplicacao3_34 String?
+  ComplementoAplicacao3_35 String?
+  ComplementoAplicacao3_36 String?
+  ComplementoAplicacao3_37 String?
+  ComplementoAplicacao3_38 String?
+  ComplementoAplicacao3_39 String?
+  ComplementoAplicacao3_40 String?
+  ComplementoAplicacao3_41 String?
+  ComplementoAplicacao3_42 String?
+  ComplementoAplicacao3_43 String?
+  ComplementoAplicacao3_44 String?
+  ComplementoAplicacao3_45 String?
+  ComplementoAplicacao3_46 String?
+  ComplementoAplicacao3_47 String?
+  ComplementoAplicacao3_48 String?
+  ComplementoAplicacao3_49 String?
+  ComplementoAplicacao3_50 String?
+
+  @@index([search_text], map: "idx_search")
+}
+
+model brand_aliases {
+  alias      String @id
+  fabricante String
+}
+
+model cross_references {
+  codigo_original String
+  marca           String
+  codigo_marca    String
+  consultado_em   String? @default(dbgenerated("(datetime('now','localtime'))"))
+  categoria       String?
+  fonte           String?
+  verificado      Int     @default(0)
+  revisado_em     String?
+
+  @@id([codigo_original, marca, codigo_marca])
+  @@index([codigo_original, categoria, verificado], map: "idx_cross_refs_verified_category")
+}
+
+model oleo_capacidade {
+  id                Int     @id @default(autoincrement())
+  marca             String
+  modelo            String
+  motor             String?
+  ano_inicio        Int?
+  ano_fim           Int?
+  capacidade_litros Float
+  fonte             String?
+  verificado        Int?    @default(1)
+  viscosidade       String?
+  certificacao      String?
+  tipo_veiculo      String? @default("leve")
+
+  @@unique([marca, modelo, motor, ano_inicio], map: "uq_oleo_capacidade_veiculo")
+}
+
+model oleo_specs {
+  id                 Int     @id @default(autoincrement())
+  veiculo_marca      String
+  veiculo_modelo     String?
+  veiculo_motor      String?
+  veiculo_ano_inicio Int?
+  veiculo_ano_fim    Int?
+  viscosidade        String?
+  capacidade_litros  Float?
+  certificacao       String?
+  fonte              String? @default("manual")
+  verificado         Int?    @default(0)
+
+  @@unique([veiculo_marca, veiculo_modelo, veiculo_motor, veiculo_ano_inicio], map: "uq_oleo_specs_veiculo")
+}
+
+model veiculos_cache {
+  placa                     String  @id
+  marca                     String?
+  modelo                    String?
+  ano_modelo                Int?
+  ano_fabricacao            Int?
+  cor                       String?
+  chassi                    String?
+  codigo_fipe               String?
+  valor_fipe                String?
+  mes_referencia            String?
+  filtro_encontrado         Int?    @default(0)
+  codigo_filtro_oleo        String?
+  codigo_filtro_ar          String?
+  codigo_filtro_combustivel String?
+  codigo_filtro_cabine      String?
+  dados_brutos              String?
+  consultado_em             String? @default(dbgenerated("(datetime('now','localtime'))"))
+  atualizado_em             String? @default(dbgenerated("(datetime('now','localtime'))"))
+  dados_ia                  String?
+  motor                     String?
+}
+
+model veiculos_filtros {
+  id                        Int     @id @default(autoincrement())
+  marca                     String
+  modelo                    String
+  ano_inicio                Int?
+  ano_fim                   Int?
+  motor                     String?
+  codigo_filtro_oleo        String?
+  codigo_filtro_ar          String?
+  codigo_filtro_combustivel String?
+  codigo_filtro_cabine      String?
+  codigo_filtro_oleo_cambio String?
+  observacao                String?
+  fonte                     String? @default("manual")
+  atualizado_em             String? @default(dbgenerated("(datetime('now','localtime'))"))
+
+  @@unique([marca, modelo, ano_inicio, ano_fim, motor], map: "uq_veiculos_filtros_aplicacao")
+}
+
+model produtos {
+  id           Int     @id @default(autoincrement())
+  codigo       String? @unique
+  tipo         String?
+  imagem       String?
+  dimensoes    String?
+  descricao_es String?
+  descricao_en String?
+  ean          String?
+}
+
+model fontes_tecnicas {
+  id             String                @id
+  fabricante     String
+  titulo         String
+  tipo           String
+  url            String                @unique
+  dominio        String
+  oficial        Int                   @default(0)
+  versao         String?
+  publicado_em   String?
+  consultado_em  String
+  hash_documento String?
+  arquivo_local  String?
+  ativo          Int                   @default(1)
+  evidencias     evidencias_tecnicas[]
+
+  @@index([fabricante, ativo], map: "idx_fontes_tecnicas_fabricante")
+}
+
+model evidencias_tecnicas {
+  id                        String          @id
+  fonte_id                  String
+  categoria                 String
+  marca                     String
+  modelo                    String
+  motor                     String?
+  ano_inicio                Int?
+  ano_fim                   Int?
+  viscosidade_referencia    String?
+  viscosidades_alternativas String?
+  capacidade_com_filtro     Float?
+  capacidade_sem_filtro     Float?
+  certificacao              String?
+  pagina_inicio             Int?
+  pagina_fim                Int?
+  resumo                    String?
+  observacao_aplicabilidade String?
+  status                    String          @default("candidata")
+  revisado_em               String?
+  revisado_por              String?
+  fonte                     fontes_tecnicas @relation(fields: [fonte_id], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@index([categoria, marca, modelo], map: "idx_evidencias_busca")
+  @@index([status], map: "idx_evidencias_status")
+}
+
+model pesquisas_tecnicas {
+  chave         String  @id
+  categoria     String
+  marca         String
+  modelo        String
+  ano           Int?
+  motor         String?
+  status        String  @default("pendente")
+  motivo        String?
+  tentativas    Int     @default(1)
+  solicitado_em String
+  atualizado_em String
+
+  @@index([status, categoria], map: "idx_pesquisas_status")
+}
+
+model fontes_lubrificacao {
+  id                  String                       @id
+  nome                String
+  fabricante          String?
+  titulo              String
+  tipo                String
+  autoridade          String
+  escopo              String?
+  origem_url          String?
+  dominio             String?
+  arquivo_local       String?
+  hash_documento      String?
+  versao              String?
+  publicado_em        String?
+  consultado_em       String
+  paginas             Int?
+  status_extracao     String                       @default("catalogada")
+  ativo               Int                          @default(1)
+  recomendacoes       recomendacoes_lubrificacao[]
+
+  @@index([tipo, ativo], map: "idx_fontes_lubrificacao_tipo")
+  @@index([hash_documento], map: "idx_fontes_lubrificacao_hash")
+}
+
+model recomendacoes_lubrificacao {
+  id                  String               @id
+  chave               String               @unique
+  fonte_id            String
+  marca               String
+  modelo              String
+  motor               String?
+  ano_inicio          Int?
+  ano_fim             Int?
+  viscosidade         String?
+  capacidade_litros   Float?
+  capacidade_contexto String?
+  certificacao        String?
+  produto             String?
+  codigos_produto     String?
+  tipo_veiculo        String               @default("leve")
+  pagina              Int?
+  status              String               @default("extraida")
+  dados_brutos        String?
+  importado_em        String
+  fonte               fontes_lubrificacao @relation(fields: [fonte_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@index([marca, modelo, ano_inicio, ano_fim], map: "idx_recomendacoes_lubrificacao_busca")
+  @@index([fonte_id, status], map: "idx_recomendacoes_lubrificacao_fonte")
+}
+
+model consultas_lubrificante_api {
+  chave               String  @id
+  provedor            String
+  marca               String
+  modelo              String
+  ano                 Int?
+  motor               String?
+  veiculo_externo_id  String?
+  correspondencia     String?
+  status              String
+  resposta_json       String?
+  erro                String?
+  consultado_em       String
+  expira_em           String
+
+  @@index([provedor, status, expira_em], map: "idx_consultas_lubrificante_api_cache")
+}
+
+model fontes_identidade_veicular {
+  id                String                   @id
+  titulo            String
+  arquivo_local     String                   @unique
+  hash_documento    String                   @unique
+  tamanho_bytes     BigInt
+  modificado_em     String
+  publicado_em      String?
+  importado_em      String
+  linhas_processadas BigInt                  @default(0)
+  ativo             Int                      @default(1)
+  veiculos          frota_nacional_veiculos[]
+
+  @@index([ativo, publicado_em], map: "idx_fontes_identidade_veicular_ativo")
+}
+
+model frota_nacional_veiculos {
+  fonte_id                 String
+  marca_modelo             String
+  marca                    String?
+  modelo                   String?
+  marca_modelo_normalizado String
+  ano_fabricacao           Int
+  quantidade               BigInt
+  fonte                    fontes_identidade_veicular @relation(fields: [fonte_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@id([fonte_id, marca_modelo_normalizado, ano_fabricacao])
+  @@index([marca_modelo_normalizado, ano_fabricacao], map: "idx_frota_nacional_identidade_ano")
+  @@index([marca, modelo, ano_fabricacao], map: "idx_frota_nacional_marca_modelo_ano")
+}
+
+model fontes_catalogo_filtros {
+  id               String                              @id
+  fabricante       String?
+  titulo           String
+  tipo             String
+  arquivo_local    String                              @unique
+  hash_documento   String
+  total_paginas    Int
+  paginas_com_texto Int                                @default(0)
+  paginas_com_ocr  Int                                @default(0)
+  status_extracao  String                              @default("catalogada")
+  importado_em     String
+  ativo            Int                                 @default(1)
+  paginas          paginas_catalogo_filtros[]
+  aplicacoes       aplicacoes_catalogo_filtros[]
+  correspondencias correspondencias_catalogo_filtros[]
+
+  @@index([fabricante, ativo], map: "idx_fontes_catalogo_filtros_fabricante")
+  @@index([hash_documento], map: "idx_fontes_catalogo_filtros_hash")
+}
+
+model paginas_catalogo_filtros {
+  id         String                   @id
+  fonte_id   String
+  pagina     Int
+  texto      String?
+  metodo     String
+  qualidade  Float?
+  hash_texto String?
+  fonte      fontes_catalogo_filtros @relation(fields: [fonte_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([fonte_id, pagina], map: "uq_paginas_catalogo_filtros_fonte_pagina")
+  @@index([fonte_id, metodo], map: "idx_paginas_catalogo_filtros_metodo")
+}
+
+model aplicacoes_catalogo_filtros {
+  id              String                   @id
+  fonte_id        String
+  pagina          Int
+  categoria       String
+  marca_filtro    String
+  codigo_filtro   String
+  marca_veiculo   String?
+  aplicacao       String
+  motor           String?
+  ano_inicio      Int?
+  ano_fim         Int?
+  codigo_oem      String?
+  metodo          String
+  confianca       String
+  fonte           fontes_catalogo_filtros @relation(fields: [fonte_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@index([codigo_filtro, categoria], map: "idx_aplicacoes_catalogo_filtros_codigo")
+  @@index([marca_veiculo, aplicacao], map: "idx_aplicacoes_catalogo_filtros_veiculo")
+  @@index([fonte_id, pagina], map: "idx_aplicacoes_catalogo_filtros_fonte_pagina")
+}
+
+model correspondencias_catalogo_filtros {
+  id             String                   @id
+  fonte_id       String
+  pagina         Int
+  categoria      String
+  marca_origem   String
+  codigo_origem  String
+  marca_destino  String
+  codigo_destino String
+  metodo         String
+  confianca      String
+  fonte          fontes_catalogo_filtros @relation(fields: [fonte_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([fonte_id, pagina, marca_origem, codigo_origem, marca_destino, codigo_destino], map: "uq_correspondencias_catalogo_filtros")
+  @@index([codigo_origem, categoria], map: "idx_correspondencias_catalogo_filtros_origem")
+  @@index([codigo_destino, categoria], map: "idx_correspondencias_catalogo_filtros_destino")
+}

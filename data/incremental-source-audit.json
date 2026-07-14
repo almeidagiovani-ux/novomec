@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "auditedAt": "2026-07-14",
+  "files": [
+    {
+      "file": "Eurolub-SAMPLE__novo.xlsx",
+      "sizeBytes": 9982,
+      "sha256": "b27dc90da6058acaf1749fbfd3ba8b3d5d7de5e753418ceb61940312a5478e1c",
+      "registered": true,
+      "duplicateOf": null,
+      "disposition": "inativa_sem_aplicacoes_oleo_motor"
+    },
+    {
+      "file": "Fuchs-SAMPLE_novo.xlsx",
+      "sizeBytes": 10309,
+      "sha256": "f3f4fb874a99cdc39d81540b5250c8ceaf3eb0ef87206294f01c2ce552873c87",
+      "registered": true,
+      "duplicateOf": null,
+      "disposition": "inativa_amostra_estrangeira"
+    },
+    {
+      "file": "I_Frota_por_UF_Municipio_Marca_e_Modelo_Ano_Junho_2026_novo.TXT",
+      "sizeBytes": 1206022916,
+      "sha256": "01df1c6e9f78f1c06f47153cc0656f801b4533ea2fa84f58a3f51c868a1284fc",
+      "registered": true,
+      "duplicateOf": null,
+      "disposition": "identidade_veicular_incremental"
+    },
+    {
+      "file": "Pennzoil-SAMPLE_novo.xls",
+      "sizeBytes": 84992,
+      "sha256": "25ff5b3282add8a0a0f490ee1fcce6eb44ecc8bf709d1da51c71bfd518c24e2f",
+      "registered": true,
+      "duplicateOf": null,
+      "disposition": "inativa_unidade_capacidade_nao_homologada"
+    },
+    {
+      "file": "Ravenol-SAMPLE_novo.xlsx",
+      "sizeBytes": 672241,
+      "sha256": "2463bfc1bc1bcce32930bbc31422f528fda6755940f1ecec1677e1f8e2023914",
+      "registered": true,
+      "duplicateOf": null,
+      "disposition": "inativa_amostra_estrangeira"
+    },
+    {
+      "file": "valvoline_veiculos_novo.json",
+      "sizeBytes": 323965,
+      "sha256": "7f32b10a236cd1eb116c9db799d87d2db43194c5b44d65f678bb411fc656bf17",
+      "registered": true,
+      "duplicateOf": null,
+      "disposition": "extraida_estruturada_revisada"
+    }
+  ],
+  "summary": {
+    "files": 6,
+    "registered": 6,
+    "pending": 0,
+    "duplicates": 0
+  }
+}
