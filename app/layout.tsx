@@ -1,27 +1,35 @@
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
 import "./globals.css";
 import { AppHeader } from "@/components/layout/app-header";
 import { Toaster } from "@/components/ui/sonner";
+import {
+  SESSION_COOKIE_NAME,
+  verifySessionToken,
+} from "@/lib/auth/session";
 
 export const metadata: Metadata = {
-  title: "Novomec — Consulta veicular",
+  title: "Novomec | Informação técnica para oficina",
   description:
-    "Consulta local de veículo, filtros e óleo por placa para oficina mecânica.",
+    "Consulta de veículo, filtros e óleo por placa para oficina mecânica.",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const cookieStore = await cookies();
+  const session = verifySessionToken(
+    cookieStore.get(SESSION_COOKIE_NAME)?.value,
+  );
+
   return (
     <html lang="pt-BR" className="dark">
       <body className="min-h-screen bg-background text-foreground antialiased">
         <div className="flex min-h-screen flex-col">
-          <AppHeader />
-          <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
-            {children}
-          </main>
+          <AppHeader username={session?.username ?? null} />
+          <main className="flex-1">{children}</main>
         </div>
         <Toaster position="top-center" richColors />
       </body>

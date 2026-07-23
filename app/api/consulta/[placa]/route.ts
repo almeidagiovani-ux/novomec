@@ -1,8 +1,12 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 
 import { logDiagnostic } from "@/lib/observability";
 import { consultaVeiculoResponseSchema } from "@/features/vehicle-search/schemas/consulta-response.schema";
 import { consultarVeiculoPorPlaca } from "@/features/vehicle-search/services/vehicle-search.service";
+import {
+  SESSION_COOKIE_NAME,
+  verifySessionToken,
+} from "@/lib/auth/session";
 
 const ERROR_CODES = {
   invalida: "INVALID_PLATE",
@@ -12,13 +16,34 @@ const ERROR_CODES = {
 } as const;
 
 export async function GET(
-  _request: Request,
+  request: NextRequest,
   { params }: { params: Promise<{ placa: string }> },
 ) {
   const requestId = crypto.randomUUID();
   const startedAt = performance.now();
 
   try {
+    const session = verifySessionToken(
+      request.cookies.get(SESSION_COOKIE_NAME)?.value,
+    );
+    if (!session) {
+      return NextResponse.json(
+        {
+          erro: "Autenticacao necessaria.",
+          error: {
+            code: "UNAUTHORIZED",
+            message: "Autenticacao necessaria.",
+            fieldErrors: {},
+          },
+          requestId,
+        },
+        {
+          status: 401,
+          headers: { "x-request-id": requestId, "Cache-Control": "no-store" },
+        },
+      );
+    }
+
     const { placa } = await params;
     const result = await consultarVeiculoPorPlaca(placa);
 

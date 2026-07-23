@@ -19,6 +19,7 @@
     "db:studio": "prisma studio",
     "db:snapshot": "node scripts/build-local-database.mjs",
     "cloud:up": "docker compose up --build -d",
+    "auth:configure": "node scripts/configure-local-auth.mjs",
     "technical:sync": "tsx scripts/sync-technical-sources.ts",
     "technical:import": "tsx scripts/import-technical-evidence.ts",
     "oil:extract": "python scripts/extract-oil-catalogs.py",

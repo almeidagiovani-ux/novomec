@@ -9,12 +9,47 @@ const unavailable = {
   conflitos: [],
 };
 
-test("marca permanece legivel em tela de celular", async ({ page }) => {
+test.beforeEach(async ({ page }, testInfo) => {
+  if (
+    testInfo.title.startsWith("login ") ||
+    testInfo.title.startsWith("landing ")
+  ) {
+    return;
+  }
+  const response = await page.request.post("/api/auth/login", {
+    data: { username: "qa", password: "qa-password" },
+  });
+  expect(response.ok()).toBe(true);
+});
+
+test("login protege a aplicacao e aceita credencial valida", async ({ page }) => {
+  await page.goto("/consulta");
+  await expect(page).toHaveURL(/\/login(?:\?|$)/);
+  await expect(page.getByRole("heading", { name: "Acesso à oficina" })).toBeVisible();
+
+  await page.getByLabel("Usuário").fill("qa");
+  const passwordField = page.getByRole("textbox", {
+    name: "Senha",
+    exact: true,
+  });
+  await passwordField.fill("senha-incorreta");
+  await page.getByRole("button", { name: "Entrar" }).click();
+  await expect(page.getByText("Usuario ou senha incorretos.")).toBeVisible();
+
+  await passwordField.fill("qa-password");
+  await page.getByRole("button", { name: "Entrar" }).click();
+  await expect(page).toHaveURL("/consulta");
+  await expect(page.getByLabel("Placa do veiculo")).toBeVisible();
+});
+
+test("landing apresenta a marca e conduz ao login no celular", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto("/");
 
   await expect(page.getByRole("heading", { name: "Novomec" })).toBeVisible();
   await expect(page.locator("header svg.lucide-car-front")).toBeVisible();
+  await page.getByRole("link", { name: "Entrar na oficina" }).click();
+  await expect(page).toHaveURL("/login");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
 });
 
@@ -81,8 +116,7 @@ test("consulta principal apresenta a evidencia deterministica", async ({ page })
     });
   });
 
-  await page.goto("/");
-  await expect(page.getByRole("heading", { name: "Novomec" })).toBeVisible();
+  await page.goto("/consulta");
   await expect(page.locator("header svg.lucide-car-front")).toBeVisible();
   await page.getByLabel("Placa do veiculo").fill("ABC1D23");
   await page.getByRole("button", { name: "Consultar" }).click();
@@ -154,7 +188,7 @@ test("motocicleta apresenta oleo curado sem link externo ou alerta de filtro", a
     });
   });
 
-  await page.goto("/");
+  await page.goto("/consulta");
   await page.getByLabel("Placa do veiculo").fill("CBT2F90");
   await page.getByRole("button", { name: "Consultar" }).click();
 
@@ -166,7 +200,7 @@ test("motocicleta apresenta oleo curado sem link externo ou alerta de filtro", a
   await expect(page.getByText("GU87", { exact: true })).toBeVisible();
   await expect(page.getByText(/filtro de oleo nao identificado/i)).toHaveCount(0);
   await expect(page.getByText(/manual tecnico honda/i)).toHaveCount(0);
-  await expect(page.getByRole("link")).toHaveCount(0);
+  await expect(page.locator('a[href^="http"]')).toHaveCount(0);
 });
 
 test("referencia consolidada preenche os campos e pede conferencia", async ({ page }) => {
@@ -211,7 +245,7 @@ test("referencia consolidada preenche os campos e pede conferencia", async ({ pa
     });
   });
 
-  await page.goto("/");
+  await page.goto("/consulta");
   await page.getByLabel("Placa do veiculo").fill("NFR7I48");
   await page.getByRole("button", { name: "Consultar" }).click();
 
@@ -221,7 +255,7 @@ test("referencia consolidada preenche os campos e pede conferencia", async ({ pa
   await expect(page.getByText("1.6 8V", { exact: true })).toBeVisible();
   await expect(page.getByText(/confira a aplicacao no manual/i)).toBeVisible();
   await expect(page.getByText("Indisponivel", { exact: true })).toHaveCount(0);
-  await expect(page.getByRole("link")).toHaveCount(0);
+  await expect(page.locator('a[href^="http"]')).toHaveCount(0);
 });
 
 test("conflito tecnico e exibido e nao vira recomendacao", async ({ page }) => {
@@ -251,7 +285,7 @@ test("conflito tecnico e exibido e nao vira recomendacao", async ({ page }) => {
     });
   });
 
-  await page.goto("/");
+  await page.goto("/consulta");
   await page.getByLabel("Placa do veiculo").fill("ABC1D23");
   await page.getByRole("button", { name: "Consultar" }).click();
 
@@ -321,7 +355,7 @@ test("manual de ano proximo preenche os campos com aviso de conferencia", async 
     });
   });
 
-  await page.goto("/");
+  await page.goto("/consulta");
   await page.getByLabel("Placa do veiculo").fill("MYI6C06");
   await page.getByRole("button", { name: "Consultar" }).click();
 
@@ -330,7 +364,7 @@ test("manual de ano proximo preenche os campos com aviso de conferencia", async 
   await expect(page.getByText("4,5 L")).toBeVisible();
   await expect(page.getByText(/confira a aplicacao no manual/i)).toBeVisible();
   await expect(page.getByText(/Manual do Proprietario Chevrolet/i)).toHaveCount(0);
-  await expect(page.getByRole("link")).toHaveCount(0);
+  await expect(page.locator('a[href^="http"]')).toHaveCount(0);
 });
 
 test("aplicacoes de motor ambiguas exibem somente filtros em consenso", async ({ page }) => {
@@ -381,7 +415,7 @@ test("aplicacoes de motor ambiguas exibem somente filtros em consenso", async ({
     });
   });
 
-  await page.goto("/");
+  await page.goto("/consulta");
   await page.getByLabel("Placa do veiculo").fill("CXW1965");
   await page.getByRole("button", { name: "Consultar" }).click();
 
