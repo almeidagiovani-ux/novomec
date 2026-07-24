@@ -1,4 +1,4 @@
-import { CarFront, LockKeyhole, UserRound } from "lucide-react";
+import { CarFront, ClipboardCheck, FileText, LockKeyhole, Search, UserRound } from "lucide-react";
 import Link from "next/link";
 
 import { LogoutButton } from "@/features/auth/components/logout-button";
@@ -33,10 +33,23 @@ export function AppHeader({ username }: { username: string | null }) {
           </div>
         </Link>
         {username ? (
-          <div className="flex shrink-0 items-center gap-1 rounded-md border border-border-subtle bg-surface-elevated p-1 pl-2 text-xs font-semibold text-muted-foreground">
-            <UserRound className="size-4 text-technical" aria-hidden="true" />
-            <span className="hidden max-w-28 truncate sm:inline">{username}</span>
-            <LogoutButton />
+          <div className="flex shrink-0 items-center gap-1">
+            <nav className="flex items-center rounded-md border border-border-subtle bg-surface-elevated p-1" aria-label="Navegação principal">
+              <Link href="/consulta" title="Consulta" className="flex h-8 items-center gap-1.5 rounded-sm px-2 text-xs font-semibold text-muted-foreground hover:bg-muted hover:text-foreground">
+                <Search className="size-4" /><span className="hidden md:inline">Consulta</span>
+              </Link>
+              <Link href="/checklists" title="Checklists" className="flex h-8 items-center gap-1.5 rounded-sm px-2 text-xs font-semibold text-muted-foreground hover:bg-muted hover:text-foreground">
+                <ClipboardCheck className="size-4" /><span className="hidden md:inline">Checklists</span>
+              </Link>
+              <Link href="/ordens-servico" title="Ordens de serviço" className="flex h-8 items-center gap-1.5 rounded-sm px-2 text-xs font-semibold text-muted-foreground hover:bg-muted hover:text-foreground">
+                <FileText className="size-4" /><span className="hidden lg:inline">Ordens</span>
+              </Link>
+            </nav>
+            <div className="flex items-center gap-1 rounded-md border border-border-subtle bg-surface-elevated p-1 pl-2 text-xs font-semibold text-muted-foreground">
+              <UserRound className="hidden size-4 text-technical sm:block" aria-hidden="true" />
+              <span className="hidden max-w-28 truncate lg:inline">{username}</span>
+              <LogoutButton />
+            </div>
           </div>
         ) : (
           <div className="hidden items-center gap-2 rounded-md border border-border-subtle bg-surface-elevated px-3 py-2 text-xs font-semibold text-muted-foreground sm:flex">

@@ -63,6 +63,12 @@
   --info: #7391a1;
   --info-soft: #243038;
 
+  --workflow-query: #d2a63c;
+  --workflow-checklist: #d9792b;
+  --workflow-checklist-soft: #3d2b1f;
+  --workflow-service: #b84d3f;
+  --workflow-service-soft: #3a2522;
+
   --sidebar: #24211f;
   --sidebar-foreground: #f4f0e8;
   --sidebar-primary: #d2a63c;
@@ -116,6 +122,11 @@
   --color-success-soft: var(--success-soft);
   --color-info: var(--info);
   --color-info-soft: var(--info-soft);
+  --color-workflow-query: var(--workflow-query);
+  --color-workflow-checklist: var(--workflow-checklist);
+  --color-workflow-checklist-soft: var(--workflow-checklist-soft);
+  --color-workflow-service: var(--workflow-service);
+  --color-workflow-service-soft: var(--workflow-service-soft);
 
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);

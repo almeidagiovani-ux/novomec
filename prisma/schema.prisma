@@ -178,6 +178,87 @@ model consultas_placa {
   @@index([placa, consultado_em], map: "idx_consultas_placa_historico")
 }
 
+model checklists {
+  id               String            @id
+  placa            String
+  usuario          String
+  status           String            @default("em_andamento")
+  veiculo_json     String
+  consulta_json    String
+  odometro         Int?
+  observacoes      String?
+  criado_em        String
+  atualizado_em    String
+  concluido_em     String?
+  itens            checklist_itens[]
+  ordem_servico    ordens_servico?
+
+  @@index([usuario, atualizado_em], map: "idx_checklists_usuario_atualizado")
+  @@index([placa, atualizado_em], map: "idx_checklists_placa_atualizado")
+}
+
+model checklist_itens {
+  id            String     @id
+  checklist_id  String
+  secao         String
+  chave         String
+  titulo        String
+  orientacao    String?
+  referencia    String?
+  status        String     @default("pendente")
+  observacao    String?
+  origem        String     @default("padrao")
+  ordem         Int
+  atualizado_em String
+  checklist     checklists @relation(fields: [checklist_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([checklist_id, chave], map: "uq_checklist_itens_chave")
+  @@index([checklist_id, secao, ordem], map: "idx_checklist_itens_ordem")
+}
+
+model ordens_servico {
+  id                    Int                     @id @default(autoincrement())
+  checklist_id          String                  @unique
+  usuario               String
+  placa                 String
+  status                String                  @default("rascunho")
+  veiculo_json          String
+  cliente_nome          String?
+  cliente_telefone      String?
+  cliente_documento     String?
+  odometro              Int?
+  relato_cliente        String?
+  observacoes_internas  String?
+  desconto_centavos     Int                     @default(0)
+  criado_em             String
+  atualizado_em         String
+  aprovado_em           String?
+  iniciado_em           String?
+  concluido_em          String?
+  checklist             checklists              @relation(fields: [checklist_id], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  itens                 ordem_servico_itens[]
+
+  @@index([usuario, atualizado_em], map: "idx_ordens_servico_usuario_atualizado")
+  @@index([placa, atualizado_em], map: "idx_ordens_servico_placa_atualizado")
+  @@index([status, atualizado_em], map: "idx_ordens_servico_status_atualizado")
+}
+
+model ordem_servico_itens {
+  id                String          @id
+  ordem_servico_id  Int
+  tipo              String
+  descricao         String
+  quantidade        Float           @default(1)
+  valor_centavos    Int             @default(0)
+  origem_checklist  String?
+  ordem             Int
+  criado_em         String
+  atualizado_em     String
+  ordem_servico     ordens_servico @relation(fields: [ordem_servico_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@index([ordem_servico_id, ordem], map: "idx_ordem_servico_itens_ordem")
+}
+
 model veiculos_filtros {
   id                        Int     @id @default(autoincrement())
   marca                     String

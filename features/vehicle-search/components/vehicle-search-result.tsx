@@ -23,6 +23,8 @@ import type {
   EvidenciaTecnicaOleo,
   FiltroItem,
 } from "../types/vehicle";
+import { StartChecklistButton } from "@/features/checklist/components/start-checklist-button";
+import { WorkflowStepper } from "@/components/workflow/workflow-stepper";
 
 function valueOrDash(value: string | number | null | undefined): string {
   return value === null || value === undefined || value === "" ? "-" : String(value);
@@ -323,6 +325,7 @@ export function VehicleSearchResult({ data }: { data: ConsultaVeiculo }) {
 
   return (
     <div className="flex flex-col gap-4">
+      <WorkflowStepper current="consulta" />
       <OilSummaryCard data={data} />
 
       <Card>
@@ -399,6 +402,7 @@ export function VehicleSearchResult({ data }: { data: ConsultaVeiculo }) {
         <ShieldCheck className="size-4 text-success" aria-hidden="true" />
         Curadoria deterministica - nenhuma IA define filtro, viscosidade ou capacidade.
       </div>
+      <StartChecklistButton placa={data.placa} />
     </div>
   );
 }
