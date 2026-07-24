@@ -23,6 +23,7 @@ import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { WorkflowStepper } from "@/components/workflow/workflow-stepper";
 import type { ChecklistItem, ChecklistItemStatus, VehicleChecklist } from "../types";
+import { InteractiveVehicleMap } from "./interactive-vehicle-map";
 
 const STATUS_OPTIONS: Array<{
   value: Exclude<ChecklistItemStatus, "pendente">;
@@ -263,6 +264,10 @@ export function ChecklistWorkspace({ id }: { id: string }) {
           {attention > 0 ? <p className="mt-2 text-sm font-semibold text-critical-hover">{attention} {attention === 1 ? "item requer" : "itens requerem"} atenção</p> : null}
         </div>
       </section>
+
+      <div className="mt-4">
+        <InteractiveVehicleMap items={checklist.itens} />
+      </div>
 
       <section className="mt-4 grid gap-3 border-y border-border-subtle bg-card px-4 py-4 sm:grid-cols-2 sm:rounded-md sm:border">
         <label className="text-xs font-semibold uppercase text-muted-foreground">

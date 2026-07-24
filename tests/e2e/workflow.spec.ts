@@ -47,6 +47,23 @@ test("fluxo mobile transforma consulta persistida em checklist e ordem de servic
     ),
   ).toBe(true);
   await page.screenshot({ path: ".tmp/checklist-mobile.png", fullPage: true });
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.reload();
+  await expect(
+    page.getByRole("img", { name: "Automóvel interativo com as áreas do checklist" }),
+  ).toBeVisible();
+  await page
+    .getByRole("link", { name: /Pneus e rodas: 3 de 3 verificados/i })
+    .first()
+    .click({ position: { x: 26, y: 12 } });
+  await expect(page).toHaveURL(/#pneus-e-rodas$/);
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
+    ),
+  ).toBe(true);
+  await page.screenshot({ path: ".tmp/checklist-desktop.png", fullPage: true });
+  await page.setViewportSize({ width: 390, height: 844 });
 
   const orderResponse = await page.request.post("/api/ordens-servico", {
     data: { checklist_id: checklist.id },
