@@ -224,6 +224,7 @@ model ordens_servico {
   status                String                  @default("rascunho")
   veiculo_json          String
   cliente_nome          String?
+  cliente_email         String?
   cliente_telefone      String?
   cliente_documento     String?
   odometro              Int?
@@ -235,6 +236,13 @@ model ordens_servico {
   aprovado_em           String?
   iniciado_em           String?
   concluido_em          String?
+  orcamento_token_hash  String?                  @unique
+  orcamento_expira_em   String?
+  orcamento_enviado_em  String?
+  whatsapp_message_id   String?
+  aprovacao_ip          String?
+  aprovacao_user_agent  String?
+  aprovacao_snapshot_hash String?
   checklist             checklists              @relation(fields: [checklist_id], references: [id], onDelete: Restrict, onUpdate: Cascade)
   itens                 ordem_servico_itens[]
 

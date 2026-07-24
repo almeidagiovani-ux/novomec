@@ -2,6 +2,12 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 
 import {
+  customerDocumentSchema,
+  customerEmailSchema,
+  customerNameSchema,
+  customerPhoneSchema,
+} from "@/features/customer/validation";
+import {
   getServiceOrder,
   updateServiceOrder,
 } from "@/features/service-order/service-order.service";
@@ -16,9 +22,10 @@ const itemFields = z.object({
 });
 const updateSchema = z.object({
   fields: z.object({
-    cliente_nome: z.string().trim().max(120).nullable().optional(),
-    cliente_telefone: z.string().trim().max(30).nullable().optional(),
-    cliente_documento: z.string().trim().max(30).nullable().optional(),
+    cliente_nome: customerNameSchema.nullable().optional(),
+    cliente_email: customerEmailSchema.nullable().optional(),
+    cliente_telefone: customerPhoneSchema.nullable().optional(),
+    cliente_documento: customerDocumentSchema.nullable().optional(),
     odometro: z.number().int().min(0).max(9_999_999).nullable().optional(),
     relato_cliente: z.string().trim().max(2000).nullable().optional(),
     observacoes_internas: z.string().trim().max(2000).nullable().optional(),

@@ -62,16 +62,24 @@ function ZoneLink({
   section,
   children,
   onSelect,
+  onNavigate,
 }: {
   section: SectionState;
   children: ReactNode;
   onSelect: (section: SectionState) => void;
+  onNavigate?: (section: string) => void;
 }) {
   return (
     <a
       href={`#${sectionId(section.name)}`}
       aria-label={`${section.name}: ${section.completed} de ${section.total} verificados${section.attention ? `, ${section.attention} com atenção` : ""}`}
-      onClick={() => onSelect(section)}
+      onClick={(event) => {
+        onSelect(section);
+        if (onNavigate) {
+          event.preventDefault();
+          onNavigate(section.name);
+        }
+      }}
       onFocus={() => onSelect(section)}
       className="group outline-none"
     >
@@ -87,16 +95,18 @@ function Wheel({
   tire,
   brake,
   onSelect,
+  onNavigate,
 }: {
   x: number;
   y: number;
   tire: SectionState;
   brake: SectionState;
   onSelect: (section: SectionState) => void;
+  onNavigate?: (section: string) => void;
 }) {
   return (
     <g>
-      <ZoneLink section={tire} onSelect={onSelect}>
+      <ZoneLink section={tire} onSelect={onSelect} onNavigate={onNavigate}>
         <rect
           x={x}
           y={y}
@@ -116,7 +126,7 @@ function Wheel({
           pointerEvents="none"
         />
       </ZoneLink>
-      <ZoneLink section={brake} onSelect={onSelect}>
+      <ZoneLink section={brake} onSelect={onSelect} onNavigate={onNavigate}>
         <circle
           cx={x + 26}
           cy={y + 58}
@@ -132,7 +142,15 @@ function Wheel({
   );
 }
 
-export function InteractiveVehicleMap({ items }: { items: ChecklistItem[] }) {
+export function InteractiveVehicleMap({
+  items,
+  compact = false,
+  onSectionSelect,
+}: {
+  items: ChecklistItem[];
+  compact?: boolean;
+  onSectionSelect?: (section: string) => void;
+}) {
   const sections = useMemo(
     () => SECTION_ORDER.map((name) => buildSectionState(name, items)),
     [items],
@@ -169,12 +187,15 @@ export function InteractiveVehicleMap({ items }: { items: ChecklistItem[] }) {
         </div>
       </div>
 
-      <div className="relative mx-auto max-w-md px-5 py-4">
+      <div className={cn("relative mx-auto max-w-md", compact ? "px-6 py-2" : "px-5 py-4")}>
         <svg
           viewBox="0 0 400 680"
           role="img"
           aria-label="Automóvel interativo com as áreas do checklist"
-          className="mx-auto h-auto max-h-[520px] w-full drop-shadow-2xl"
+          className={cn(
+            "mx-auto h-auto w-full drop-shadow-2xl",
+            compact ? "max-h-[250px]" : "max-h-[520px]",
+          )}
         >
           <defs>
             <pattern id="novomec-grid" width="20" height="20" patternUnits="userSpaceOnUse">
@@ -186,10 +207,10 @@ export function InteractiveVehicleMap({ items }: { items: ChecklistItem[] }) {
           <path d="M36 130h328M36 550h328" stroke="#514a43" strokeWidth="1" strokeDasharray="7 9" />
           <path d="M200 18v644" stroke="#3c3732" strokeWidth="1" strokeDasharray="5 12" />
 
-          <Wheel x={44} y={126} tire={byName["Pneus e rodas"]} brake={byName["Freios e suspensão"]} onSelect={select} />
-          <Wheel x={304} y={126} tire={byName["Pneus e rodas"]} brake={byName["Freios e suspensão"]} onSelect={select} />
-          <Wheel x={44} y={454} tire={byName["Pneus e rodas"]} brake={byName["Freios e suspensão"]} onSelect={select} />
-          <Wheel x={304} y={454} tire={byName["Pneus e rodas"]} brake={byName["Freios e suspensão"]} onSelect={select} />
+          <Wheel x={44} y={126} tire={byName["Pneus e rodas"]} brake={byName["Freios e suspensão"]} onSelect={select} onNavigate={onSectionSelect} />
+          <Wheel x={304} y={126} tire={byName["Pneus e rodas"]} brake={byName["Freios e suspensão"]} onSelect={select} onNavigate={onSectionSelect} />
+          <Wheel x={44} y={454} tire={byName["Pneus e rodas"]} brake={byName["Freios e suspensão"]} onSelect={select} onNavigate={onSectionSelect} />
+          <Wheel x={304} y={454} tire={byName["Pneus e rodas"]} brake={byName["Freios e suspensão"]} onSelect={select} onNavigate={onSectionSelect} />
 
           <path
             d="M139 36C113 54 101 88 98 126L82 225V463l18 91c5 41 23 70 54 88h92c31-18 49-47 54-88l18-91V225l-16-99c-3-38-15-72-41-90-36-15-86-15-122 0Z"
@@ -210,7 +231,7 @@ export function InteractiveVehicleMap({ items }: { items: ChecklistItem[] }) {
             strokeWidth="2"
           />
 
-          <ZoneLink section={byName["Motor e fluidos"]} onSelect={select}>
+          <ZoneLink section={byName["Motor e fluidos"]} onSelect={select} onNavigate={onSectionSelect}>
             <path
               d="M132 68c20-22 116-22 136 0l24 137-30 31H138l-30-31Z"
               fill={byName["Motor e fluidos"].color}
@@ -230,7 +251,7 @@ export function InteractiveVehicleMap({ items }: { items: ChecklistItem[] }) {
             <text x="200" y="226" textAnchor="middle" fill="#f4f0e8" fontSize="13" fontWeight="700" pointerEvents="none">MOTOR</text>
           </ZoneLink>
 
-          <ZoneLink section={byName["Filtros"]} onSelect={select}>
+          <ZoneLink section={byName["Filtros"]} onSelect={select} onNavigate={onSectionSelect}>
             <g className="transition-all duration-200 group-hover:brightness-125 group-focus:brightness-125">
               <rect x="119" y="164" width="30" height="50" rx="7" fill="#24211f" stroke={byName["Filtros"].color} strokeWidth="4" />
               <path d="M126 176h16m-16 9h16m-16 9h16m-16 9h16" stroke={byName["Filtros"].color} strokeWidth="3" />
@@ -239,7 +260,7 @@ export function InteractiveVehicleMap({ items }: { items: ChecklistItem[] }) {
             </g>
           </ZoneLink>
 
-          <ZoneLink section={byName["Segurança e acabamento"]} onSelect={select}>
+          <ZoneLink section={byName["Segurança e acabamento"]} onSelect={select} onNavigate={onSectionSelect}>
             <path
               d="m151 251-29 48v129l38 39h80l38-39V299l-29-48Z"
               fill={byName["Segurança e acabamento"].color}
@@ -254,7 +275,7 @@ export function InteractiveVehicleMap({ items }: { items: ChecklistItem[] }) {
             <text x="200" y="450" textAnchor="middle" fill="#f4f0e8" fontSize="12" fontWeight="700" pointerEvents="none">CABINE</text>
           </ZoneLink>
 
-          <ZoneLink section={byName["Elétrica e visibilidade"]} onSelect={select}>
+          <ZoneLink section={byName["Elétrica e visibilidade"]} onSelect={select} onNavigate={onSectionSelect}>
             <g className="transition-all duration-200 group-hover:brightness-125 group-focus:brightness-125">
               <path d="M123 82c9-17 22-28 38-35l7 33-40 25Z" fill={byName["Elétrica e visibilidade"].color} fillOpacity="0.8" stroke={byName["Elétrica e visibilidade"].color} strokeWidth="3" />
               <path d="M277 82c-9-17-22-28-38-35l-7 33 40 25Z" fill={byName["Elétrica e visibilidade"].color} fillOpacity="0.8" stroke={byName["Elétrica e visibilidade"].color} strokeWidth="3" />
@@ -295,7 +316,7 @@ export function InteractiveVehicleMap({ items }: { items: ChecklistItem[] }) {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-px bg-border-subtle sm:grid-cols-3">
+      {!compact ? <div className="grid grid-cols-2 gap-px bg-border-subtle sm:grid-cols-3">
         {sections.map((section) => (
           <a
             key={section.name}
@@ -315,7 +336,7 @@ export function InteractiveVehicleMap({ items }: { items: ChecklistItem[] }) {
             </span>
           </a>
         ))}
-      </div>
+      </div> : null}
     </section>
   );
 }

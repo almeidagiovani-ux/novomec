@@ -22,7 +22,13 @@ export function proxy(request: NextRequest) {
   if (pathname === "/login" && session) {
     return NextResponse.redirect(new URL("/consulta", request.url));
   }
-  if (PUBLIC_PATHS.has(pathname)) return NextResponse.next();
+  if (
+    PUBLIC_PATHS.has(pathname) ||
+    pathname.startsWith("/orcamento/") ||
+    pathname.startsWith("/api/orcamento/")
+  ) {
+    return NextResponse.next();
+  }
   if (session) return NextResponse.next();
 
   if (pathname.startsWith("/api/")) {

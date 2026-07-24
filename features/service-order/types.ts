@@ -26,6 +26,7 @@ export type ServiceOrder = {
   status: ServiceOrderStatus;
   veiculo: ChecklistVehicle;
   cliente_nome: string | null;
+  cliente_email: string | null;
   cliente_telefone: string | null;
   cliente_documento: string | null;
   odometro: number | null;
@@ -39,9 +40,31 @@ export type ServiceOrder = {
   aprovado_em: string | null;
   iniciado_em: string | null;
   concluido_em: string | null;
+  orcamento_expira_em: string | null;
+  orcamento_enviado_em: string | null;
+  whatsapp_message_id: string | null;
+  aprovacao_snapshot_hash: string | null;
   itens: ServiceOrderItem[];
 };
 
 export type ServiceOrderSummary = Omit<ServiceOrder, "itens"> & {
   quantidade_itens: number;
 };
+
+export type PublicServiceOrder = Pick<
+  ServiceOrder,
+  | "numero"
+  | "placa"
+  | "status"
+  | "veiculo"
+  | "cliente_nome"
+  | "odometro"
+  | "relato_cliente"
+  | "subtotal_centavos"
+  | "desconto_centavos"
+  | "total_centavos"
+  | "criado_em"
+  | "orcamento_expira_em"
+  | "aprovado_em"
+  | "itens"
+>;

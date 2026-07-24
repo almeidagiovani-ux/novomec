@@ -6,10 +6,9 @@ import {
   CircleDollarSign,
   FileText,
   Loader2,
+  MessageCircle,
   Play,
   Plus,
-  Send,
-  ShieldCheck,
   Trash2,
 } from "lucide-react";
 import Link from "next/link";
@@ -21,6 +20,13 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import type { ServiceOrder, ServiceOrderItem } from "../types";
+import {
+  customerEmailSchema,
+  formatCpfCnpj,
+  formatSaoPauloPhone,
+  isValidBrazilianDocument,
+  isValidSaoPauloPhone,
+} from "@/features/customer/validation";
 
 const STATUS_LABELS = {
   rascunho: "Rascunho",
@@ -121,6 +127,7 @@ export function ServiceOrderWorkspace({ id }: { id: number }) {
   const [order, setOrder] = useState<ServiceOrder | null>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [sending, setSending] = useState(false);
   const [newDescription, setNewDescription] = useState("");
   const [newType, setNewType] = useState<ServiceOrderItem["tipo"]>("servico");
 
@@ -136,6 +143,12 @@ export function ServiceOrderWorkspace({ id }: { id: number }) {
     }, 0);
     return () => window.clearTimeout(timeout);
   }, [load]);
+
+  useEffect(() => {
+    if (order?.status !== "aguardando_aprovacao") return;
+    const interval = window.setInterval(() => void load(), 4000);
+    return () => window.clearInterval(interval);
+  }, [load, order?.status]);
 
   async function patch(body: object) {
     setSaving(true);
@@ -160,9 +173,35 @@ export function ServiceOrderWorkspace({ id }: { id: number }) {
     void patch({ fields });
   }
 
+  async function sendEstimate() {
+    setSending(true);
+    try {
+      const response = await fetch(`/api/ordens-servico/${id}/enviar-whatsapp`, {
+        method: "POST",
+      });
+      const payload = await response.json();
+      if (!response.ok) throw new Error(payload.erro || "Não foi possível enviar.");
+      await load();
+      toast.success("Orçamento enviado pelo WhatsApp.");
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Não foi possível enviar.");
+    } finally {
+      setSending(false);
+    }
+  }
+
   if (loading) return <div className="flex min-h-64 items-center justify-center gap-2 text-muted-foreground"><Loader2 className="size-5 animate-spin" /> Carregando OS...</div>;
   if (!order) return null;
-  const locked = order.status === "concluida";
+  const locked = order.status !== "rascunho";
+  const customerReady = Boolean(
+    order.cliente_nome &&
+      order.cliente_email &&
+      order.cliente_telefone &&
+      order.cliente_documento &&
+      isValidSaoPauloPhone(order.cliente_telefone) &&
+      isValidBrazilianDocument(order.cliente_documento) &&
+      customerEmailSchema.safeParse(order.cliente_email).success,
+  );
   const vehicleName = vehicleDisplayName(order);
 
   return (
@@ -187,11 +226,82 @@ export function ServiceOrderWorkspace({ id }: { id: number }) {
 
       <section className="mt-4 border-y border-border-subtle bg-card p-4 sm:rounded-md sm:border">
         <h2 className="font-semibold">Cliente e entrada</h2>
-        <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <label className="text-xs font-semibold uppercase text-muted-foreground">Nome<Input className="mt-1" defaultValue={order.cliente_nome ?? ""} disabled={locked} placeholder="Nome do cliente" onBlur={(event) => updateFields({ cliente_nome: event.target.value.trim() || null })} /></label>
-          <label className="text-xs font-semibold uppercase text-muted-foreground">Telefone<Input className="mt-1" defaultValue={order.cliente_telefone ?? ""} disabled={locked} inputMode="tel" placeholder="Telefone" onBlur={(event) => updateFields({ cliente_telefone: event.target.value.trim() || null })} /></label>
-          <label className="text-xs font-semibold uppercase text-muted-foreground">CPF/CNPJ<Input className="mt-1" defaultValue={order.cliente_documento ?? ""} disabled={locked} placeholder="Opcional" onBlur={(event) => updateFields({ cliente_documento: event.target.value.trim() || null })} /></label>
-          <label className="text-xs font-semibold uppercase text-muted-foreground">Quilometragem<Input className="mt-1" type="number" defaultValue={order.odometro ?? ""} disabled={locked} onBlur={(event) => updateFields({ odometro: event.target.value ? Number(event.target.value) : null })} /></label>
+        <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <label className="text-xs font-semibold uppercase text-muted-foreground">
+            Nome *
+            <Input
+              className="mt-1"
+              defaultValue={order.cliente_nome ?? ""}
+              disabled={locked}
+              placeholder="Nome completo"
+              onBlur={(event) => {
+                const value = event.target.value.trim();
+                if (value.length < 3) return toast.error("Informe o nome completo do cliente.");
+                updateFields({ cliente_nome: value });
+              }}
+            />
+          </label>
+          <label className="text-xs font-semibold uppercase text-muted-foreground">
+            E-mail *
+            <Input
+              className="mt-1"
+              type="email"
+              defaultValue={order.cliente_email ?? ""}
+              disabled={locked}
+              inputMode="email"
+              placeholder="cliente@email.com"
+              onBlur={(event) => {
+                const value = event.target.value.trim().toLowerCase();
+                event.target.value = value;
+                if (!customerEmailSchema.safeParse(value).success) {
+                  return toast.error("Informe um e-mail válido.");
+                }
+                updateFields({ cliente_email: value });
+              }}
+            />
+          </label>
+          <label className="text-xs font-semibold uppercase text-muted-foreground">
+            WhatsApp de SP *
+            <Input
+              className="mt-1"
+              defaultValue={order.cliente_telefone ?? ""}
+              disabled={locked}
+              inputMode="tel"
+              placeholder="(19) 99999-0000"
+              onChange={(event) => {
+                event.target.value = formatSaoPauloPhone(event.target.value);
+              }}
+              onBlur={(event) => {
+                if (!isValidSaoPauloPhone(event.target.value)) {
+                  return toast.error("Informe um telefone válido com DDD de São Paulo.");
+                }
+                updateFields({ cliente_telefone: event.target.value });
+              }}
+            />
+          </label>
+          <label className="text-xs font-semibold uppercase text-muted-foreground">
+            CPF/CNPJ *
+            <Input
+              className="mt-1"
+              defaultValue={order.cliente_documento ?? ""}
+              disabled={locked}
+              inputMode="numeric"
+              placeholder="000.000.000-00"
+              onChange={(event) => {
+                event.target.value = formatCpfCnpj(event.target.value);
+              }}
+              onBlur={(event) => {
+                if (!isValidBrazilianDocument(event.target.value)) {
+                  return toast.error("CPF ou CNPJ inválido.");
+                }
+                updateFields({ cliente_documento: event.target.value });
+              }}
+            />
+          </label>
+          <label className="text-xs font-semibold uppercase text-muted-foreground">
+            Quilometragem
+            <Input className="mt-1" type="number" defaultValue={order.odometro ?? ""} disabled={locked} onBlur={(event) => updateFields({ odometro: event.target.value ? Number(event.target.value) : null })} />
+          </label>
         </div>
         <label className="mt-3 block text-xs font-semibold uppercase text-muted-foreground">Relato do cliente<Input className="mt-1" defaultValue={order.relato_cliente ?? ""} disabled={locked} placeholder="Queixa ou serviço solicitado" onBlur={(event) => updateFields({ relato_cliente: event.target.value.trim() || null })} /></label>
       </section>
@@ -252,8 +362,22 @@ export function ServiceOrderWorkspace({ id }: { id: number }) {
 
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-sidebar/95 p-3 backdrop-blur">
         <div className="mx-auto flex max-w-5xl gap-2">
-          {order.status === "rascunho" ? <Button className="w-full bg-workflow-service text-white hover:bg-workflow-service/90" disabled={saving} onClick={() => void patch({ action: "solicitar_aprovacao" })}><Send className="size-4" /> Solicitar aprovação</Button> : null}
-          {order.status === "aguardando_aprovacao" ? <Button className="w-full bg-workflow-service text-white hover:bg-workflow-service/90" disabled={saving} onClick={() => void patch({ action: "aprovar" })}><ShieldCheck className="size-4" /> Registrar aprovação</Button> : null}
+          {order.status === "rascunho" ? (
+            <Button
+              className="w-full bg-workflow-service text-white hover:bg-workflow-service/90"
+              disabled={saving || sending || !customerReady || order.itens.length === 0}
+              onClick={sendEstimate}
+            >
+              {sending ? <Loader2 className="size-4 animate-spin" /> : <MessageCircle className="size-4" />}
+              Enviar orçamento pelo WhatsApp
+            </Button>
+          ) : null}
+          {order.status === "aguardando_aprovacao" ? (
+            <Button className="w-full" variant="secondary" disabled={sending} onClick={sendEstimate}>
+              {sending ? <Loader2 className="size-4 animate-spin" /> : <MessageCircle className="size-4" />}
+              Aguardando cliente · Reenviar
+            </Button>
+          ) : null}
           {order.status === "aprovada" ? <Button className="w-full bg-workflow-service text-white hover:bg-workflow-service/90" disabled={saving} onClick={() => void patch({ action: "iniciar" })}><Play className="size-4" /> Iniciar serviço</Button> : null}
           {order.status === "em_execucao" ? <Button className="w-full bg-workflow-service text-white hover:bg-workflow-service/90" disabled={saving} onClick={() => void patch({ action: "concluir" })}><CheckCircle2 className="size-4" /> Concluir serviço</Button> : null}
           {order.status === "concluida" ? <Button className="w-full" variant="secondary" disabled={saving} onClick={() => void patch({ action: "reabrir" })}><CircleDollarSign className="size-4" /> Reabrir como rascunho</Button> : null}

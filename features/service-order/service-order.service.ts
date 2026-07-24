@@ -1,15 +1,21 @@
 import "server-only";
 
-import { randomUUID } from "node:crypto";
+import { createHash, randomBytes, randomUUID } from "node:crypto";
 
 import { db } from "@/lib/db";
 import type { ChecklistVehicle } from "@/features/checklist/types";
 import type {
+  PublicServiceOrder,
   ServiceOrder,
   ServiceOrderItem,
   ServiceOrderStatus,
   ServiceOrderSummary,
 } from "./types";
+import {
+  customerEmailSchema,
+  isValidBrazilianDocument,
+  isValidSaoPauloPhone,
+} from "@/features/customer/validation";
 
 type OrderWithItems = Awaited<ReturnType<typeof findOrder>>;
 
@@ -48,6 +54,7 @@ function serializeOrder(record: NonNullable<OrderWithItems>): ServiceOrder {
     status: record.status as ServiceOrderStatus,
     veiculo: JSON.parse(record.veiculo_json) as ChecklistVehicle,
     cliente_nome: record.cliente_nome,
+    cliente_email: record.cliente_email,
     cliente_telefone: record.cliente_telefone,
     cliente_documento: record.cliente_documento,
     odometro: record.odometro,
@@ -61,6 +68,10 @@ function serializeOrder(record: NonNullable<OrderWithItems>): ServiceOrder {
     aprovado_em: record.aprovado_em,
     iniciado_em: record.iniciado_em,
     concluido_em: record.concluido_em,
+    orcamento_expira_em: record.orcamento_expira_em,
+    orcamento_enviado_em: record.orcamento_enviado_em,
+    whatsapp_message_id: record.whatsapp_message_id,
+    aprovacao_snapshot_hash: record.aprovacao_snapshot_hash,
     itens,
   };
 }
@@ -136,6 +147,7 @@ export async function listServiceOrders(
 type OrderUpdate = {
   fields?: Partial<{
     cliente_nome: string | null;
+    cliente_email: string | null;
     cliente_telefone: string | null;
     cliente_documento: string | null;
     odometro: number | null;
@@ -176,6 +188,15 @@ export async function updateServiceOrder(
   const current = await db.ordens_servico.findFirst({ where: { id, usuario } });
   if (!current) return { order: null };
   const now = new Date().toISOString();
+  const hasContentUpdate = Boolean(
+    update.fields || update.add_item || update.item || update.remove_item,
+  );
+  if (hasContentUpdate && current.status !== "rascunho") {
+    return {
+      order: await getServiceOrder(id, usuario),
+      reason: "O orçamento está bloqueado durante aprovação ou execução. Reabra como rascunho para editar.",
+    };
+  }
 
   if (update.add_item) {
     const count = await db.ordem_servico_itens.count({ where: { ordem_servico_id: id } });
@@ -210,11 +231,17 @@ export async function updateServiceOrder(
   if (
     update.action === "solicitar_aprovacao" &&
     (!current.cliente_nome ||
+      !current.cliente_email ||
+      !current.cliente_telefone ||
+      !current.cliente_documento ||
+      !customerEmailSchema.safeParse(current.cliente_email).success ||
+      !isValidSaoPauloPhone(current.cliente_telefone) ||
+      !isValidBrazilianDocument(current.cliente_documento) ||
       (await db.ordem_servico_itens.count({ where: { ordem_servico_id: id } })) === 0)
   ) {
     return {
       order: await getServiceOrder(id, usuario),
-      reason: "Informe o cliente e adicione ao menos um item antes de solicitar aprovação.",
+      reason: "Informe nome, e-mail, telefone de SP e CPF/CNPJ válidos, além de ao menos um item.",
     };
   }
 
@@ -228,10 +255,165 @@ export async function updateServiceOrder(
             aprovado_em: update.action === "aprovar" ? now : current.aprovado_em,
             iniciado_em: update.action === "iniciar" ? now : current.iniciado_em,
             concluido_em: update.action === "concluir" ? now : update.action === "reabrir" ? null : current.concluido_em,
+            orcamento_token_hash:
+              update.action === "reabrir" ? null : current.orcamento_token_hash,
+            orcamento_expira_em:
+              update.action === "reabrir" ? null : current.orcamento_expira_em,
           }
         : {}),
       atualizado_em: now,
     },
   });
   return { order: await getServiceOrder(id, usuario) };
+}
+
+function tokenHash(token: string): string {
+  return createHash("sha256").update(token).digest("hex");
+}
+
+function approvalSnapshot(order: ServiceOrder): string {
+  return JSON.stringify({
+    numero: order.numero,
+    placa: order.placa,
+    veiculo: order.veiculo,
+    cliente: {
+      nome: order.cliente_nome,
+      email: order.cliente_email,
+      telefone: order.cliente_telefone,
+      documento: order.cliente_documento,
+    },
+    odometro: order.odometro,
+    relato_cliente: order.relato_cliente,
+    itens: order.itens.map((item) => ({
+      tipo: item.tipo,
+      descricao: item.descricao,
+      quantidade: item.quantidade,
+      valor_centavos: item.valor_centavos,
+    })),
+    desconto_centavos: order.desconto_centavos,
+    total_centavos: order.total_centavos,
+  });
+}
+
+export async function prepareServiceOrderApproval(
+  id: number,
+  usuario: string,
+): Promise<{ order: ServiceOrder | null; token?: string; reason?: string }> {
+  const order = await getServiceOrder(id, usuario);
+  if (!order) return { order: null };
+  if (
+    !order.cliente_nome ||
+    !order.cliente_email ||
+    !order.cliente_telefone ||
+    !order.cliente_documento ||
+    !customerEmailSchema.safeParse(order.cliente_email).success ||
+    !isValidSaoPauloPhone(order.cliente_telefone) ||
+    !isValidBrazilianDocument(order.cliente_documento) ||
+    order.itens.length === 0
+  ) {
+    return {
+      order,
+      reason: "Preencha nome, e-mail, telefone de SP e CPF/CNPJ válidos e adicione ao menos um item.",
+    };
+  }
+  if (order.status !== "rascunho" && order.status !== "aguardando_aprovacao") {
+    return { order, reason: "Esta OS não está disponível para uma nova solicitação de aprovação." };
+  }
+
+  const token = randomBytes(32).toString("base64url");
+  const now = new Date();
+  const expires = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000).toISOString();
+  const snapshotHash = createHash("sha256").update(approvalSnapshot(order)).digest("hex");
+  await db.ordens_servico.update({
+    where: { id },
+    data: {
+      status: "aguardando_aprovacao",
+      orcamento_token_hash: tokenHash(token),
+      orcamento_expira_em: expires,
+      aprovacao_snapshot_hash: snapshotHash,
+      atualizado_em: now.toISOString(),
+    },
+  });
+  return { order: await getServiceOrder(id, usuario), token };
+}
+
+export async function markServiceOrderSent(
+  id: number,
+  usuario: string,
+  messageId: string,
+): Promise<void> {
+  await db.ordens_servico.updateMany({
+    where: { id, usuario },
+    data: {
+      whatsapp_message_id: messageId,
+      orcamento_enviado_em: new Date().toISOString(),
+      atualizado_em: new Date().toISOString(),
+    },
+  });
+}
+
+export async function getPublicServiceOrder(token: string): Promise<PublicServiceOrder | null> {
+  const record = await db.ordens_servico.findUnique({
+    where: { orcamento_token_hash: tokenHash(token) },
+    include: { itens: { orderBy: { ordem: "asc" } } },
+  });
+  if (!record || !record.orcamento_expira_em) return null;
+  if (record.status !== "aprovada" && new Date(record.orcamento_expira_em) < new Date()) return null;
+  const order = serializeOrder(record);
+  return {
+    numero: order.numero,
+    placa: order.placa,
+    status: order.status,
+    veiculo: order.veiculo,
+    cliente_nome: order.cliente_nome,
+    odometro: order.odometro,
+    relato_cliente: order.relato_cliente,
+    subtotal_centavos: order.subtotal_centavos,
+    desconto_centavos: order.desconto_centavos,
+    total_centavos: order.total_centavos,
+    criado_em: order.criado_em,
+    orcamento_expira_em: order.orcamento_expira_em,
+    aprovado_em: order.aprovado_em,
+    itens: order.itens,
+  };
+}
+
+export async function approvePublicServiceOrder(
+  token: string,
+  audit: { ip: string | null; userAgent: string | null },
+): Promise<PublicServiceOrder | null> {
+  const hash = tokenHash(token);
+  const current = await db.ordens_servico.findUnique({
+    where: { orcamento_token_hash: hash },
+    include: { itens: { orderBy: { ordem: "asc" } } },
+  });
+  if (
+    !current ||
+    !current.orcamento_expira_em ||
+    new Date(current.orcamento_expira_em) < new Date() ||
+    (current.status !== "aguardando_aprovacao" && current.status !== "aprovada")
+  ) {
+    return null;
+  }
+  if (
+    current.aprovacao_snapshot_hash &&
+    createHash("sha256").update(approvalSnapshot(serializeOrder(current))).digest("hex") !==
+      current.aprovacao_snapshot_hash
+  ) {
+    return null;
+  }
+  if (current.status === "aguardando_aprovacao") {
+    const now = new Date().toISOString();
+    await db.ordens_servico.update({
+      where: { id: current.id },
+      data: {
+        status: "aprovada",
+        aprovado_em: now,
+        aprovacao_ip: audit.ip,
+        aprovacao_user_agent: audit.userAgent,
+        atualizado_em: now,
+      },
+    });
+  }
+  return getPublicServiceOrder(token);
 }

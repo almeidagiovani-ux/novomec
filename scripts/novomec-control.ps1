@@ -10,10 +10,13 @@ $ProjectRoot = Split-Path -Parent $PSScriptRoot
 $RuntimeDirectory = Join-Path $ProjectRoot ".tmp\novomec-runtime"
 $ServerPidFile = Join-Path $RuntimeDirectory "server.pid"
 $TunnelPidFile = Join-Path $RuntimeDirectory "tunnel.pid"
+$WhatsAppPidFile = Join-Path $RuntimeDirectory "whatsapp.pid"
 $ServerOutputLog = Join-Path $RuntimeDirectory "server.stdout.log"
 $ServerErrorLog = Join-Path $RuntimeDirectory "server.stderr.log"
 $TunnelOutputLog = Join-Path $RuntimeDirectory "tunnel.stdout.log"
 $TunnelErrorLog = Join-Path $RuntimeDirectory "tunnel.stderr.log"
+$WhatsAppOutputLog = Join-Path $RuntimeDirectory "whatsapp.stdout.log"
+$WhatsAppErrorLog = Join-Path $RuntimeDirectory "whatsapp.stderr.log"
 $PublicUrlFile = Join-Path $RuntimeDirectory "public-url.txt"
 $AccessFile = Join-Path $ProjectRoot "NOVOMEC-ACESSO.txt"
 $LocalUrl = "http://127.0.0.1:3000"
@@ -257,6 +260,48 @@ function Start-LocalServer {
   Write-Message "Servidor Novomec: ligado em $LocalUrl"
 }
 
+function Start-WhatsAppBridge {
+  $managedBridge = Get-ManagedProcess `
+    -PidFile $WhatsAppPidFile `
+    -ExpectedName "node"
+  if ($managedBridge) {
+    Write-Message "WhatsApp: ponte local ja esta ligada."
+    return
+  }
+
+  $node = Resolve-Executable `
+    -Command "node.exe" `
+    -Candidates @("C:\Program Files\nodejs\node.exe")
+  $bridge = Join-Path $ProjectRoot "scripts\whatsapp-bridge.mjs"
+  if (-not (Test-Path -LiteralPath $bridge)) {
+    throw "Ponte do WhatsApp nao encontrada."
+  }
+
+  Set-Content -LiteralPath $WhatsAppOutputLog -Value "" -Encoding utf8
+  Set-Content -LiteralPath $WhatsAppErrorLog -Value "" -Encoding utf8
+  $quotedBridge = '"{0}"' -f $bridge
+  $process = Start-Process `
+    -FilePath $node `
+    -ArgumentList @($quotedBridge) `
+    -WorkingDirectory $ProjectRoot `
+    -WindowStyle Hidden `
+    -RedirectStandardOutput $WhatsAppOutputLog `
+    -RedirectStandardError $WhatsAppErrorLog `
+    -PassThru
+  Set-Content -LiteralPath $WhatsAppPidFile -Value $process.Id -Encoding ascii
+  Start-Sleep -Seconds 3
+
+  if (-not (Get-Process -Id $process.Id -ErrorAction SilentlyContinue)) {
+    Remove-Item -LiteralPath $WhatsAppPidFile -Force -ErrorAction SilentlyContinue
+    $errorTail = Get-Content `
+      -LiteralPath $WhatsAppErrorLog `
+      -Tail 20 `
+      -ErrorAction SilentlyContinue
+    throw "A ponte do WhatsApp nao iniciou.`n$errorTail"
+  }
+  Write-Message "WhatsApp: ponte local ligada."
+}
+
 function Start-CloudflareTunnel {
   $managedTunnel = Get-ManagedProcess `
     -PidFile $TunnelPidFile `
@@ -375,6 +420,9 @@ function Show-Status {
     -PidFile $TunnelPidFile `
     -ExpectedName "cloudflared"
   $url = Get-PublicUrl
+  $whatsAppProcess = Get-ManagedProcess `
+    -PidFile $WhatsAppPidFile `
+    -ExpectedName "node"
 
   if ($serverRunning) {
     Write-Host "Servidor Novomec: LIGADO"
@@ -391,6 +439,12 @@ function Show-Status {
   } else {
     Write-Host "Cloudflare Tunnel: PARADO"
   }
+
+  if ($whatsAppProcess) {
+    Write-Host "WhatsApp: PONTE LIGADA"
+  } else {
+    Write-Host "WhatsApp: PONTE PARADA"
+  }
 }
 
 Normalize-PathEnvironment
@@ -401,6 +455,7 @@ try {
       Write-Message ""
       Write-Message "Ligando o Novomec..."
       Start-LocalServer
+      Start-WhatsAppBridge
       Start-CloudflareTunnel
       Write-Message ""
       Write-Message "Pronto. O endereco tambem esta em NOVOMEC-ACESSO.txt"
@@ -412,6 +467,10 @@ try {
         -PidFile $TunnelPidFile `
         -ExpectedName "cloudflared" `
         -Label "Cloudflare Tunnel"
+      Stop-ManagedProcess `
+        -PidFile $WhatsAppPidFile `
+        -ExpectedName "node" `
+        -Label "Ponte do WhatsApp"
       Stop-ManagedProcess `
         -PidFile $ServerPidFile `
         -ExpectedName "node" `

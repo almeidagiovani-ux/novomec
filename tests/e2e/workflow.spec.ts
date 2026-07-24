@@ -1,4 +1,12 @@
 import { expect, test } from "@playwright/test";
+import { createHash, randomBytes } from "node:crypto";
+import { PrismaClient } from "@prisma/client";
+
+const prisma = new PrismaClient();
+
+test.afterAll(async () => {
+  await prisma.$disconnect();
+});
 
 test("fluxo mobile transforma consulta persistida em checklist e ordem de servico", async ({
   page,
@@ -52,11 +60,12 @@ test("fluxo mobile transforma consulta persistida em checklist e ordem de servic
   await expect(
     page.getByRole("img", { name: "Automóvel interativo com as áreas do checklist" }),
   ).toBeVisible();
-  await page
+  const tireZone = page
     .getByRole("link", { name: /Pneus e rodas: 3 de 3 verificados/i })
-    .first()
-    .click({ position: { x: 26, y: 12 } });
-  await expect(page).toHaveURL(/#pneus-e-rodas$/);
+    .first();
+  await tireZone.focus();
+  await tireZone.press("Enter");
+  await expect(page.getByRole("heading", { name: "Pneus", exact: true })).toBeVisible();
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
@@ -74,7 +83,12 @@ test("fluxo mobile transforma consulta persistida em checklist e ordem de servic
 
   const updateResponse = await page.request.patch(`/api/ordens-servico/${order.id}`, {
     data: {
-      fields: { cliente_nome: "Cliente QA" },
+      fields: {
+        cliente_nome: "Cliente QA",
+        cliente_email: "cliente.qa@example.com",
+        cliente_telefone: "(19) 99999-0000",
+        cliente_documento: "529.982.247-25",
+      },
       item: { id: order.itens[0].id, valor_centavos: 25000 },
     },
   });
@@ -85,7 +99,9 @@ test("fluxo mobile transforma consulta persistida em checklist e ordem de servic
   await expect(page.getByText(order.numero)).toBeVisible();
   await expect(page.getByText("Etapa 3", { exact: true })).toBeVisible();
   await expect(page.getByText("R$ 250,00").last()).toBeVisible();
-  await expect(page.getByRole("button", { name: "Solicitar aprovação" })).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Enviar orçamento pelo WhatsApp" }),
+  ).toBeVisible();
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
@@ -93,9 +109,60 @@ test("fluxo mobile transforma consulta persistida em checklist e ordem de servic
   ).toBe(true);
   await page.screenshot({ path: ".tmp/os-mobile.png", fullPage: true });
 
+  const token = randomBytes(32).toString("base64url");
+  const approvalSnapshot = JSON.stringify({
+    numero: order.numero,
+    placa: order.placa,
+    veiculo: order.veiculo,
+    cliente: {
+      nome: order.cliente_nome,
+      email: order.cliente_email,
+      telefone: order.cliente_telefone,
+      documento: order.cliente_documento,
+    },
+    odometro: order.odometro,
+    relato_cliente: order.relato_cliente,
+    itens: order.itens.map(
+      (item: {
+        tipo: string;
+        descricao: string;
+        quantidade: number;
+        valor_centavos: number;
+      }) => ({
+        tipo: item.tipo,
+        descricao: item.descricao,
+        quantidade: item.quantidade,
+        valor_centavos: item.valor_centavos,
+      }),
+    ),
+    desconto_centavos: order.desconto_centavos,
+    total_centavos: order.total_centavos,
+  });
+  await prisma.ordens_servico.update({
+    where: { id: order.id },
+    data: {
+      status: "aguardando_aprovacao",
+      orcamento_token_hash: createHash("sha256").update(token).digest("hex"),
+      orcamento_expira_em: new Date(Date.now() + 86_400_000).toISOString(),
+      aprovacao_snapshot_hash: createHash("sha256").update(approvalSnapshot).digest("hex"),
+    },
+  });
+  await page.context().clearCookies();
+  await page.goto(`/orcamento/${token}`);
+  await expect(page.getByText(order.numero)).toBeVisible();
+  await expect(page.getByText("R$ 250,00").last()).toBeVisible();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.screenshot({ path: ".tmp/orcamento-mobile.png", fullPage: true });
+  await page.getByRole("checkbox").check();
+  await page.getByRole("button", { name: "Aprovar orçamento" }).click();
+  await expect(page.getByRole("heading", { name: "Orçamento aprovado" })).toBeVisible();
+
+  const relogin = await page.request.post("/api/auth/login", {
+    data: { username: "qa", password: "qa-password" },
+  });
+  expect(relogin.ok()).toBe(true);
+
   for (const [action, expectedStatus] of [
-    ["solicitar_aprovacao", "aguardando_aprovacao"],
-    ["aprovar", "aprovada"],
     ["iniciar", "em_execucao"],
     ["concluir", "concluida"],
   ] as const) {
