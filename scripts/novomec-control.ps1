@@ -1,0 +1,432 @@
+param(
+  [ValidateSet("Start", "Stop", "Status")]
+  [string]$Action = "Status",
+  [switch]$Quiet
+)
+
+$ErrorActionPreference = "Stop"
+
+$ProjectRoot = Split-Path -Parent $PSScriptRoot
+$RuntimeDirectory = Join-Path $ProjectRoot ".tmp\novomec-runtime"
+$ServerPidFile = Join-Path $RuntimeDirectory "server.pid"
+$TunnelPidFile = Join-Path $RuntimeDirectory "tunnel.pid"
+$ServerOutputLog = Join-Path $RuntimeDirectory "server.stdout.log"
+$ServerErrorLog = Join-Path $RuntimeDirectory "server.stderr.log"
+$TunnelOutputLog = Join-Path $RuntimeDirectory "tunnel.stdout.log"
+$TunnelErrorLog = Join-Path $RuntimeDirectory "tunnel.stderr.log"
+$PublicUrlFile = Join-Path $RuntimeDirectory "public-url.txt"
+$AccessFile = Join-Path $ProjectRoot "NOVOMEC-ACESSO.txt"
+$LocalUrl = "http://127.0.0.1:3000"
+
+New-Item -ItemType Directory -Force -Path $RuntimeDirectory | Out-Null
+
+function Write-Message {
+  param([string]$Message)
+  if (-not $Quiet) {
+    Write-Host $Message
+  }
+}
+
+function Normalize-PathEnvironment {
+  $variables = [Environment]::GetEnvironmentVariables()
+  $pathKeys = @($variables.Keys | Where-Object { $_ -imatch "^path$" })
+  if ($pathKeys.Count -le 1) {
+    return
+  }
+
+  $pathValue = @($pathKeys | ForEach-Object { $variables[$_] }) -join ";"
+  [Environment]::SetEnvironmentVariable(
+    "PATH",
+    $null,
+    [EnvironmentVariableTarget]::Process
+  )
+  [Environment]::SetEnvironmentVariable(
+    "Path",
+    $pathValue,
+    [EnvironmentVariableTarget]::Process
+  )
+}
+
+function Resolve-Executable {
+  param(
+    [string]$Command,
+    [string[]]$Candidates
+  )
+
+  $resolved = Get-Command $Command -ErrorAction SilentlyContinue |
+    Select-Object -First 1
+  if ($resolved -and $resolved.Source) {
+    return $resolved.Source
+  }
+
+  foreach ($candidate in $Candidates) {
+    if (Test-Path -LiteralPath $candidate) {
+      return $candidate
+    }
+  }
+
+  throw "Executavel nao encontrado: $Command"
+}
+
+function Get-ManagedProcess {
+  param(
+    [string]$PidFile,
+    [string]$ExpectedName
+  )
+
+  if (-not (Test-Path -LiteralPath $PidFile)) {
+    return $null
+  }
+
+  $storedId = 0
+  if (-not [int]::TryParse(
+    (Get-Content -LiteralPath $PidFile -Raw).Trim(),
+    [ref]$storedId
+  )) {
+    Remove-Item -LiteralPath $PidFile -Force -ErrorAction SilentlyContinue
+    return $null
+  }
+
+  $process = Get-Process -Id $storedId -ErrorAction SilentlyContinue
+  if (-not $process -or $process.ProcessName -ne $ExpectedName) {
+    Remove-Item -LiteralPath $PidFile -Force -ErrorAction SilentlyContinue
+    return $null
+  }
+
+  return $process
+}
+
+function Test-LocalServer {
+  try {
+    $response = Invoke-WebRequest `
+      -Uri $LocalUrl `
+      -UseBasicParsing `
+      -TimeoutSec 3
+    return $response.StatusCode -eq 200
+  } catch {
+    return $false
+  }
+}
+
+function Wait-ForLocalServer {
+  param([int]$TimeoutSeconds = 45)
+
+  $deadline = (Get-Date).AddSeconds($TimeoutSeconds)
+  while ((Get-Date) -lt $deadline) {
+    if (Test-LocalServer) {
+      return $true
+    }
+    Start-Sleep -Milliseconds 500
+  }
+  return $false
+}
+
+function Get-PublicUrl {
+  if (Test-Path -LiteralPath $PublicUrlFile) {
+    $storedUrl = (Get-Content -LiteralPath $PublicUrlFile -Raw).Trim()
+    if ($storedUrl -match "^https://[a-z0-9-]+\.trycloudflare\.com$") {
+      return $storedUrl
+    }
+  }
+
+  $logs = ""
+  foreach ($logFile in @($TunnelOutputLog, $TunnelErrorLog)) {
+    if (Test-Path -LiteralPath $logFile) {
+      $logs += Get-Content -LiteralPath $logFile -Raw
+      $logs += "`n"
+    }
+  }
+
+  $match = [regex]::Match(
+    $logs,
+    "https://[a-z0-9-]+\.trycloudflare\.com"
+  )
+  if ($match.Success) {
+    return $match.Value
+  }
+
+  return $null
+}
+
+function Save-PublicUrl {
+  param([string]$Url)
+
+  Set-Content -LiteralPath $PublicUrlFile -Value $Url -Encoding utf8
+  $content = @"
+NOVOMEC
+
+Endereco publico atual:
+$Url
+
+Este endereco funciona enquanto o notebook, o servidor Novomec e o
+Cloudflare Tunnel estiverem ligados.
+
+Para consultar o estado, execute NOVOMEC-STATUS.cmd.
+Para encerrar o acesso, execute NOVOMEC-PARAR.cmd.
+"@
+  Set-Content -LiteralPath $AccessFile -Value $content -Encoding utf8
+}
+
+function Start-LocalServer {
+  if (Test-LocalServer) {
+    Write-Message "Servidor Novomec: ja esta ligado."
+    return
+  }
+
+  $managedServer = Get-ManagedProcess `
+    -PidFile $ServerPidFile `
+    -ExpectedName "node"
+  if ($managedServer) {
+    Write-Message "Servidor Novomec: aguardando inicializacao..."
+    if (Wait-ForLocalServer) {
+      Write-Message "Servidor Novomec: ligado em $LocalUrl"
+      return
+    }
+
+    Stop-Process `
+      -Id $managedServer.Id `
+      -Force `
+      -ErrorAction SilentlyContinue
+    Remove-Item `
+      -LiteralPath $ServerPidFile `
+      -Force `
+      -ErrorAction SilentlyContinue
+  }
+
+  $node = Resolve-Executable `
+    -Command "node.exe" `
+    -Candidates @("C:\Program Files\nodejs\node.exe")
+  $next = Join-Path $ProjectRoot "node_modules\next\dist\bin\next"
+  $buildMarker = Join-Path $ProjectRoot ".next\BUILD_ID"
+
+  if (-not (Test-Path -LiteralPath $next)) {
+    throw "Dependencias ausentes. Execute a instalacao do projeto antes de ligar."
+  }
+
+  if (-not (Test-Path -LiteralPath $buildMarker)) {
+    $npmCli = Join-Path `
+      (Split-Path -Parent $node) `
+      "node_modules\npm\bin\npm-cli.js"
+    if (-not (Test-Path -LiteralPath $npmCli)) {
+      throw "Build ausente e npm nao encontrado."
+    }
+
+    Write-Message "Preparando a aplicacao pela primeira vez..."
+    Push-Location $ProjectRoot
+    try {
+      & $node $npmCli run build
+      if ($LASTEXITCODE -ne 0) {
+        throw "Nao foi possivel compilar o Novomec."
+      }
+    } finally {
+      Pop-Location
+    }
+  }
+
+  Set-Content -LiteralPath $ServerOutputLog -Value "" -Encoding utf8
+  Set-Content -LiteralPath $ServerErrorLog -Value "" -Encoding utf8
+
+  $quotedNext = '"{0}"' -f $next
+  $process = Start-Process `
+    -FilePath $node `
+    -ArgumentList @(
+      $quotedNext,
+      "start",
+      "-H",
+      "127.0.0.1",
+      "-p",
+      "3000"
+    ) `
+    -WorkingDirectory $ProjectRoot `
+    -WindowStyle Hidden `
+    -RedirectStandardOutput $ServerOutputLog `
+    -RedirectStandardError $ServerErrorLog `
+    -PassThru
+  Set-Content -LiteralPath $ServerPidFile -Value $process.Id -Encoding ascii
+
+  if (-not (Wait-ForLocalServer)) {
+    Stop-Process -Id $process.Id -Force -ErrorAction SilentlyContinue
+    Remove-Item -LiteralPath $ServerPidFile -Force -ErrorAction SilentlyContinue
+    $errorTail = Get-Content `
+      -LiteralPath $ServerErrorLog `
+      -Tail 20 `
+      -ErrorAction SilentlyContinue
+    throw "O servidor nao respondeu.`n$errorTail"
+  }
+
+  Write-Message "Servidor Novomec: ligado em $LocalUrl"
+}
+
+function Start-CloudflareTunnel {
+  $managedTunnel = Get-ManagedProcess `
+    -PidFile $TunnelPidFile `
+    -ExpectedName "cloudflared"
+  if ($managedTunnel) {
+    $existingUrl = $null
+    $existingDeadline = (Get-Date).AddSeconds(20)
+    while ((Get-Date) -lt $existingDeadline -and -not $existingUrl) {
+      $existingUrl = Get-PublicUrl
+      if (-not $existingUrl) {
+        Start-Sleep -Seconds 1
+      }
+    }
+
+    if ($existingUrl) {
+      Save-PublicUrl -Url $existingUrl
+      Write-Message "Cloudflare Tunnel: ja esta ligado."
+      Write-Message "Acesso publico: $existingUrl"
+      return
+    }
+
+    Stop-Process `
+      -Id $managedTunnel.Id `
+      -Force `
+      -ErrorAction SilentlyContinue
+    Remove-Item `
+      -LiteralPath $TunnelPidFile `
+      -Force `
+      -ErrorAction SilentlyContinue
+  }
+
+  $cloudflared = Resolve-Executable `
+    -Command "cloudflared.exe" `
+    -Candidates @(
+      "C:\Program Files (x86)\cloudflared\cloudflared.exe",
+      "C:\Program Files\cloudflared\cloudflared.exe"
+    )
+
+  Set-Content -LiteralPath $TunnelOutputLog -Value "" -Encoding utf8
+  Set-Content -LiteralPath $TunnelErrorLog -Value "" -Encoding utf8
+  Remove-Item -LiteralPath $PublicUrlFile -Force -ErrorAction SilentlyContinue
+
+  $process = Start-Process `
+    -FilePath $cloudflared `
+    -ArgumentList @(
+      "tunnel",
+      "--url",
+      $LocalUrl,
+      "--no-autoupdate"
+    ) `
+    -WorkingDirectory $ProjectRoot `
+    -WindowStyle Hidden `
+    -RedirectStandardOutput $TunnelOutputLog `
+    -RedirectStandardError $TunnelErrorLog `
+    -PassThru
+  Set-Content -LiteralPath $TunnelPidFile -Value $process.Id -Encoding ascii
+
+  $deadline = (Get-Date).AddSeconds(90)
+  $url = $null
+  while ((Get-Date) -lt $deadline) {
+    $running = Get-Process -Id $process.Id -ErrorAction SilentlyContinue
+    if (-not $running) {
+      break
+    }
+
+    $url = Get-PublicUrl
+    if ($url) {
+      break
+    }
+    Start-Sleep -Seconds 1
+  }
+
+  if (-not $url) {
+    Stop-Process -Id $process.Id -Force -ErrorAction SilentlyContinue
+    Remove-Item -LiteralPath $TunnelPidFile -Force -ErrorAction SilentlyContinue
+    $errorTail = Get-Content `
+      -LiteralPath $TunnelErrorLog `
+      -Tail 30 `
+      -ErrorAction SilentlyContinue
+    throw "A Cloudflare nao gerou um endereco publico.`n$errorTail"
+  }
+
+  Save-PublicUrl -Url $url
+  Write-Message "Cloudflare Tunnel: ligado."
+  Write-Message "Acesso publico: $url"
+}
+
+function Stop-ManagedProcess {
+  param(
+    [string]$PidFile,
+    [string]$ExpectedName,
+    [string]$Label
+  )
+
+  $process = Get-ManagedProcess `
+    -PidFile $PidFile `
+    -ExpectedName $ExpectedName
+  if (-not $process) {
+    Write-Message "${Label}: ja estava parado."
+    return
+  }
+
+  Stop-Process -Id $process.Id -Force -ErrorAction SilentlyContinue
+  try {
+    Wait-Process -Id $process.Id -Timeout 10 -ErrorAction SilentlyContinue
+  } catch {
+    # The process already exited.
+  }
+  Remove-Item -LiteralPath $PidFile -Force -ErrorAction SilentlyContinue
+  Write-Message "${Label}: parado."
+}
+
+function Show-Status {
+  $serverRunning = Test-LocalServer
+  $tunnelProcess = Get-ManagedProcess `
+    -PidFile $TunnelPidFile `
+    -ExpectedName "cloudflared"
+  $url = Get-PublicUrl
+
+  if ($serverRunning) {
+    Write-Host "Servidor Novomec: LIGADO"
+    Write-Host "Acesso local: $LocalUrl"
+  } else {
+    Write-Host "Servidor Novomec: PARADO"
+  }
+
+  if ($tunnelProcess -and $url) {
+    Write-Host "Cloudflare Tunnel: LIGADO"
+    Write-Host "Acesso publico: $url"
+  } elseif ($tunnelProcess) {
+    Write-Host "Cloudflare Tunnel: INICIANDO"
+  } else {
+    Write-Host "Cloudflare Tunnel: PARADO"
+  }
+}
+
+Normalize-PathEnvironment
+
+try {
+  switch ($Action) {
+    "Start" {
+      Write-Message ""
+      Write-Message "Ligando o Novomec..."
+      Start-LocalServer
+      Start-CloudflareTunnel
+      Write-Message ""
+      Write-Message "Pronto. O endereco tambem esta em NOVOMEC-ACESSO.txt"
+    }
+    "Stop" {
+      Write-Message ""
+      Write-Message "Parando o Novomec..."
+      Stop-ManagedProcess `
+        -PidFile $TunnelPidFile `
+        -ExpectedName "cloudflared" `
+        -Label "Cloudflare Tunnel"
+      Stop-ManagedProcess `
+        -PidFile $ServerPidFile `
+        -ExpectedName "node" `
+        -Label "Servidor Novomec"
+      Remove-Item -LiteralPath $AccessFile -Force -ErrorAction SilentlyContinue
+      Remove-Item -LiteralPath $PublicUrlFile -Force -ErrorAction SilentlyContinue
+      Write-Message "Novomec encerrado."
+    }
+    "Status" {
+      Show-Status
+    }
+  }
+} catch {
+  Write-Host ""
+  Write-Host "Nao foi possivel concluir:" -ForegroundColor Red
+  Write-Host $_.Exception.Message -ForegroundColor Red
+  exit 1
+}

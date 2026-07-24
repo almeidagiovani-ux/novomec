@@ -58,5 +58,6 @@ next-env.d.ts
 /tmp/
 __pycache__/
 *.pyc
+NOVOMEC-ACESSO.txt
 
 /src/generated/prisma
