@@ -45,7 +45,7 @@ export async function GET(
     }
 
     const { placa } = await params;
-    const result = await consultarVeiculoPorPlaca(placa);
+    const result = await consultarVeiculoPorPlaca(placa, session.username);
 
     if (!result.ok) {
       const status =

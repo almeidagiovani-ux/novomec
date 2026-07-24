@@ -32,6 +32,12 @@ import {
   inferEngineDisplacement,
   type VehicleType,
 } from "./vehicle-type";
+import {
+  bestConsultation,
+  consultationQuality,
+  CONSULTATION_RESULT_VERSION,
+  parseConsultationSnapshot,
+} from "./consultation-snapshot";
 import type {
   AplicacaoFiltros,
   CategoriaFiltro,
@@ -1303,6 +1309,15 @@ async function buildConsultaFromSource(source: VehicleSource): Promise<ConsultaV
     },
   };
 
+  const previousCache = await db.veiculos_cache.findUnique({ where: { placa: source.placa } });
+  const persistedResult = bestConsultation(
+    parseConsultationSnapshot(previousCache?.resultado_json),
+    result,
+  );
+  persistedResult.fonte = source.fonte;
+  const persistedJson = JSON.stringify(persistedResult);
+  const now = new Date().toISOString();
+
   await db.veiculos_cache.upsert({
     where: { placa: source.placa },
     create: {
@@ -1324,8 +1339,13 @@ async function buildConsultaFromSource(source: VehicleSource): Promise<ConsultaV
       dados_brutos: JSON.stringify(source.raw),
       dados_ia: JSON.stringify({ filtros, lubrificantes, evidencias_tecnicas: result.evidencias_tecnicas, curadoria: result.curadoria }),
       motor: result.motor,
-      consultado_em: new Date().toISOString(),
-      atualizado_em: new Date().toISOString(),
+      resultado_json: persistedJson,
+      resultado_qualidade: consultationQuality(persistedResult),
+      resultado_versao: CONSULTATION_RESULT_VERSION,
+      ultimo_acesso_em: now,
+      total_consultas: 1,
+      consultado_em: now,
+      atualizado_em: now,
     },
     update: {
       marca: result.marca,
@@ -1345,53 +1365,111 @@ async function buildConsultaFromSource(source: VehicleSource): Promise<ConsultaV
       dados_brutos: JSON.stringify(source.raw),
       dados_ia: JSON.stringify({ filtros, lubrificantes, evidencias_tecnicas: result.evidencias_tecnicas, curadoria: result.curadoria }),
       motor: result.motor,
-      atualizado_em: new Date().toISOString(),
+      resultado_json: persistedJson,
+      resultado_qualidade: consultationQuality(persistedResult),
+      resultado_versao: CONSULTATION_RESULT_VERSION,
+      ultimo_acesso_em: now,
+      total_consultas: { increment: 1 },
+      atualizado_em: now,
     },
   });
 
-  return result;
+  return persistedResult;
 }
 
-export async function consultarVeiculoPorPlaca(input: string): Promise<ResultadoConsulta> {
+async function recordConsultation(
+  input: string,
+  usuario: string | null,
+  result: ResultadoConsulta,
+): Promise<void> {
+  const placa = input.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+  await db.consultas_placa.create({
+    data: result.ok
+      ? {
+          placa,
+          usuario,
+          status: "sucesso",
+          fonte: result.data.fonte,
+          resultado_json: JSON.stringify(result.data),
+        }
+      : {
+          placa,
+          usuario,
+          status: result.codigo,
+          erro: result.erro,
+        },
+  });
+}
+
+export async function consultarVeiculoPorPlaca(
+  input: string,
+  usuario: string | null = null,
+): Promise<ResultadoConsulta> {
   const placaResult = placaSchema.safeParse(input);
   if (!placaResult.success) {
-    return {
+    const result: ResultadoConsulta = {
       ok: false,
       codigo: "invalida",
       erro: "Placa invalida. Use ABC1234 (antiga) ou ABC1D23 (Mercosul).",
     };
+    await recordConsultation(input, usuario, result);
+    return result;
   }
 
   const placa = placaResult.data;
   const cached = await db.veiculos_cache.findUnique({ where: { placa } });
   const cachedSource = cacheToVehicleSource(cached);
   if (hasUsableIdentity(cachedSource)) {
+    const snapshot = parseConsultationSnapshot(cached?.resultado_json);
+    if (snapshot) {
+      snapshot.fonte = "cache";
+      const now = new Date().toISOString();
+      await db.veiculos_cache.update({
+        where: { placa },
+        data: {
+          ultimo_acesso_em: now,
+          atualizado_em: now,
+          total_consultas: { increment: 1 },
+        },
+      });
+      const result: ResultadoConsulta = { ok: true, data: snapshot };
+      await recordConsultation(placa, usuario, result);
+      return result;
+    }
     await db.veiculos_cache.update({
       where: { placa },
       data: { atualizado_em: new Date().toISOString() },
     });
-    return { ok: true, data: await buildConsultaFromSource(cachedSource) };
+    const result: ResultadoConsulta = { ok: true, data: await buildConsultaFromSource(cachedSource) };
+    await recordConsultation(placa, usuario, result);
+    return result;
   }
 
   let plateData: LegacyPlateData | null = null;
   try {
     plateData = await fetchPlateOnce(placa);
   } catch {
-    return {
+    const result: ResultadoConsulta = {
       ok: false,
       codigo: "fonte_indisponivel",
       erro: "Servico de consulta da placa indisponivel. Tente novamente.",
     };
+    await recordConsultation(placa, usuario, result);
+    return result;
   }
 
   if (!plateData) {
-    return {
+    const result: ResultadoConsulta = {
       ok: false,
       codigo: "nao_encontrada",
       erro: "Placa nao encontrada.",
     };
+    await recordConsultation(placa, usuario, result);
+    return result;
   }
 
   const apiSource = apiToVehicleSource(placa, plateData);
-  return { ok: true, data: await buildConsultaFromSource(apiSource) };
+  const result: ResultadoConsulta = { ok: true, data: await buildConsultaFromSource(apiSource) };
+  await recordConsultation(placa, usuario, result);
+  return result;
 }

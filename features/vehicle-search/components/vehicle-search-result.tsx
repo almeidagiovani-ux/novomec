@@ -11,7 +11,12 @@ import {
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { FILTER_CATEGORIES, formatBrand } from "../constants";
+import {
+  FILTER_CATEGORIES,
+  filterBrandPriority,
+  formatBrand,
+  sortFilterBrands,
+} from "../constants";
 import type {
   ConsultaVeiculo,
   DecisaoCuradoria,
@@ -128,7 +133,7 @@ function CurationWarning({ title, decision }: { title: string; decision: Decisao
 
 function FilterCard({ title, filter }: { title: string; filter: FiltroItem | null | undefined }) {
   if (!filter?.codigo) return null;
-  const brands = Object.entries(filter.equivalentes ?? {});
+  const brands = sortFilterBrands(Object.entries(filter.equivalentes ?? {}));
 
   return (
     <div className="rounded-md border border-border-subtle bg-surface-elevated p-4">
@@ -149,7 +154,10 @@ function FilterCard({ title, filter }: { title: string; filter: FiltroItem | nul
           <div className="mt-2 flex flex-wrap gap-2">
             {brands.flatMap(([brand, codes]) =>
               codes.slice(0, 3).map((code) => (
-                <Badge key={`${brand}-${code}`} variant="neutral">
+                <Badge
+                  key={`${brand}-${code}`}
+                  variant={filterBrandPriority(brand) < 3 ? "technical" : "neutral"}
+                >
                   {formatBrand(brand)} {code}
                 </Badge>
               )),

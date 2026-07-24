@@ -23,6 +23,27 @@ export const BRAND_DISPLAY: Record<string, string> = {
   JAPANPARTS: "Japanparts",
 };
 
+export const PREFERRED_FILTER_BRANDS = ["VOX", "MANN", "WEGA"] as const;
+
+function normalizedBrand(brand: string): string {
+  const value = brand.trim().toUpperCase();
+  return value.startsWith("MANN") ? "MANN" : value;
+}
+
+export function filterBrandPriority(brand: string): number {
+  const index = PREFERRED_FILTER_BRANDS.indexOf(
+    normalizedBrand(brand) as (typeof PREFERRED_FILTER_BRANDS)[number],
+  );
+  return index === -1 ? PREFERRED_FILTER_BRANDS.length : index;
+}
+
+export function sortFilterBrands<T>(entries: Array<[string, T]>): Array<[string, T]> {
+  return [...entries].sort(([left], [right]) => {
+    const priority = filterBrandPriority(left) - filterBrandPriority(right);
+    return priority || formatBrand(left).localeCompare(formatBrand(right), "pt-BR");
+  });
+}
+
 export const FILTER_CATEGORIES: Array<{
   key: CategoriaFiltro;
   label: string;

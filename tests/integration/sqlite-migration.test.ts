@@ -53,7 +53,7 @@ describe("isolated SQLite migration", () => {
       database
         .prepare("SELECT COUNT(*) AS total FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'")
         .get(),
-    ).toMatchObject({ total: 20 });
+    ).toMatchObject({ total: 21 });
 
     for (const table of [
       "fontes_lubrificacao",
@@ -65,6 +65,7 @@ describe("isolated SQLite migration", () => {
       "correspondencias_catalogo_filtros",
       "fontes_identidade_veicular",
       "frota_nacional_veiculos",
+      "consultas_placa",
     ]) {
       expect(
         database

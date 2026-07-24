@@ -158,6 +158,24 @@ model veiculos_cache {
   atualizado_em             String? @default(dbgenerated("(datetime('now','localtime'))"))
   dados_ia                  String?
   motor                     String?
+  resultado_json            String?
+  resultado_qualidade       Int     @default(0)
+  resultado_versao          String?
+  ultimo_acesso_em          String?
+  total_consultas           Int     @default(0)
+}
+
+model consultas_placa {
+  id             Int     @id @default(autoincrement())
+  placa          String
+  usuario        String?
+  status         String
+  fonte          String?
+  resultado_json String?
+  erro           String?
+  consultado_em  String  @default(dbgenerated("(datetime('now','localtime'))"))
+
+  @@index([placa, consultado_em], map: "idx_consultas_placa_historico")
 }
 
 model veiculos_filtros {
