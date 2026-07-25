@@ -11,6 +11,7 @@ import type {
   ServiceOrderStatus,
   ServiceOrderSummary,
 } from "./types";
+import { MAX_CURRENCY_CENTS } from "./currency";
 import {
   customerEmailSchema,
   isValidBrazilianDocument,
@@ -191,6 +192,13 @@ export async function updateServiceOrder(
   const hasContentUpdate = Boolean(
     update.fields || update.add_item || update.item || update.remove_item,
   );
+  const approvalItems =
+    update.action === "solicitar_aprovacao"
+      ? await db.ordem_servico_itens.findMany({
+          where: { ordem_servico_id: id },
+          select: { quantidade: true, valor_centavos: true },
+        })
+      : [];
   if (hasContentUpdate && current.status !== "rascunho") {
     return {
       order: await getServiceOrder(id, usuario),
@@ -237,11 +245,18 @@ export async function updateServiceOrder(
       !customerEmailSchema.safeParse(current.cliente_email).success ||
       !isValidSaoPauloPhone(current.cliente_telefone) ||
       !isValidBrazilianDocument(current.cliente_documento) ||
-      (await db.ordem_servico_itens.count({ where: { ordem_servico_id: id } })) === 0)
+      approvalItems.length === 0 ||
+      approvalItems.some(
+        (item) =>
+          item.quantidade <= 0 ||
+          item.valor_centavos <= 0 ||
+          item.valor_centavos > MAX_CURRENCY_CENTS,
+      ))
   ) {
     return {
       order: await getServiceOrder(id, usuario),
-      reason: "Informe nome, e-mail, telefone de SP e CPF/CNPJ válidos, além de ao menos um item.",
+      reason:
+        "Informe os dados válidos do cliente e um valor unitário maior que zero para todos os itens.",
     };
   }
 
@@ -309,11 +324,18 @@ export async function prepareServiceOrderApproval(
     !customerEmailSchema.safeParse(order.cliente_email).success ||
     !isValidSaoPauloPhone(order.cliente_telefone) ||
     !isValidBrazilianDocument(order.cliente_documento) ||
-    order.itens.length === 0
+    order.itens.length === 0 ||
+    order.itens.some(
+      (item) =>
+        item.quantidade <= 0 ||
+        item.valor_centavos <= 0 ||
+        item.valor_centavos > MAX_CURRENCY_CENTS,
+    )
   ) {
     return {
       order,
-      reason: "Preencha nome, e-mail, telefone de SP e CPF/CNPJ válidos e adicione ao menos um item.",
+      reason:
+        "Preencha os dados válidos do cliente e um valor unitário maior que zero para todos os itens.",
     };
   }
   if (order.status !== "rascunho" && order.status !== "aguardando_aprovacao") {

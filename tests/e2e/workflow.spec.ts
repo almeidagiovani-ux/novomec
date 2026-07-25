@@ -98,6 +98,14 @@ test("fluxo mobile transforma consulta persistida em checklist e ordem de servic
   await page.goto(`/ordem-servico/${order.id}`);
   await expect(page.getByText(order.numero)).toBeVisible();
   await expect(page.getByText("Etapa 3", { exact: true })).toBeVisible();
+  const unitPrice = page.getByLabel("Valor unitário").first();
+  await unitPrice.fill("0");
+  await unitPrice.blur();
+  await expect(page.getByText("Informe um valor maior que R$ 0,00.")).toBeVisible();
+  await unitPrice.fill("25000");
+  await expect(unitPrice).toHaveValue("R$ 250,00");
+  await unitPrice.blur();
+  await expect(page.getByText("Informe um valor maior que R$ 0,00.")).toBeHidden();
   await expect(page.getByText("R$ 250,00").last()).toBeVisible();
   await expect(
     page.getByRole("button", { name: "Enviar orçamento pelo WhatsApp" }),

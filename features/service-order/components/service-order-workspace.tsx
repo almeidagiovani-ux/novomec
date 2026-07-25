@@ -12,7 +12,7 @@ import {
   Trash2,
 } from "lucide-react";
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useId, useState } from "react";
 import { toast } from "sonner";
 
 import { WorkflowStepper } from "@/components/workflow/workflow-stepper";
@@ -20,6 +20,11 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import type { ServiceOrder, ServiceOrderItem } from "../types";
+import {
+  currencyInputToCents,
+  formatCurrencyInput,
+  MAX_CURRENCY_CENTS,
+} from "../currency";
 import {
   customerEmailSchema,
   formatCpfCnpj,
@@ -62,6 +67,10 @@ function OrderItemRow({
   onPatch: (item: ServiceOrderItem, patch: Partial<ServiceOrderItem>) => void;
   onRemove: (id: string) => void;
 }) {
+  const priceErrorId = useId();
+  const [unitValue, setUnitValue] = useState(formatCurrencyInput(item.valor_centavos));
+  const [priceError, setPriceError] = useState<string | null>(null);
+
   return (
     <div className="grid gap-3 border-b border-border-subtle px-4 py-4 last:border-b-0 sm:grid-cols-[110px_1fr_80px_130px_40px] sm:items-end">
       <label className="text-xs font-semibold uppercase text-muted-foreground">
@@ -106,15 +115,44 @@ function OrderItemRow({
       <label className="text-xs font-semibold uppercase text-muted-foreground">
         Valor unitário
         <Input
-          className="mt-1"
-          inputMode="decimal"
-          defaultValue={(item.valor_centavos / 100).toFixed(2).replace(".", ",")}
+          className="mt-1 font-mono"
+          inputMode="numeric"
+          value={unitValue}
           disabled={locked}
+          aria-invalid={Boolean(priceError)}
+          aria-describedby={priceError ? priceErrorId : undefined}
+          onFocus={(event) => event.currentTarget.select()}
+          onChange={(event) => {
+            const cents = currencyInputToCents(event.target.value);
+            if (cents === null) {
+              setUnitValue("");
+              setPriceError(null);
+              return;
+            }
+            if (cents > MAX_CURRENCY_CENTS) {
+              setPriceError("Valor máximo: R$ 1.000.000,00.");
+              return;
+            }
+            setUnitValue(formatCurrencyInput(cents));
+            setPriceError(null);
+          }}
           onBlur={(event) => {
-            const valor_centavos = parseMoney(event.target.value);
+            const valor_centavos = currencyInputToCents(event.target.value);
+            if (!valor_centavos) {
+              setUnitValue(formatCurrencyInput(0));
+              setPriceError("Informe um valor maior que R$ 0,00.");
+              return;
+            }
+            setUnitValue(formatCurrencyInput(valor_centavos));
+            setPriceError(null);
             if (valor_centavos !== item.valor_centavos) onPatch(item, { valor_centavos });
           }}
         />
+        {priceError ? (
+          <span id={priceErrorId} className="mt-1 block text-[11px] normal-case text-critical-hover">
+            {priceError}
+          </span>
+        ) : null}
       </label>
       <Button type="button" variant="ghost" size="icon" title="Remover item" disabled={locked} onClick={() => onRemove(item.id)}>
         <Trash2 className="size-4 text-critical-hover" />
@@ -202,6 +240,14 @@ export function ServiceOrderWorkspace({ id }: { id: number }) {
       isValidBrazilianDocument(order.cliente_documento) &&
       customerEmailSchema.safeParse(order.cliente_email).success,
   );
+  const pricesReady =
+    order.itens.length > 0 &&
+    order.itens.every(
+      (item) =>
+        item.quantidade > 0 &&
+        item.valor_centavos > 0 &&
+        item.valor_centavos <= MAX_CURRENCY_CENTS,
+    );
   const vehicleName = vehicleDisplayName(order);
 
   return (
@@ -308,7 +354,14 @@ export function ServiceOrderWorkspace({ id }: { id: number }) {
 
       <section className="mt-4 overflow-hidden border-y border-border-subtle bg-card sm:rounded-md sm:border">
         <div className="flex items-center justify-between px-4 py-3">
-          <div><h2 className="font-semibold">Serviços e peças</h2><p className="text-xs text-muted-foreground">Itens de atenção do checklist já entram aqui.</p></div>
+          <div>
+            <h2 className="font-semibold">Serviços e peças</h2>
+            <p className="text-xs text-muted-foreground">
+              {pricesReady || locked
+                ? "Itens de atenção do checklist já entram aqui."
+                : "Preencha o valor unitário de todos os itens para enviar."}
+            </p>
+          </div>
           <Badge variant="neutral">{order.itens.length} itens</Badge>
         </div>
         {order.itens.length ? order.itens.map((item) => (
@@ -365,7 +418,7 @@ export function ServiceOrderWorkspace({ id }: { id: number }) {
           {order.status === "rascunho" ? (
             <Button
               className="w-full bg-workflow-service text-white hover:bg-workflow-service/90"
-              disabled={saving || sending || !customerReady || order.itens.length === 0}
+              disabled={saving || sending || !customerReady || !pricesReady}
               onClick={sendEstimate}
             >
               {sending ? <Loader2 className="size-4 animate-spin" /> : <MessageCircle className="size-4" />}
