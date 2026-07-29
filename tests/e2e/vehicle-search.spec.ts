@@ -27,14 +27,14 @@ test("login protege a aplicacao e aceita credencial valida", async ({ page }) =>
   await expect(page).toHaveURL(/\/login(?:\?|$)/);
   await expect(page.getByRole("heading", { name: "Acesso à oficina" })).toBeVisible();
 
-  await page.getByLabel("Usuário").fill("qa");
+  await page.getByLabel("E-mail ou usuário").fill("qa");
   const passwordField = page.getByRole("textbox", {
     name: "Senha",
     exact: true,
   });
   await passwordField.fill("senha-incorreta");
   await page.getByRole("button", { name: "Entrar" }).click();
-  await expect(page.getByText("Usuario ou senha incorretos.")).toBeVisible();
+  await expect(page.getByText("Usuário ou senha incorretos.")).toBeVisible();
 
   await passwordField.fill("qa-password");
   await page.getByRole("button", { name: "Entrar" }).click();

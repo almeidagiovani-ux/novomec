@@ -3,10 +3,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { logDiagnostic } from "@/lib/observability";
 import { consultaVeiculoResponseSchema } from "@/features/vehicle-search/schemas/consulta-response.schema";
 import { consultarVeiculoPorPlaca } from "@/features/vehicle-search/services/vehicle-search.service";
-import {
-  SESSION_COOKIE_NAME,
-  verifySessionToken,
-} from "@/lib/auth/session";
+import { sessionFromRequest } from "@/lib/auth/request-auth";
+import { withTenantContext } from "@/lib/tenant-db";
 
 const ERROR_CODES = {
   invalida: "INVALID_PLATE",
@@ -23,9 +21,7 @@ export async function GET(
   const startedAt = performance.now();
 
   try {
-    const session = verifySessionToken(
-      request.cookies.get(SESSION_COOKIE_NAME)?.value,
-    );
+    const session = await sessionFromRequest(request);
     if (!session) {
       return NextResponse.json(
         {
@@ -43,9 +39,17 @@ export async function GET(
         },
       );
     }
+    if (!session.operationalAccess) {
+      return NextResponse.json(
+        { erro: "Pagamento necessário.", error: { code: "PAYMENT_REQUIRED", message: "Pagamento necessário.", fieldErrors: {} }, requestId },
+        { status: 402, headers: { "x-request-id": requestId, "Cache-Control": "no-store" } },
+      );
+    }
 
     const { placa } = await params;
-    const result = await consultarVeiculoPorPlaca(placa, session.username);
+    const result = await withTenantContext(session.activeTenantId, () =>
+      consultarVeiculoPorPlaca(placa, session.userId),
+    );
 
     if (!result.ok) {
       const status =

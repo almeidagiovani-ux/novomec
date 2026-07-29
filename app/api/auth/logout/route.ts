@@ -1,20 +1,23 @@
 import { NextRequest, NextResponse } from "next/server";
 
-import { SESSION_COOKIE_NAME } from "@/lib/auth/session";
+import {
+  revokeSessionToken,
+  SESSION_COOKIE_NAME,
+} from "@/lib/auth/session";
+import { secureRequest, validMutationOrigin } from "@/lib/auth/request-auth";
 
 export async function POST(request: NextRequest) {
-  const response = NextResponse.json(
-    { ok: true },
-    { headers: { "Cache-Control": "no-store" } },
-  );
+  if (!validMutationOrigin(request)) {
+    return NextResponse.json({ erro: "Origem da solicitação inválida." }, { status: 403 });
+  }
+  await revokeSessionToken(request.cookies.get(SESSION_COOKIE_NAME)?.value);
+  const response = NextResponse.json({ ok: true });
   response.cookies.set({
     name: SESSION_COOKIE_NAME,
     value: "",
     httpOnly: true,
     sameSite: "lax",
-    secure:
-      request.nextUrl.protocol === "https:" ||
-      request.headers.get("x-forwarded-proto") === "https",
+    secure: secureRequest(request),
     path: "/",
     maxAge: 0,
   });

@@ -10,9 +10,12 @@ export function publicApplicationUrl(request: NextRequest): string {
   if (configured && /^https:\/\//.test(configured)) return configured.replace(/\/$/, "");
 
   const forwardedHost = request.headers.get("x-forwarded-host");
-  if (forwardedHost) {
-    const protocol = request.headers.get("x-forwarded-proto") || "https";
-    return `${protocol}://${forwardedHost}`.replace(/\/$/, "");
+  if (
+    forwardedHost &&
+    /^[a-z0-9-]+\.trycloudflare\.com$/i.test(forwardedHost) &&
+    request.headers.get("x-forwarded-proto") === "https"
+  ) {
+    return `https://${forwardedHost}`;
   }
 
   try {

@@ -1,15 +1,11 @@
 import { defineConfig, devices } from "@playwright/test";
-import { scryptSync } from "node:crypto";
+import { resolve } from "node:path";
 
-const testSalt = Buffer.from("novomec-e2e-salt");
-const testHash = `s2.${testSalt.toString("base64url")}.${scryptSync(
-  "qa-password",
-  testSalt,
-  64,
-).toString("base64url")}`;
-const testUsers = Buffer.from(
-  JSON.stringify({ version: 1, users: { qa: testHash } }),
-).toString("base64url");
+const e2eRoot = resolve(process.cwd(), ".tmp", "e2e");
+const e2eControlUrl = `file:${resolve(e2eRoot, "control.db").replace(/\\/g, "/")}`;
+const e2eDataRoot = resolve(e2eRoot, "data");
+process.env.CONTROL_DATABASE_URL = e2eControlUrl;
+process.env.NOVOMEC_DATA_ROOT = e2eDataRoot;
 
 export default defineConfig({
   testDir: "./tests/e2e",
@@ -28,14 +24,17 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: "node ./node_modules/next/dist/bin/next dev -H 127.0.0.1 -p 3100",
+    command:
+      "tsx scripts/test/setup-e2e.ts && node ./node_modules/next/dist/bin/next dev -H 127.0.0.1 -p 3100",
     url: "http://127.0.0.1:3100/login",
     reuseExistingServer: false,
     timeout: 120_000,
     env: {
       NOVOMEC_AUTH_SECRET:
         "qa-session-secret-with-at-least-thirty-two-characters",
-      NOVOMEC_AUTH_USERS_B64: testUsers,
+      CONTROL_DATABASE_URL: e2eControlUrl,
+      NOVOMEC_DATA_ROOT: e2eDataRoot,
+      EMAIL_PROVIDER: "local",
     },
   },
 });

@@ -5,24 +5,27 @@ import {
   disconnectWhatsApp,
   getWhatsAppStatus,
 } from "@/lib/whatsapp-bridge";
-import { SESSION_COOKIE_NAME, verifySessionToken } from "@/lib/auth/session";
-
-function sessionFrom(request: NextRequest) {
-  return verifySessionToken(request.cookies.get(SESSION_COOKIE_NAME)?.value);
-}
+import { hasTenantRole, sessionFromRequest } from "@/lib/auth/request-auth";
 
 export async function GET(request: NextRequest) {
-  if (!sessionFrom(request)) {
+  const session = await sessionFromRequest(request);
+  if (!session) {
     return NextResponse.json({ erro: "Autenticacao necessaria." }, { status: 401 });
   }
+  if (!session.operationalAccess) return NextResponse.json({ erro: "Pagamento necessário." }, { status: 402 });
   return NextResponse.json(await getWhatsAppStatus(), {
     headers: { "Cache-Control": "no-store" },
   });
 }
 
 export async function POST(request: NextRequest) {
-  if (!sessionFrom(request)) {
+  const session = await sessionFromRequest(request);
+  if (!session) {
     return NextResponse.json({ erro: "Autenticacao necessaria." }, { status: 401 });
+  }
+  if (!session.operationalAccess) return NextResponse.json({ erro: "Pagamento necessário." }, { status: 402 });
+  if (!hasTenantRole(session, ["OWNER", "ADMIN"])) {
+    return NextResponse.json({ erro: "Permissão insuficiente." }, { status: 403 });
   }
   const body = (await request.json().catch(() => null)) as { action?: unknown } | null;
   try {

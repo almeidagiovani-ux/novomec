@@ -56,12 +56,17 @@ export default function HomePage() {
               Veículo, filtros e óleo. Cada consulta com contexto.
             </p>
 
-            <Button asChild size="lg" className="mt-8">
-              <Link href="/login">
-                Entrar na oficina
-                <ArrowRight className="size-4" aria-hidden="true" />
-              </Link>
-            </Button>
+            <div className="mt-8 flex flex-wrap gap-2">
+              <Button asChild size="lg">
+                <Link href="/login">
+                  Entrar na oficina
+                  <ArrowRight className="size-4" aria-hidden="true" />
+                </Link>
+              </Button>
+              <Button asChild size="lg" variant="secondary">
+                <Link href="/cadastro">Criar oficina</Link>
+              </Button>
+            </div>
           </div>
         </div>
       </section>

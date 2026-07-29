@@ -40,7 +40,7 @@ describe("InteractiveVehicleMap", () => {
     ).toBeInTheDocument();
     const tires = screen.getAllByRole("link", { name: /Pneus e rodas: 1 de 1 verificados/i });
     expect(tires.length).toBeGreaterThan(0);
-    fireEvent.click(tires[0]);
+    fireEvent.click(tires[0]!);
     expect(screen.getAllByText("Pneus e rodas").length).toBeGreaterThan(0);
     expect(screen.getByText("1/1 · 1 atenção")).toBeInTheDocument();
   });

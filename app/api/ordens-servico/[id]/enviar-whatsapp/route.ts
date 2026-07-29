@@ -4,8 +4,9 @@ import {
   markServiceOrderSent,
   prepareServiceOrderApproval,
 } from "@/features/service-order/service-order.service";
-import { SESSION_COOKIE_NAME, verifySessionToken } from "@/lib/auth/session";
+import { hasTenantRole, sessionFromRequest } from "@/lib/auth/request-auth";
 import { publicApplicationUrl } from "@/lib/public-url";
+import { withTenantContext } from "@/lib/tenant-db";
 import {
   getWhatsAppStatus,
   sendWhatsAppMessage,
@@ -25,9 +26,13 @@ export async function POST(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> },
 ) {
-  const session = verifySessionToken(request.cookies.get(SESSION_COOKIE_NAME)?.value);
+  const session = await sessionFromRequest(request);
   const id = Number((await params).id);
   if (!session) return NextResponse.json({ erro: "Autenticacao necessaria." }, { status: 401 });
+  if (!session.operationalAccess) return NextResponse.json({ erro: "Pagamento necessário." }, { status: 402 });
+  if (!hasTenantRole(session, ["OWNER", "ADMIN", "TECHNICIAN"])) {
+    return NextResponse.json({ erro: "Permissão insuficiente." }, { status: 403 });
+  }
   if (!Number.isInteger(id) || id < 1) {
     return NextResponse.json({ erro: "OS invalida." }, { status: 400 });
   }
@@ -40,7 +45,9 @@ export async function POST(
     );
   }
 
-  const prepared = await prepareServiceOrderApproval(id, session.username);
+  const prepared = await withTenantContext(session.activeTenantId, () =>
+    prepareServiceOrderApproval(id, session.userId),
+  );
   if (!prepared.order) return NextResponse.json({ erro: "OS nao encontrada." }, { status: 404 });
   if (!prepared.token) {
     return NextResponse.json({ erro: prepared.reason || "OS indisponivel para envio." }, { status: 409 });
@@ -63,7 +70,9 @@ export async function POST(
 
   try {
     const sent = await sendWhatsAppMessage(order.cliente_telefone || "", message);
-    await markServiceOrderSent(id, session.username, sent.messageId);
+    await withTenantContext(session.activeTenantId, () =>
+      markServiceOrderSent(id, session.userId, sent.messageId),
+    );
     return NextResponse.json({
       ordem: { ...order, whatsapp_message_id: sent.messageId },
       enviado: true,

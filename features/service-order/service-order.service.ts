@@ -3,6 +3,11 @@ import "server-only";
 import { createHash, randomBytes, randomUUID } from "node:crypto";
 
 import { db } from "@/lib/db";
+import { controlDb } from "@/lib/control-db";
+import {
+  tenantIdFromContext,
+  withTenantContext,
+} from "@/lib/tenant-db";
 import type { ChecklistVehicle } from "@/features/checklist/types";
 import type {
   PublicServiceOrder,
@@ -279,6 +284,17 @@ export async function updateServiceOrder(
       atualizado_em: now,
     },
   });
+  if (update.action === "reabrir") {
+    await controlDb.publicResourceToken.updateMany({
+      where: {
+        tenantId: tenantIdFromContext(),
+        resourceType: "SERVICE_ORDER",
+        resourceId: String(id),
+        revokedAt: null,
+      },
+      data: { revokedAt: new Date() },
+    });
+  }
   return { order: await getServiceOrder(id, usuario) };
 }
 
@@ -356,6 +372,26 @@ export async function prepareServiceOrderApproval(
       atualizado_em: now.toISOString(),
     },
   });
+  await controlDb.$transaction([
+    controlDb.publicResourceToken.updateMany({
+      where: {
+        tenantId: tenantIdFromContext(),
+        resourceType: "SERVICE_ORDER",
+        resourceId: String(id),
+        revokedAt: null,
+      },
+      data: { revokedAt: now },
+    }),
+    controlDb.publicResourceToken.create({
+      data: {
+        tenantId: tenantIdFromContext(),
+        resourceType: "SERVICE_ORDER",
+        resourceId: String(id),
+        tokenHash: tokenHash(token),
+        expiresAt: new Date(expires),
+      },
+    }),
+  ]);
   return { order: await getServiceOrder(id, usuario), token };
 }
 
@@ -374,7 +410,7 @@ export async function markServiceOrderSent(
   });
 }
 
-export async function getPublicServiceOrder(token: string): Promise<PublicServiceOrder | null> {
+async function getPublicServiceOrderInTenant(token: string): Promise<PublicServiceOrder | null> {
   const record = await db.ordens_servico.findUnique({
     where: { orcamento_token_hash: tokenHash(token) },
     include: { itens: { orderBy: { ordem: "asc" } } },
@@ -400,7 +436,15 @@ export async function getPublicServiceOrder(token: string): Promise<PublicServic
   };
 }
 
-export async function approvePublicServiceOrder(
+export async function getPublicServiceOrder(token: string): Promise<PublicServiceOrder | null> {
+  const mapping = await controlDb.publicResourceToken.findUnique({
+    where: { tokenHash: tokenHash(token) },
+  });
+  if (!mapping || mapping.revokedAt || mapping.expiresAt <= new Date()) return null;
+  return withTenantContext(mapping.tenantId, () => getPublicServiceOrderInTenant(token));
+}
+
+async function approvePublicServiceOrderInTenant(
   token: string,
   audit: { ip: string | null; userAgent: string | null },
 ): Promise<PublicServiceOrder | null> {
@@ -437,5 +481,18 @@ export async function approvePublicServiceOrder(
       },
     });
   }
-  return getPublicServiceOrder(token);
+  return getPublicServiceOrderInTenant(token);
+}
+
+export async function approvePublicServiceOrder(
+  token: string,
+  auditData: { ip: string | null; userAgent: string | null },
+): Promise<PublicServiceOrder | null> {
+  const mapping = await controlDb.publicResourceToken.findUnique({
+    where: { tokenHash: tokenHash(token) },
+  });
+  if (!mapping || mapping.revokedAt || mapping.expiresAt <= new Date()) return null;
+  return withTenantContext(mapping.tenantId, () =>
+    approvePublicServiceOrderInTenant(token, auditData),
+  );
 }

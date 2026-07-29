@@ -200,30 +200,32 @@ function Start-LocalServer {
     -Command "node.exe" `
     -Candidates @("C:\Program Files\nodejs\node.exe")
   $next = Join-Path $ProjectRoot "node_modules\next\dist\bin\next"
-  $buildMarker = Join-Path $ProjectRoot ".next\BUILD_ID"
+  $npmCli = Join-Path `
+    (Split-Path -Parent $node) `
+    "node_modules\npm\bin\npm-cli.js"
 
   if (-not (Test-Path -LiteralPath $next)) {
     throw "Dependencias ausentes. Execute a instalacao do projeto antes de ligar."
   }
+  if (-not (Test-Path -LiteralPath $npmCli)) {
+    throw "npm nao encontrado."
+  }
 
-  if (-not (Test-Path -LiteralPath $buildMarker)) {
-    $npmCli = Join-Path `
-      (Split-Path -Parent $node) `
-      "node_modules\npm\bin\npm-cli.js"
-    if (-not (Test-Path -LiteralPath $npmCli)) {
-      throw "Build ausente e npm nao encontrado."
+  Write-Message "Preparando bancos e a versao atual da aplicacao..."
+  Push-Location $ProjectRoot
+  try {
+    $env:TEMP = Join-Path $ProjectRoot ".tmp"
+    $env:TMP = $env:TEMP
+    & $node $npmCli run local:prepare
+    if ($LASTEXITCODE -ne 0) {
+      throw "Nao foi possivel preparar os bancos do Novomec."
     }
-
-    Write-Message "Preparando a aplicacao pela primeira vez..."
-    Push-Location $ProjectRoot
-    try {
-      & $node $npmCli run build
-      if ($LASTEXITCODE -ne 0) {
-        throw "Nao foi possivel compilar o Novomec."
-      }
-    } finally {
-      Pop-Location
+    & $node $npmCli run build
+    if ($LASTEXITCODE -ne 0) {
+      throw "Nao foi possivel compilar o Novomec."
     }
+  } finally {
+    Pop-Location
   }
 
   Set-Content -LiteralPath $ServerOutputLog -Value "" -Encoding utf8

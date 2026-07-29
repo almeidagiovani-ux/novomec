@@ -2,6 +2,7 @@
 
 import { Eye, EyeOff, LockKeyhole, LogIn, UserRound } from "lucide-react";
 import { FormEvent, useState } from "react";
+import Link from "next/link";
 
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -49,13 +50,13 @@ export function LoginForm() {
           </span>
           <h2 className="text-xl font-semibold text-foreground">Acesso à oficina</h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Entre com seu usuário e senha.
+            Entre com seu e-mail ou usuário.
           </p>
         </div>
 
         <form className="space-y-4" onSubmit={handleSubmit}>
           <div className="space-y-2">
-            <Label htmlFor="username">Usuário</Label>
+            <Label htmlFor="username">E-mail ou usuário</Label>
             <div className="relative">
               <UserRound
                 className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
@@ -75,7 +76,12 @@ export function LoginForm() {
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="password">Senha</Label>
+            <div className="flex items-center justify-between gap-3">
+              <Label htmlFor="password">Senha</Label>
+              <Link href="/recuperar-senha" className="text-xs font-semibold text-primary">
+                Esqueci minha senha
+              </Link>
+            </div>
             <div className="relative">
               <Input
                 id="password"
@@ -113,6 +119,9 @@ export function LoginForm() {
             <LogIn className="size-4" aria-hidden="true" />
             {submitting ? "Entrando..." : "Entrar"}
           </Button>
+          <p className="text-center text-sm text-muted-foreground">
+            Nova oficina? <Link href="/cadastro" className="font-semibold text-primary">Criar cadastro</Link>
+          </p>
         </form>
       </div>
     </section>

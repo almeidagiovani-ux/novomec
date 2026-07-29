@@ -1,0 +1,304 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../../generated/control"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:../../data/control/control.db"
+}
+
+model User {
+  id                String   @id @default(cuid())
+  username          String?  @unique
+  email             String
+  emailNormalized   String   @unique
+  name              String
+  passwordHash      String?
+  passwordAlgorithm String?
+  status            String   @default("PENDING")
+  platformRole      String?
+  emailVerifiedAt   DateTime?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  memberships TenantMembership[]
+  sessions    Session[]
+  auditLogs   AuditLog[]
+
+  @@map("users")
+}
+
+model Tenant {
+  id            String   @id @default(cuid())
+  name          String
+  slug          String   @unique
+  storageKey    String   @unique
+  status        String
+  billingExempt Boolean  @default(false)
+  provisionedAt DateTime?
+  suspendedAt   DateTime?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  memberships   TenantMembership[]
+  billing       BillingAccount?
+  sessions      Session[]
+  auditLogs     AuditLog[]
+  checkoutAttempts CheckoutAttempt[]
+  portalAttempts   PortalAttempt[]
+  publicTokens     PublicResourceToken[]
+
+  @@map("tenants")
+}
+
+model TenantMembership {
+  id        String   @id @default(cuid())
+  tenantId  String
+  userId    String
+  role      String
+  createdAt DateTime @default(now())
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  sessions Session[]
+
+  @@unique([tenantId, userId])
+  @@index([userId])
+  @@map("tenant_memberships")
+}
+
+model Session {
+  id             String   @id @default(cuid())
+  userId         String
+  tokenHash      String   @unique
+  activeTenantId String?
+  membershipId   String?
+  expiresAt      DateTime
+  absoluteExpiresAt DateTime
+  lastSeenAt     DateTime
+  revokedAt      DateTime?
+  ipHash         String?
+  userAgent      String?
+  createdAt      DateTime @default(now())
+
+  user       User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tenant     Tenant?           @relation(fields: [activeTenantId], references: [id], onDelete: SetNull)
+  membership TenantMembership? @relation(fields: [membershipId], references: [id], onDelete: SetNull)
+
+  @@index([userId, expiresAt])
+  @@index([activeTenantId])
+  @@map("sessions")
+}
+
+model RegistrationIntent {
+  id                String   @id @default(cuid())
+  companyName       String
+  ownerName         String
+  emailNormalized   String
+  phoneNormalized   String?
+  documentEncrypted String?
+  source            String
+  status            String
+  termsAcceptedAt   DateTime
+  privacyAcceptedAt DateTime
+  createdAt         DateTime @default(now())
+  expiresAt         DateTime
+  verifiedAt        DateTime?
+  completedAt       DateTime?
+  tenantId          String?
+  userId            String?
+  ipHash            String?
+  userAgentSummary  String?
+
+  challenges ActivationChallenge[]
+
+  @@index([emailNormalized, status])
+  @@index([expiresAt])
+  @@map("registration_intents")
+}
+
+model ActivationChallenge {
+  id              String   @id @default(cuid())
+  registrationId  String
+  codeHash        String
+  codeSalt        String
+  linkTokenHash   String   @unique
+  attempts        Int      @default(0)
+  expiresAt       DateTime
+  consumedAt      DateTime?
+  invalidatedAt   DateTime?
+  lastSentAt      DateTime
+  createdAt       DateTime @default(now())
+
+  registration RegistrationIntent @relation(fields: [registrationId], references: [id], onDelete: Cascade)
+
+  @@index([registrationId, expiresAt])
+  @@map("activation_challenges")
+}
+
+model PasswordChallenge {
+  id        String   @id @default(cuid())
+  userId    String
+  type      String
+  tokenHash String   @unique
+  expiresAt DateTime
+  consumedAt DateTime?
+  createdAt DateTime @default(now())
+
+  @@index([userId, expiresAt])
+  @@map("password_challenges")
+}
+
+model BillingAccount {
+  id                       String   @id @default(cuid())
+  tenantId                 String   @unique
+  stripeCustomerId         String?  @unique
+  stripeSubscriptionId     String?  @unique
+  stripeProductId          String?
+  stripePriceId            String?
+  stripeSubscriptionStatus String?
+  billingStatus            String   @default("NOT_STARTED")
+  currentPeriodStart       DateTime?
+  currentPeriodEnd         DateTime?
+  accessUntil              DateTime?
+  cancelAtPeriodEnd        Boolean  @default(false)
+  canceledAt               DateTime?
+  lastInvoiceId            String?
+  lastPaidInvoiceId        String?
+  lastPaymentFailedAt      DateTime?
+  lastWebhookAt            DateTime?
+  reconciliationRequired   Boolean  @default(false)
+  lastStripeEventCreatedAt DateTime?
+  createdAt                DateTime @default(now())
+  updatedAt                DateTime @updatedAt
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@map("billing_accounts")
+}
+
+model StripeWebhookEvent {
+  id                  String   @id @default(cuid())
+  stripeEventId       String   @unique
+  eventType           String
+  stripeObjectId      String?
+  stripeCustomerId    String?
+  tenantId            String?
+  status              String
+  attempts            Int      @default(0)
+  eventCreatedAt      DateTime?
+  receivedAt          DateTime @default(now())
+  processingStartedAt DateTime?
+  processedAt         DateTime?
+  lastErrorCode       String?
+  lastErrorMessage    String?
+
+  @@index([status, receivedAt])
+  @@index([stripeCustomerId])
+  @@map("stripe_webhook_events")
+}
+
+model AuditLog {
+  id           String   @id @default(cuid())
+  tenantId     String?
+  actorUserId  String?
+  action       String
+  entityType   String
+  entityId     String?
+  metadataJson String?
+  createdAt    DateTime @default(now())
+
+  tenant Tenant? @relation(fields: [tenantId], references: [id], onDelete: SetNull)
+  actor  User?   @relation(fields: [actorUserId], references: [id], onDelete: SetNull)
+
+  @@index([tenantId, createdAt])
+  @@map("audit_logs")
+}
+
+model EmailOutbox {
+  id                 String   @id @default(cuid())
+  template           String
+  recipientMasked    String
+  recipientEncrypted String?
+  subject            String
+  provider           String
+  status             String
+  attempts           Int      @default(0)
+  lastErrorCode      String?
+  fileName           String?
+  createdAt          DateTime @default(now())
+  sentAt             DateTime?
+
+  @@index([status, createdAt])
+  @@map("email_outbox")
+}
+
+model RateLimitBucket {
+  id          String   @id @default(cuid())
+  keyHash     String   @unique
+  action      String
+  count       Int      @default(0)
+  windowStart DateTime
+  blockedUntil DateTime?
+  updatedAt   DateTime @updatedAt
+
+  @@index([action, windowStart])
+  @@map("rate_limit_buckets")
+}
+
+model CheckoutAttempt {
+  id                 String   @id @default(cuid())
+  tenantId           String
+  idempotencyKey     String   @unique
+  stripeSessionId    String?  @unique
+  stripeSessionUrl   String?
+  status             String
+  expiresAt          DateTime?
+  lastErrorCode      String?
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, status])
+  @@map("checkout_attempts")
+}
+
+model PortalAttempt {
+  id             String   @id @default(cuid())
+  tenantId       String
+  idempotencyKey String   @unique
+  status         String
+  createdAt      DateTime @default(now())
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, createdAt])
+  @@map("portal_attempts")
+}
+
+model PublicResourceToken {
+  id           String   @id @default(cuid())
+  tenantId     String
+  resourceType String
+  resourceId   String
+  tokenHash    String   @unique
+  expiresAt    DateTime
+  revokedAt    DateTime?
+  createdAt    DateTime @default(now())
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, resourceType, resourceId])
+  @@map("public_resource_tokens")
+}
+
+model TenantSchemaVersion {
+  tenantId   String   @id
+  version    String
+  migratedAt DateTime @default(now())
+  lastError  String?
+
+  @@map("tenant_schema_versions")
+}

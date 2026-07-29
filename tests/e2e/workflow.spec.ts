@@ -1,11 +1,35 @@
 import { expect, test } from "@playwright/test";
 import { createHash, randomBytes } from "node:crypto";
+import { resolve } from "node:path";
 import { PrismaClient } from "@prisma/client";
+import { PrismaClient as ControlPrismaClient } from "../../generated/control";
 
-const prisma = new PrismaClient();
+const control = new ControlPrismaClient({
+  datasourceUrl: process.env.CONTROL_DATABASE_URL,
+});
+let prisma: PrismaClient;
+let tenantId: string;
+
+test.beforeAll(async () => {
+  const tenant = await control.tenant.findUniqueOrThrow({
+    where: { slug: "oficina-local" },
+  });
+  tenantId = tenant.id;
+  const database = resolve(
+    process.cwd(),
+    process.env.NOVOMEC_DATA_ROOT || "data",
+    "tenants",
+    tenant.storageKey,
+    "tenant.db",
+  );
+  prisma = new PrismaClient({
+    datasourceUrl: `file:${database.replace(/\\/g, "/")}`,
+  });
+});
 
 test.afterAll(async () => {
   await prisma.$disconnect();
+  await control.$disconnect();
 });
 
 test("fluxo mobile transforma consulta persistida em checklist e ordem de servico", async ({
@@ -153,6 +177,15 @@ test("fluxo mobile transforma consulta persistida em checklist e ordem de servic
       orcamento_token_hash: createHash("sha256").update(token).digest("hex"),
       orcamento_expira_em: new Date(Date.now() + 86_400_000).toISOString(),
       aprovacao_snapshot_hash: createHash("sha256").update(approvalSnapshot).digest("hex"),
+    },
+  });
+  await control.publicResourceToken.create({
+    data: {
+      tenantId,
+      resourceType: "SERVICE_ORDER",
+      resourceId: String(order.id),
+      tokenHash: createHash("sha256").update(token).digest("hex"),
+      expiresAt: new Date(Date.now() + 86_400_000),
     },
   });
   await page.context().clearCookies();

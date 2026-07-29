@@ -16,30 +16,59 @@ O uso normal consulta o banco. PDFs e OCR nao sao necessarios no servidor. Placa
 o provedor de identificacao configurado e, apos uma resposta valida, ficam gravadas no SQLite para
 as consultas seguintes.
 
+## Dados e oficinas
+
+O Novomec usa dois níveis de SQLite:
+
+- `data/control/control.db`: usuários, sessões, oficinas, cobrança e auditoria;
+- `data/tenants/<storageKey>/tenant.db`: consultas, checklists e ordens de serviço de uma única oficina.
+
+O banco de uma oficina é resolvido pelo registro central e pela membership autenticada. O navegador
+não escolhe arquivo, caminho, slug ou tenant. Inadimplência bloqueia as rotas operacionais sem apagar
+dados.
+
 ## Rodar localmente
 
-Na primeira execucao, `run_server.bat` cria o banco de trabalho a partir do snapshot, aplica as
-migracoes e inicia a aplicacao:
+Instale as dependências e prepare os bancos:
 
 ```powershell
-.\run_server.bat
+npm install
+npm run local:prepare
+npm run tenant:migrate-all
+npm run tenant:verify-all
+npm run build
 ```
 
-Para configurar manualmente, crie `.env` com:
-
-```env
-DATABASE_URL="file:./dev.db"
-```
-
-Depois execute:
+Para uso diário, os atalhos cuidam do servidor, da ponte do WhatsApp e do Cloudflare Tunnel:
 
 ```powershell
-.\node_modules\.bin\prisma.cmd generate
-.\node_modules\.bin\prisma.cmd migrate deploy
-.\node_modules\.bin\next.cmd dev
+.\NOVOMEC-LIGAR.cmd
+.\NOVOMEC-STATUS.cmd
+.\NOVOMEC-PARAR.cmd
 ```
 
-Abra `http://localhost:3000`.
+O acesso local fica em `http://localhost:3000`. O endereço temporário da Cloudflare é gravado em
+`NOVOMEC-ACESSO.txt` enquanto o sistema estiver ligado.
+
+## Cadastro e e-mail
+
+Com `EMAIL_PROVIDER=local`, ativações e recuperações ficam em `data/dev-mail` e podem ser abertas
+somente neste computador em `http://localhost:3000/dev/mailbox`. Para entrega real, configure
+`EMAIL_PROVIDER=smtp` e as variáveis `SMTP_*` descritas em `.env.example`.
+
+## Stripe Billing
+
+O plano esperado é **Novomec Essencial**, mensal, por **R$ 127,00**. O backend escolhe Product e
+Price; o navegador nunca envia esses identificadores. O ambiente local aceita somente recursos e
+chaves de teste:
+
+```powershell
+npm run billing:validate-catalog
+npm run billing:reconcile
+```
+
+Configure `sk_test_...`, um Product de teste, um Price recorrente de teste e o `whsec_...` gerado
+pelo Stripe CLI. Chaves live nunca devem ser colocadas no notebook ou no repositório.
 
 ## Atualizar os catalogos de oleo
 
@@ -56,10 +85,10 @@ node scripts\build-local-database.mjs
 
 O importador valida estrutura, marcas, capacidades e confianca antes de substituir os dados.
 
-## Publicar com Docker
+## Executar em servidor
 
-O container copia o snapshot para um volume persistente na primeira inicializacao. Consultas novas
-continuam armazenadas entre reinicios e atualizacoes.
+O container precisa de volume persistente para todo o diretório `data`. Consultas, tenants, sessões
+e auditoria devem sobreviver a reinícios e atualizações.
 
 ```powershell
 docker compose up --build -d

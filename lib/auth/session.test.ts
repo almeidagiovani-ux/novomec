@@ -1,35 +1,16 @@
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 
-import {
-  createSessionToken,
-  verifySessionToken,
-} from "./session";
+import { sessionTokenHash } from "./session";
 
-const originalSecret = process.env.NOVOMEC_AUTH_SECRET;
-
-describe("auth session", () => {
-  beforeEach(() => {
-    process.env.NOVOMEC_AUTH_SECRET =
-      "qa-session-secret-with-at-least-thirty-two-characters";
+describe("opaque session token", () => {
+  it("stores only a deterministic SHA-256 hash", () => {
+    const token = "7Gq2qI33dX0O7V9frUIVGuIZePDjdtUHBp0bcGtRySA";
+    const hash = sessionTokenHash(token);
+    expect(hash).toMatch(/^[a-f0-9]{64}$/);
+    expect(hash).not.toContain(token);
   });
 
-  afterEach(() => {
-    if (originalSecret === undefined) delete process.env.NOVOMEC_AUTH_SECRET;
-    else process.env.NOVOMEC_AUTH_SECRET = originalSecret;
-  });
-
-  it("creates and verifies a signed session", () => {
-    const now = Date.UTC(2026, 6, 23, 12);
-    const token = createSessionToken("amaro", now, 3600);
-
-    expect(verifySessionToken(token, now + 1_000)?.username).toBe("amaro");
-  });
-
-  it("rejects tampered and expired sessions", () => {
-    const now = Date.UTC(2026, 6, 23, 12);
-    const token = createSessionToken("james", now, 1);
-
-    expect(verifySessionToken(`${token}x`, now)).toBeNull();
-    expect(verifySessionToken(token, now + 2_000)).toBeNull();
+  it("changes completely when the token is altered", () => {
+    expect(sessionTokenHash("token-a")).not.toBe(sessionTokenHash("token-b"));
   });
 });

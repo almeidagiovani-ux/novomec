@@ -46,6 +46,11 @@ next-env.d.ts
 /prisma/dev.db-journal
 /prisma/test.db
 /prisma/generated/
+/generated/
+/data/control/
+/data/tenants/
+/data/tenant-template/
+/data/dev-mail/
 /data/manuals/*.pdf
 
 # Testes

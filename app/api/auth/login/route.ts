@@ -1,13 +1,18 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 
-import { verifyCredentials } from "@/lib/auth/credentials";
+import { authenticateUser, recordLogin } from "@/features/auth/auth.service";
 import {
-  createSessionToken,
-  isAuthSessionConfigured,
+  createDatabaseSession,
+  SESSION_ABSOLUTE_TTL_SECONDS,
   SESSION_COOKIE_NAME,
-  SESSION_TTL_SECONDS,
 } from "@/lib/auth/session";
+import {
+  clientAddress,
+  requestFingerprint,
+  secureRequest,
+  validMutationOrigin,
+} from "@/lib/auth/request-auth";
 import {
   checkLoginLimit,
   clearLoginFailures,
@@ -15,43 +20,24 @@ import {
 } from "@/lib/auth/rate-limit";
 
 const loginSchema = z.object({
-  username: z.string().trim().min(2).max(40),
+  username: z.string().trim().min(2).max(254),
   password: z.string().min(1).max(200),
 });
 
-function clientAddress(request: NextRequest): string {
-  return (
-    request.headers.get("cf-connecting-ip") ??
-    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
-    "local"
-  );
-}
-
-function secureRequest(request: NextRequest): boolean {
-  return (
-    request.nextUrl.protocol === "https:" ||
-    request.headers.get("x-forwarded-proto") === "https"
-  );
-}
-
 export async function POST(request: NextRequest) {
-  if (!isAuthSessionConfigured()) {
-    return NextResponse.json(
-      { erro: "A autenticacao ainda nao foi configurada." },
-      { status: 503, headers: { "Cache-Control": "no-store" } },
-    );
+  if (!validMutationOrigin(request)) {
+    return NextResponse.json({ erro: "Origem da solicitação inválida." }, { status: 403 });
   }
-
   const parsed = loginSchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) {
     return NextResponse.json(
-      { erro: "Informe usuario e senha." },
+      { erro: "Informe e-mail ou usuário e senha." },
       { status: 400, headers: { "Cache-Control": "no-store" } },
     );
   }
 
-  const username = parsed.data.username.toLowerCase();
-  const limitKey = `${clientAddress(request)}:${username}`;
+  const identity = parsed.data.username.toLowerCase();
+  const limitKey = `${clientAddress(request)}:${identity}`;
   const limit = checkLoginLimit(limitKey);
   if (!limit.allowed) {
     return NextResponse.json(
@@ -66,28 +52,41 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const identity = await verifyCredentials(username, parsed.data.password);
-  if (!identity) {
+  const authenticated = await authenticateUser(identity, parsed.data.password);
+  if (!authenticated) {
     recordLoginFailure(limitKey);
     return NextResponse.json(
-      { erro: "Usuario ou senha incorretos." },
+      { erro: "Usuário ou senha incorretos." },
       { status: 401, headers: { "Cache-Control": "no-store" } },
     );
   }
 
   clearLoginFailures(limitKey);
+  const session = await createDatabaseSession({
+    userId: authenticated.userId,
+    activeTenantId: authenticated.tenantId,
+    membershipId: authenticated.membershipId,
+    ipHash: requestFingerprint(clientAddress(request)),
+    userAgent: request.headers.get("user-agent"),
+  });
+  await recordLogin({
+    userId: authenticated.userId,
+    tenantId: authenticated.tenantId,
+    successful: true,
+  });
+
   const response = NextResponse.json(
-    { usuario: identity.username },
+    { usuario: authenticated.username },
     { headers: { "Cache-Control": "no-store" } },
   );
   response.cookies.set({
     name: SESSION_COOKIE_NAME,
-    value: createSessionToken(identity.username),
+    value: session.token,
     httpOnly: true,
     sameSite: "lax",
     secure: secureRequest(request),
     path: "/",
-    maxAge: SESSION_TTL_SECONDS,
+    maxAge: SESSION_ABSOLUTE_TTL_SECONDS,
     priority: "high",
   });
   return response;
