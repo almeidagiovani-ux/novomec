@@ -52,9 +52,10 @@ O acesso local fica em `http://localhost:3000`. O endereço temporário da Cloud
 
 ## Cadastro e e-mail
 
-Com `EMAIL_PROVIDER=local`, ativações e recuperações ficam em `data/dev-mail` e podem ser abertas
-somente neste computador em `http://localhost:3000/dev/mailbox`. Para entrega real, configure
-`EMAIL_PROVIDER=smtp` e as variáveis `SMTP_*` descritas em `.env.example`.
+Com `EMAIL_PROVIDER=local`, ativações e recuperações ficam em `data/dev-mail`. Durante `npm run dev`,
+podem ser abertas somente neste computador em `http://localhost:3000/dev/mailbox`. A compilação de
+produção sempre responde 404 nessa rota. Para entrega real, configure `EMAIL_PROVIDER=smtp` e as
+variáveis `SMTP_*` descritas em `.env.example`.
 
 ## Stripe Billing
 

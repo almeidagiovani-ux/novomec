@@ -6,7 +6,17 @@ import { NextRequest, NextResponse } from "next/server";
 import { controlDb } from "@/lib/control-db";
 
 function localRequest(request: NextRequest): boolean {
-  const host = request.headers.get("host")?.split(":")[0];
+  if (process.env.NODE_ENV !== "development") return false;
+  if (
+    request.nextUrl.protocol === "https:" ||
+    request.headers.get("x-forwarded-proto") === "https"
+  ) {
+    return false;
+  }
+  const host = (
+    request.headers.get("x-forwarded-host") ??
+    request.headers.get("host")
+  )?.split(":")[0];
   return (
     (host === "127.0.0.1" || host === "localhost") &&
     (process.env.EMAIL_PROVIDER?.trim().toLowerCase() || "local") === "local"
