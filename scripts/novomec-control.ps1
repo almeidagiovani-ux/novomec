@@ -406,6 +406,26 @@ function Stop-ManagedProcess {
     return
   }
 
+  $descendants = New-Object System.Collections.Generic.List[int]
+  $pending = New-Object System.Collections.Generic.Queue[int]
+  $pending.Enqueue($process.Id)
+  while ($pending.Count -gt 0) {
+    $parentId = $pending.Dequeue()
+    $children = Get-CimInstance Win32_Process `
+      -Filter "ParentProcessId = $parentId" `
+      -ErrorAction SilentlyContinue
+    foreach ($child in $children) {
+      $childId = [int]$child.ProcessId
+      $descendants.Add($childId)
+      $pending.Enqueue($childId)
+    }
+  }
+  for ($index = $descendants.Count - 1; $index -ge 0; $index--) {
+    Stop-Process `
+      -Id $descendants[$index] `
+      -Force `
+      -ErrorAction SilentlyContinue
+  }
   Stop-Process -Id $process.Id -Force -ErrorAction SilentlyContinue
   try {
     Wait-Process -Id $process.Id -Timeout 10 -ErrorAction SilentlyContinue
