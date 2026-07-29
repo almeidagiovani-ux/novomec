@@ -30,7 +30,24 @@ function emailProvider(): "local" | "smtp" {
   if (provider !== "local" && provider !== "smtp") {
     throw new Error("email_provider_not_configured");
   }
+  if (provider === "local" && process.env.NODE_ENV === "production") {
+    throw new Error("email_delivery_not_configured");
+  }
   return provider;
+}
+
+export function assertEmailDeliveryConfigured(): void {
+  emailProvider();
+}
+
+export function isEmailDeliveryError(error: unknown): boolean {
+  if (!(error instanceof Error)) return false;
+  return (
+    error.message === "email_delivery_failed" ||
+    error.message === "email_delivery_not_configured" ||
+    error.message === "email_provider_not_configured" ||
+    error.message.startsWith("smtp_")
+  );
 }
 
 async function deliverLocal(
@@ -123,7 +140,7 @@ async function send(delivery: Delivery): Promise<void> {
         lastErrorCode: code.slice(0, 100),
       },
     });
-    throw error;
+    throw new Error("email_delivery_failed", { cause: error });
   }
 }
 

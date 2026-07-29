@@ -3,6 +3,10 @@ import { z } from "zod";
 
 import { startRegistration } from "@/features/registration/registration.service";
 import {
+  assertEmailDeliveryConfigured,
+  isEmailDeliveryError,
+} from "@/features/email/email.service";
+import {
   clientAddress,
   requestFingerprint,
   sessionFromRequest,
@@ -32,6 +36,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ erro: "Revise os dados do cadastro." }, { status: 400 });
   }
   try {
+    assertEmailDeliveryConfigured();
     const result = await startRegistration({
       ...parsed.data,
       source: "ADMIN",
@@ -42,6 +47,15 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(result);
   } catch (error) {
     const code = error instanceof Error ? error.message : "";
+    if (isEmailDeliveryError(error)) {
+      return NextResponse.json(
+        {
+          erro:
+            "O envio de e-mail ainda não está configurado. Tente novamente mais tarde.",
+        },
+        { status: 503 },
+      );
+    }
     return NextResponse.json(
       {
         erro:

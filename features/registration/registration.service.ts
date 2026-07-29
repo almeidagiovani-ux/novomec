@@ -68,6 +68,7 @@ async function issueChallenge(input: {
 }): Promise<void> {
   const now = input.now ?? new Date();
   const generated = createActivationChallenge(activationPepper());
+  const challengeId = randomUUID();
   await controlDb.$transaction([
     controlDb.activationChallenge.updateMany({
       where: {
@@ -79,6 +80,7 @@ async function issueChallenge(input: {
     }),
     controlDb.activationChallenge.create({
       data: {
+        id: challengeId,
         registrationId: input.registrationId,
         codeHash: generated.codeHash,
         codeSalt: generated.codeSalt,
@@ -92,12 +94,27 @@ async function issueChallenge(input: {
       data: { status: "CODE_SENT" },
     }),
   ]);
-  await sendActivationEmail({
-    recipient: input.email,
-    ownerName: input.ownerName,
-    code: generated.code,
-    activationUrl: `${input.appUrl}/ativar?intent=${encodeURIComponent(input.registrationId)}&token=${encodeURIComponent(generated.linkToken)}`,
-  });
+  try {
+    await sendActivationEmail({
+      recipient: input.email,
+      ownerName: input.ownerName,
+      code: generated.code,
+      activationUrl: `${input.appUrl}/ativar?intent=${encodeURIComponent(input.registrationId)}&token=${encodeURIComponent(generated.linkToken)}`,
+    });
+  } catch (error) {
+    const failedAt = new Date();
+    await controlDb.$transaction([
+      controlDb.activationChallenge.update({
+        where: { id: challengeId },
+        data: { invalidatedAt: failedAt },
+      }),
+      controlDb.registrationIntent.update({
+        where: { id: input.registrationId },
+        data: { status: "STARTED" },
+      }),
+    ]);
+    throw error;
+  }
   await audit({
     action: "ACTIVATION_CODE_SENT",
     entityType: "RegistrationIntent",
