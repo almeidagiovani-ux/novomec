@@ -12,6 +12,7 @@ export type WhatsAppBridgeStatus = {
     | "reconectando"
     | "erro";
   qrDataUrl: string | null;
+  qrExpiresAt: string | null;
   phone: string | null;
   name: string | null;
   error: string | null;
@@ -51,6 +52,7 @@ export async function getWhatsAppStatus(tenantId: string): Promise<WhatsAppBridg
     return {
       state: "erro",
       qrDataUrl: null,
+      qrExpiresAt: null,
       phone: null,
       name: null,
       error: "Ponte local do WhatsApp indisponível.",
@@ -65,6 +67,10 @@ export function connectWhatsApp(tenantId: string): Promise<WhatsAppBridgeStatus>
 
 export function disconnectWhatsApp(tenantId: string): Promise<WhatsAppBridgeStatus> {
   return request(tenantId, "/disconnect", { method: "POST" });
+}
+
+export function resetWhatsApp(tenantId: string): Promise<WhatsAppBridgeStatus> {
+  return request(tenantId, "/reset", { method: "POST" });
 }
 
 export async function sendWhatsAppMessage(

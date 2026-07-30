@@ -4,6 +4,7 @@ import {
   connectWhatsApp,
   disconnectWhatsApp,
   getWhatsAppStatus,
+  resetWhatsApp,
 } from "@/lib/whatsapp-bridge";
 import { hasTenantRole, sessionFromRequest } from "@/lib/auth/request-auth";
 
@@ -34,6 +35,8 @@ export async function POST(request: NextRequest) {
         ? await disconnectWhatsApp(session.activeTenantId)
         : body?.action === "connect"
           ? await connectWhatsApp(session.activeTenantId)
+          : body?.action === "reset"
+            ? await resetWhatsApp(session.activeTenantId)
           : null;
     if (!status) return NextResponse.json({ erro: "Acao invalida." }, { status: 400 });
     return NextResponse.json(status);

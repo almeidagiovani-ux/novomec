@@ -1,6 +1,14 @@
 "use client";
 
-import { CheckCircle2, Loader2, MessageCircle, QrCode, Unplug } from "lucide-react";
+import {
+  CheckCircle2,
+  Clock3,
+  Loader2,
+  MessageCircle,
+  QrCode,
+  RefreshCw,
+  Unplug,
+} from "lucide-react";
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -20,14 +28,14 @@ export function WhatsAppConnection() {
 
   useEffect(() => {
     const start = window.setTimeout(() => void load(), 0);
-    const interval = window.setInterval(() => void load(), 3000);
+    const interval = window.setInterval(() => void load(), 2000);
     return () => {
       window.clearTimeout(start);
       window.clearInterval(interval);
     };
   }, [load]);
 
-  async function action(value: "connect" | "disconnect") {
+  async function action(value: "connect" | "disconnect" | "reset") {
     setBusy(true);
     try {
       const response = await fetch("/api/whatsapp", {
@@ -46,6 +54,15 @@ export function WhatsAppConnection() {
   }
 
   const connected = status?.state === "conectado";
+  const connecting =
+    status?.state === "conectando" || status?.state === "reconectando";
+  const badgeLabel = connected
+    ? "Conectado"
+    : status?.state === "aguardando_qr"
+      ? "QR disponível"
+      : connecting
+        ? "Conectando"
+        : "Desconectado";
   return (
     <section className="overflow-hidden rounded-md border border-border-subtle bg-card">
       <div className="flex items-center justify-between gap-3 px-4 py-3">
@@ -55,17 +72,19 @@ export function WhatsAppConnection() {
           </span>
           <div className="min-w-0">
             <h2 className="font-semibold">WhatsApp da oficina</h2>
-            <p className="truncate text-xs text-muted-foreground">
+            <p className="text-xs text-muted-foreground">
               {connected
                 ? `${status.name || "Conectado"} · ${status.phone || ""}`
                 : status?.state === "aguardando_qr"
-                  ? "Aguardando leitura do QR Code"
-                  : "Conecte para enviar orçamentos"}
+                  ? "Leia o QR Code com seu celular"
+                  : connecting
+                    ? "Preparando uma conexão segura"
+                    : status?.error || "Conecte para enviar orçamentos"}
             </p>
           </div>
         </div>
         <Badge variant={connected ? "success" : "neutral"}>
-          {connected ? "Conectado" : "Desconectado"}
+          {badgeLabel}
         </Badge>
       </div>
 
@@ -82,8 +101,22 @@ export function WhatsAppConnection() {
           />
           <div className="mt-3 flex items-center justify-center gap-2 text-sm font-semibold">
             <QrCode className="size-4 text-success" aria-hidden="true" />
-            Aparelhos conectados → Conectar aparelho
+            WhatsApp → Aparelhos conectados → Conectar aparelho
           </div>
+          <div className="mt-2 flex items-center justify-center gap-1.5 text-xs text-muted-foreground">
+            <Clock3 className="size-3.5" aria-hidden="true" />
+            O QR Code e renovado automaticamente ate conectar
+          </div>
+          <Button
+            variant="ghost"
+            size="sm"
+            className="mt-2"
+            disabled={busy}
+            onClick={() => void action("reset")}
+          >
+            {busy ? <Loader2 className="size-4 animate-spin" /> : <RefreshCw className="size-4" />}
+            Gerar outro QR
+          </Button>
         </div>
       ) : null}
 
@@ -92,14 +125,24 @@ export function WhatsAppConnection() {
           <Button variant="ghost" size="sm" disabled={busy} onClick={() => void action("disconnect")}>
             <Unplug className="size-4" /> Desconectar
           </Button>
+        ) : status?.qrDataUrl ? (
+          <div className="flex items-center gap-2 text-xs font-semibold text-success">
+            <CheckCircle2 className="size-4" />
+            QR pronto para leitura
+          </div>
         ) : (
-          <Button variant="secondary" size="sm" disabled={busy} onClick={() => void action("connect")}>
-            {busy || status?.state === "conectando" ? (
+          <Button
+            variant="secondary"
+            size="sm"
+            disabled={busy || connecting || Boolean(status?.qrDataUrl)}
+            onClick={() => void action(status?.state === "erro" ? "reset" : "connect")}
+          >
+            {busy || connecting ? (
               <Loader2 className="size-4 animate-spin" />
             ) : (
               <CheckCircle2 className="size-4" />
             )}
-            Gerar QR Code
+            {connecting ? "Gerando QR Code" : "Gerar QR Code"}
           </Button>
         )}
       </div>
