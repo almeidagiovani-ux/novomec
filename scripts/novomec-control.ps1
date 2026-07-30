@@ -42,8 +42,8 @@ function Read-ProtectedSecret {
   if (-not (Test-Path -LiteralPath $Path)) {
     return $null
   }
-  $secureValue = Get-Content -LiteralPath $Path -Raw |
-    ConvertTo-SecureString
+  $serialized = (Get-Content -LiteralPath $Path -Raw).Trim()
+  $secureValue = ConvertTo-SecureString $serialized
   $pointer = [Runtime.InteropServices.Marshal]::SecureStringToBSTR(
     $secureValue
   )
