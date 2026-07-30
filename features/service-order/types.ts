@@ -25,6 +25,7 @@ export type ServiceOrder = {
   id: number;
   numero: string;
   checklist_id: string;
+  cliente_id: string | null;
   usuario: string;
   placa: string;
   status: ServiceOrderStatus;

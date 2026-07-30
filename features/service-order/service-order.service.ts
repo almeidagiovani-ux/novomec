@@ -22,6 +22,7 @@ import {
   isValidBrazilianDocument,
   isValidSaoPauloPhone,
 } from "@/features/customer/validation";
+import { upsertTenantCustomer } from "@/features/customer/customer.service";
 
 type OrderWithItems = Awaited<ReturnType<typeof findOrder>>;
 
@@ -60,6 +61,7 @@ function serializeOrder(record: NonNullable<OrderWithItems>): ServiceOrder {
     id: record.id,
     numero: orderNumber(record.id, record.criado_em),
     checklist_id: record.checklist_id,
+    cliente_id: record.cliente_id,
     usuario: record.usuario,
     placa: record.placa,
     status: record.status as ServiceOrderStatus,
@@ -99,6 +101,33 @@ function serializeOrder(record: NonNullable<OrderWithItems>): ServiceOrder {
     aprovacao_snapshot_hash: record.aprovacao_snapshot_hash,
     itens,
   };
+}
+
+async function linkOrderCustomer(order: ServiceOrder): Promise<void> {
+  if (
+    !order.cliente_nome ||
+    !order.cliente_email ||
+    !order.cliente_telefone ||
+    !order.cliente_documento ||
+    !customerEmailSchema.safeParse(order.cliente_email).success ||
+    !isValidSaoPauloPhone(order.cliente_telefone) ||
+    !isValidBrazilianDocument(order.cliente_documento)
+  ) {
+    return;
+  }
+  const customer = await upsertTenantCustomer({
+    nome: order.cliente_nome,
+    email: order.cliente_email,
+    telefone: order.cliente_telefone,
+    documento: order.cliente_documento,
+    orderDate: order.atualizado_em,
+  });
+  if (order.cliente_id !== customer.id) {
+    await db.ordens_servico.update({
+      where: { id: order.id },
+      data: { cliente_id: customer.id },
+    });
+  }
 }
 
 export async function createServiceOrder(
@@ -213,6 +242,13 @@ export async function updateServiceOrder(
   const current = await db.ordens_servico.findFirst({ where: { id, usuario } });
   if (!current) return { order: null };
   const now = new Date().toISOString();
+  const clearsCustomer = Boolean(
+    update.fields &&
+      update.fields.cliente_nome === null &&
+      update.fields.cliente_email === null &&
+      update.fields.cliente_telefone === null &&
+      update.fields.cliente_documento === null,
+  );
   const hasContentUpdate = Boolean(
     update.fields || update.add_item || update.item || update.remove_item,
   );
@@ -288,6 +324,7 @@ export async function updateServiceOrder(
     where: { id },
     data: {
       ...update.fields,
+      ...(clearsCustomer ? { cliente_id: null } : {}),
       ...(update.action
         ? {
             status: NEXT_STATUS[update.action],
@@ -321,6 +358,8 @@ export async function updateServiceOrder(
       data: { revokedAt: new Date() },
     });
   }
+  const updatedOrder = await getServiceOrder(id, usuario);
+  if (updatedOrder) await linkOrderCustomer(updatedOrder);
   return { order: await getServiceOrder(id, usuario) };
 }
 
@@ -383,6 +422,7 @@ export async function prepareServiceOrderApproval(
   if (order.status !== "rascunho" && order.status !== "aguardando_aprovacao") {
     return { order, reason: "Esta OS não está disponível para uma nova solicitação de aprovação." };
   }
+  await linkOrderCustomer(order);
 
   const token = randomBytes(32).toString("base64url");
   const now = new Date();

@@ -219,6 +219,7 @@ model checklist_itens {
 model ordens_servico {
   id                    Int                     @id @default(autoincrement())
   checklist_id          String                  @unique
+  cliente_id            String?
   usuario               String
   placa                 String
   status                String                  @default("rascunho")
@@ -246,11 +247,30 @@ model ordens_servico {
   aprovacao_user_agent  String?
   aprovacao_snapshot_hash String?
   checklist             checklists              @relation(fields: [checklist_id], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  cliente               clientes?               @relation(fields: [cliente_id], references: [id], onDelete: SetNull, onUpdate: Cascade)
   itens                 ordem_servico_itens[]
 
   @@index([usuario, atualizado_em], map: "idx_ordens_servico_usuario_atualizado")
   @@index([placa, atualizado_em], map: "idx_ordens_servico_placa_atualizado")
   @@index([status, atualizado_em], map: "idx_ordens_servico_status_atualizado")
+}
+
+model clientes {
+  id                     String            @id
+  nome                   String
+  email                  String
+  telefone               String
+  telefone_normalizado   String
+  documento              String
+  documento_normalizado  String            @unique
+  criado_em              String
+  atualizado_em          String
+  ultima_ordem_em        String
+  ordens                 ordens_servico[]
+
+  @@index([nome], map: "idx_clientes_nome")
+  @@index([telefone_normalizado], map: "idx_clientes_telefone")
+  @@index([ultima_ordem_em], map: "idx_clientes_ultima_ordem")
 }
 
 model ordem_servico_itens {

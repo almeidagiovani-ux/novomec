@@ -10,6 +10,7 @@ import {
   Play,
   Plus,
   Trash2,
+  UserRound,
 } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useId, useState } from "react";
@@ -33,6 +34,7 @@ import {
   isValidBrazilianDocument,
   isValidSaoPauloPhone,
 } from "@/features/customer/validation";
+import type { TenantCustomer } from "@/features/customer/types";
 
 const STATUS_LABELS = {
   rascunho: "Rascunho",
@@ -180,6 +182,7 @@ function OrderItemRow({
 
 export function ServiceOrderWorkspace({ id }: { id: number }) {
   const [order, setOrder] = useState<ServiceOrder | null>(null);
+  const [customers, setCustomers] = useState<TenantCustomer[]>([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [sending, setSending] = useState(false);
@@ -192,12 +195,20 @@ export function ServiceOrderWorkspace({ id }: { id: number }) {
     setOrder((await response.json()) as ServiceOrder);
   }, [id]);
 
+  const loadCustomers = useCallback(async () => {
+    const response = await fetch("/api/clientes");
+    if (!response.ok) return;
+    setCustomers((await response.json()) as TenantCustomer[]);
+  }, []);
+
   useEffect(() => {
     const timeout = window.setTimeout(() => {
-      void load().catch((error) => toast.error(error.message)).finally(() => setLoading(false));
+      void Promise.all([load(), loadCustomers()])
+        .catch((error) => toast.error(error.message))
+        .finally(() => setLoading(false));
     }, 0);
     return () => window.clearTimeout(timeout);
-  }, [load]);
+  }, [load, loadCustomers]);
 
   useEffect(() => {
     if (order?.status !== "aguardando_aprovacao") return;
@@ -216,6 +227,7 @@ export function ServiceOrderWorkspace({ id }: { id: number }) {
       const payload = await response.json();
       if (!response.ok) throw new Error(payload.erro || "Não foi possível salvar.");
       setOrder(payload as ServiceOrder);
+      if (payload.cliente_id) void loadCustomers();
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Não foi possível salvar.");
       await load();
@@ -298,11 +310,50 @@ export function ServiceOrderWorkspace({ id }: { id: number }) {
       </section>
 
       <section className="mt-4 border-y border-border-subtle bg-card p-4 sm:rounded-md sm:border">
-        <h2 className="font-semibold">Cliente e entrada</h2>
+        <div className="flex items-center gap-2">
+          <UserRound className="size-4 text-workflow-service" />
+          <h2 className="font-semibold">Cliente e entrada</h2>
+        </div>
         <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <label className="text-xs font-semibold uppercase text-muted-foreground sm:col-span-2 lg:col-span-3">
+            Cliente cadastrado
+            <select
+              className="mt-1 h-11 w-full rounded-md border border-input bg-surface-elevated px-3 text-sm font-semibold text-foreground"
+              value={order.cliente_id ?? ""}
+              disabled={locked}
+              onChange={(event) => {
+                const customer = customers.find(
+                  (candidate) => candidate.id === event.target.value,
+                );
+                if (!customer) {
+                  updateFields({
+                    cliente_nome: null,
+                    cliente_email: null,
+                    cliente_telefone: null,
+                    cliente_documento: null,
+                  });
+                  return;
+                }
+                updateFields({
+                  cliente_nome: customer.nome,
+                  cliente_email: customer.email,
+                  cliente_telefone: customer.telefone,
+                  cliente_documento: customer.documento,
+                });
+              }}
+            >
+              <option value="">Novo cliente</option>
+              {customers.map((customer) => (
+                <option key={customer.id} value={customer.id}>
+                  {customer.nome} · {customer.telefone}
+                </option>
+              ))}
+            </select>
+          </label>
           <label className="text-xs font-semibold uppercase text-muted-foreground">
             Nome *
             <Input
+              key={`nome-${order.cliente_id ?? "novo"}-${order.cliente_nome ?? ""}`}
               className="mt-1"
               defaultValue={order.cliente_nome ?? ""}
               disabled={locked}
@@ -317,6 +368,7 @@ export function ServiceOrderWorkspace({ id }: { id: number }) {
           <label className="text-xs font-semibold uppercase text-muted-foreground">
             E-mail *
             <Input
+              key={`email-${order.cliente_id ?? "novo"}-${order.cliente_email ?? ""}`}
               className="mt-1"
               type="email"
               defaultValue={order.cliente_email ?? ""}
@@ -336,6 +388,7 @@ export function ServiceOrderWorkspace({ id }: { id: number }) {
           <label className="text-xs font-semibold uppercase text-muted-foreground">
             WhatsApp de SP *
             <Input
+              key={`telefone-${order.cliente_id ?? "novo"}-${order.cliente_telefone ?? ""}`}
               className="mt-1"
               defaultValue={order.cliente_telefone ?? ""}
               disabled={locked}
@@ -355,6 +408,7 @@ export function ServiceOrderWorkspace({ id }: { id: number }) {
           <label className="text-xs font-semibold uppercase text-muted-foreground">
             CPF/CNPJ *
             <Input
+              key={`documento-${order.cliente_id ?? "novo"}-${order.cliente_documento ?? ""}`}
               className="mt-1"
               defaultValue={order.cliente_documento ?? ""}
               disabled={locked}

@@ -8,14 +8,20 @@ export type WhatsAppBridgeStatus = {
     | "desconectado"
     | "conectando"
     | "aguardando_qr"
+    | "autenticando"
     | "conectado"
     | "reconectando"
     | "erro";
   qrDataUrl: string | null;
   qrExpiresAt: string | null;
+  qrAttempt: number;
   phone: string | null;
   name: string | null;
   error: string | null;
+  protocolVersion: string | null;
+  lastDisconnectCode: number | null;
+  lastDisconnectAt: string | null;
+  lastDisconnectMessage: string | null;
   updatedAt: string;
 };
 
@@ -53,9 +59,14 @@ export async function getWhatsAppStatus(tenantId: string): Promise<WhatsAppBridg
       state: "erro",
       qrDataUrl: null,
       qrExpiresAt: null,
+      qrAttempt: 0,
       phone: null,
       name: null,
       error: "Ponte local do WhatsApp indisponível.",
+      protocolVersion: null,
+      lastDisconnectCode: null,
+      lastDisconnectAt: null,
+      lastDisconnectMessage: null,
       updatedAt: new Date().toISOString(),
     };
   }

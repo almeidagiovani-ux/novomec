@@ -55,13 +55,17 @@ export function WhatsAppConnection() {
 
   const connected = status?.state === "conectado";
   const connecting =
-    status?.state === "conectando" || status?.state === "reconectando";
+    status?.state === "conectando" ||
+    status?.state === "reconectando" ||
+    status?.state === "autenticando";
   const badgeLabel = connected
     ? "Conectado"
     : status?.state === "aguardando_qr"
       ? "QR disponível"
       : connecting
-        ? "Conectando"
+        ? status?.state === "autenticando"
+          ? "Autenticando"
+          : "Conectando"
         : "Desconectado";
   return (
     <section className="overflow-hidden rounded-md border border-border-subtle bg-card">
@@ -78,7 +82,9 @@ export function WhatsAppConnection() {
                 : status?.state === "aguardando_qr"
                   ? "Leia o QR Code com seu celular"
                   : connecting
-                    ? "Preparando uma conexão segura"
+                    ? status?.state === "autenticando"
+                      ? "QR lido. Confirmando o dispositivo"
+                      : "Preparando uma conexão segura"
                     : status?.error || "Conecte para enviar orçamentos"}
             </p>
           </div>

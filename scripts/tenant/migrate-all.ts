@@ -41,8 +41,8 @@ for (const tenant of tenants) {
   if (result.status === 0) {
     await control.tenantSchemaVersion.upsert({
       where: { tenantId: tenant.id },
-      update: { version: "2026073013", migratedAt: new Date(), lastError: null },
-      create: { tenantId: tenant.id, version: "2026073013" },
+      update: { version: "2026073017", migratedAt: new Date(), lastError: null },
+      create: { tenantId: tenant.id, version: "2026073017" },
     });
   } else {
     failures += 1;

@@ -1,32 +1,34 @@
 import { randomUUID, timingSafeEqual } from "node:crypto";
-import { mkdirSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdirSync } from "node:fs";
+import { rm } from "node:fs/promises";
 import { resolve } from "node:path";
 
-import makeWASocket, {
-  Browsers,
-  DisconnectReason,
-  fetchLatestBaileysVersion,
-  useMultiFileAuthState,
-} from "@whiskeysockets/baileys";
 import dotenv from "dotenv";
 import express from "express";
-import pino from "pino";
 import QRCode from "qrcode";
+import WhatsAppWeb from "whatsapp-web.js";
+
+const { Client, LocalAuth } = WhatsAppWeb;
 
 dotenv.config({ path: resolve(process.cwd(), ".env.local") });
 dotenv.config({ path: resolve(process.cwd(), ".env") });
 
 const port = 3101;
-const authRoot = resolve(process.cwd(), ".data", "whatsapp");
+const authRoot = resolve(process.cwd(), ".data", "whatsapp-web");
+const chromePath =
+  process.env.NOVOMEC_CHROME_PATH?.trim() ||
+  "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
 const secret = process.env.NOVOMEC_WHATSAPP_BRIDGE_SECRET?.trim();
 const tenantPattern = /^[A-Za-z0-9_-]{8,80}$/;
-const fallbackVersion = [2, 3000, 1032141294];
+
 if (!secret || secret.length < 32) {
   throw new Error("NOVOMEC_WHATSAPP_BRIDGE_SECRET ausente ou muito curto.");
 }
+if (!existsSync(chromePath)) {
+  throw new Error(`Google Chrome nao encontrado em ${chromePath}.`);
+}
 
 mkdirSync(authRoot, { recursive: true });
-const logger = pino({ level: "silent" });
 const sessions = new Map();
 
 function initialRuntime() {
@@ -34,9 +36,14 @@ function initialRuntime() {
     state: "desconectado",
     qrDataUrl: null,
     qrExpiresAt: null,
+    qrAttempt: 0,
     phone: null,
     name: null,
     error: null,
+    protocolVersion: null,
+    lastDisconnectCode: null,
+    lastDisconnectAt: null,
+    lastDisconnectMessage: null,
     updatedAt: new Date().toISOString(),
   };
 }
@@ -46,15 +53,8 @@ function tenantIdFrom(request) {
   return tenantPattern.test(tenantId) ? tenantId : null;
 }
 
-function hasRegisteredAuth(authDirectory) {
-  try {
-    const creds = JSON.parse(
-      readFileSync(resolve(authDirectory, "creds.json"), "utf8"),
-    );
-    return creds?.registered === true;
-  } catch {
-    return false;
-  }
+function authDirectory(tenantId) {
+  return resolve(authRoot, `session-${tenantId}`);
 }
 
 function sessionFor(tenantId) {
@@ -62,18 +62,15 @@ function sessionFor(tenantId) {
   if (!session) {
     session = {
       tenantId,
-      authDirectory: resolve(authRoot, tenantId),
       runtime: initialRuntime(),
-      socket: null,
+      client: null,
       connecting: false,
-      reconnectTimer: null,
-      connectionTimer: null,
       desired: false,
       generation: 0,
+      reconnectTimer: null,
     };
-    mkdirSync(session.authDirectory, { recursive: true });
     sessions.set(tenantId, session);
-    if (hasRegisteredAuth(session.authDirectory)) {
+    if (existsSync(authDirectory(tenantId))) {
       session.desired = true;
       update(session, { state: "reconectando" });
       setTimeout(() => void connect(session), 0);
@@ -86,179 +83,239 @@ function update(session, values) {
   Object.assign(session.runtime, values, { updatedAt: new Date().toISOString() });
 }
 
-function statusCode(error) {
-  return error?.output?.statusCode ?? error?.data?.statusCode ?? null;
+function safeMessage(value) {
+  const message = value instanceof Error ? value.message : String(value ?? "");
+  return message.replace(/[\r\n]+/g, " ").slice(0, 240) || null;
 }
 
-function disconnectMessage(error) {
-  const code = statusCode(error);
-  if (code === 405) {
-    return "O WhatsApp recusou esta versao de conexao. Tente gerar o QR novamente.";
-  }
-  return error instanceof Error && error.message
-    ? `Conexao encerrada (${code ?? "sem codigo"}).`
-    : null;
-}
-
-async function currentWhatsAppVersion() {
-  try {
-    const result = await Promise.race([
-      fetchLatestBaileysVersion(),
-      new Promise((_, reject) =>
-        setTimeout(() => reject(new Error("version_timeout")), 6000),
-      ),
-    ]);
-    return result.version;
-  } catch {
-    return fallbackVersion;
-  }
-}
-
-function clearSessionTimers(session) {
+function clearReconnect(session) {
   clearTimeout(session.reconnectTimer);
-  clearTimeout(session.connectionTimer);
   session.reconnectTimer = null;
-  session.connectionTimer = null;
 }
 
-function resetAuthDirectory(session) {
-  rmSync(session.authDirectory, { recursive: true, force: true });
-  mkdirSync(session.authDirectory, { recursive: true });
+function diagnostic(session, event, values = {}) {
+  process.stdout.write(
+    `${JSON.stringify({
+      event,
+      tenantId: session.tenantId,
+      at: new Date().toISOString(),
+      ...values,
+    })}\n`,
+  );
 }
 
-async function connect(session) {
-  if (session.connecting || session.runtime.state === "conectado") return;
+async function removeTenantAuth(session) {
+  await rm(authDirectory(session.tenantId), {
+    recursive: true,
+    force: true,
+    maxRetries: 8,
+    retryDelay: 300,
+  });
+}
+
+async function destroyClient(client) {
+  try {
+    await client?.destroy();
+  } catch {
+    // The browser may already be closed after a WhatsApp logout.
+  }
+}
+
+function scheduleReconnect(session, delay = 3000) {
+  if (!session.desired) return;
+  clearReconnect(session);
+  session.reconnectTimer = setTimeout(() => void connect(session), delay);
+}
+
+function connect(session) {
+  if (
+    session.connecting ||
+    session.runtime.state === "conectado" ||
+    session.runtime.state === "autenticando"
+  ) {
+    return;
+  }
   session.desired = true;
   session.connecting = true;
-  clearSessionTimers(session);
+  clearReconnect(session);
+  const generation = ++session.generation;
   update(session, {
     state: "conectando",
     qrDataUrl: null,
     qrExpiresAt: null,
     error: null,
   });
-  try {
-    const version = await currentWhatsAppVersion();
-    // Baileys uses the "use" prefix, but this is a Node authentication helper.
-    // eslint-disable-next-line react-hooks/rules-of-hooks
-    let auth = await useMultiFileAuthState(session.authDirectory);
-    if (!auth.state.creds.registered && auth.state.creds.me) {
-      resetAuthDirectory(session);
-      // eslint-disable-next-line react-hooks/rules-of-hooks
-      auth = await useMultiFileAuthState(session.authDirectory);
-    }
-    const generation = ++session.generation;
-    const currentSocket = makeWASocket({
-      auth: auth.state,
-      version,
-      browser: Browsers.windows("Novomec"),
-      printQRInTerminal: false,
-      markOnlineOnConnect: false,
-      syncFullHistory: false,
-      connectTimeoutMs: 20_000,
-      qrTimeout: 60_000,
-      logger,
-    });
-    session.socket = currentSocket;
-    session.connectionTimer = setTimeout(() => {
-      if (session.runtime.state === "conectando") {
-        update(session, {
-          state: "erro",
-          error: "O WhatsApp nao entregou o QR a tempo. Tente gerar novamente.",
-        });
-        currentSocket.end(new Error("qr_timeout"));
-      }
-    }, 25_000);
 
-    currentSocket.ev.on("creds.update", auth.saveCreds);
-    currentSocket.ev.on("connection.update", async (event) => {
-      if (generation !== session.generation) return;
-      if (event.qr) {
-        clearTimeout(session.connectionTimer);
-        session.connectionTimer = null;
-        update(session, {
-          state: "aguardando_qr",
-          qrDataUrl: await QRCode.toDataURL(event.qr, {
-            width: 360,
-            margin: 1,
-            color: { dark: "#1f1d1b", light: "#f4f0e8" },
-          }),
-          qrExpiresAt: new Date(Date.now() + 55_000).toISOString(),
-          error: null,
-        });
-      }
-      if (event.connection === "open") {
-        clearSessionTimers(session);
-        const rawPhone = currentSocket.user?.id?.split(":")[0]?.split("@")[0] ?? null;
-        update(session, {
-          state: "conectado",
-          qrDataUrl: null,
-          qrExpiresAt: null,
-          phone: rawPhone,
-          name: currentSocket.user?.name ?? "WhatsApp da oficina",
-          error: null,
-        });
-      }
-      if (event.connection === "close") {
-        clearTimeout(session.connectionTimer);
-        session.connectionTimer = null;
-        const loggedOut =
-          statusCode(event.lastDisconnect?.error) === DisconnectReason.loggedOut;
-        session.socket = null;
-        if (loggedOut) resetAuthDirectory(session);
-        update(session, {
-          state: session.desired ? "reconectando" : "desconectado",
-          qrDataUrl: null,
-          qrExpiresAt: null,
-          phone: loggedOut ? null : session.runtime.phone,
-          error: loggedOut
-            ? "A tentativa anterior expirou. Gerando um novo QR Code."
-            : disconnectMessage(event.lastDisconnect?.error),
-        });
-        if (session.desired) {
-          session.reconnectTimer = setTimeout(() => void connect(session), 1500);
-        }
-      }
-    });
-  } catch (error) {
+  const client = new Client({
+    authStrategy: new LocalAuth({
+      clientId: session.tenantId,
+      dataPath: authRoot,
+      rmMaxRetries: 8,
+    }),
+    authTimeoutMs: 60_000,
+    qrMaxRetries: 0,
+    deviceName: "Novomec",
+    browserName: "Chrome",
+    takeoverOnConflict: true,
+    takeoverTimeoutMs: 0,
+    puppeteer: {
+      headless: true,
+      executablePath: chromePath,
+      args: [
+        "--disable-dev-shm-usage",
+        "--disable-gpu",
+        "--disable-software-rasterizer",
+        "--no-first-run",
+        "--no-default-browser-check",
+      ],
+    },
+  });
+  session.client = client;
+
+  client.on("qr", async (qr) => {
+    if (generation !== session.generation) return;
     update(session, {
-      state: "erro",
-      error: error instanceof Error ? error.message : "Falha ao conectar.",
+      state: "aguardando_qr",
+      qrDataUrl: await QRCode.toDataURL(qr, {
+        width: 360,
+        margin: 1,
+        errorCorrectionLevel: "L",
+        color: { dark: "#1f1d1b", light: "#ffffff" },
+      }),
+      qrExpiresAt: new Date(Date.now() + 55_000).toISOString(),
+      qrAttempt: session.runtime.qrAttempt + 1,
+      error: null,
     });
-  } finally {
+  });
+
+  client.on("authenticated", () => {
+    if (generation !== session.generation) return;
+    update(session, {
+      state: "autenticando",
+      qrDataUrl: null,
+      qrExpiresAt: null,
+      error: null,
+    });
+    diagnostic(session, "whatsapp_authenticated");
+  });
+
+  client.on("ready", async () => {
+    if (generation !== session.generation) return;
     session.connecting = false;
-  }
+    const rawPhone = client.info?.wid?.user ?? null;
+    const version = await client.getWWebVersion().catch(() => null);
+    update(session, {
+      state: "conectado",
+      qrDataUrl: null,
+      qrExpiresAt: null,
+      phone: rawPhone,
+      name: client.info?.pushname || "WhatsApp da oficina",
+      error: null,
+      protocolVersion: version,
+    });
+    diagnostic(session, "whatsapp_ready", { phoneSuffix: rawPhone?.slice(-4) ?? null });
+  });
+
+  client.on("auth_failure", async (message) => {
+    if (generation !== session.generation) return;
+    const reason = safeMessage(message) || "Falha ao autenticar no WhatsApp Web.";
+    diagnostic(session, "whatsapp_auth_failure", { message: reason });
+    session.connecting = false;
+    session.client = null;
+    await destroyClient(client);
+    await removeTenantAuth(session).catch(() => undefined);
+    update(session, {
+      state: session.desired ? "reconectando" : "desconectado",
+      qrDataUrl: null,
+      qrExpiresAt: null,
+      error: "A sessao foi recusada. Gerando uma nova conexao pelo WhatsApp Web.",
+      lastDisconnectAt: new Date().toISOString(),
+      lastDisconnectMessage: reason,
+    });
+    scheduleReconnect(session);
+  });
+
+  client.on("disconnected", async (reasonValue) => {
+    if (generation !== session.generation) return;
+    const reason = safeMessage(reasonValue) || "WhatsApp Web desconectado.";
+    diagnostic(session, "whatsapp_disconnected", { message: reason });
+    session.connecting = false;
+    session.client = null;
+    await destroyClient(client);
+    if (reasonValue === "LOGOUT") {
+      await removeTenantAuth(session).catch(() => undefined);
+    }
+    update(session, {
+      state: session.desired ? "reconectando" : "desconectado",
+      qrDataUrl: null,
+      qrExpiresAt: null,
+      phone: reasonValue === "LOGOUT" ? null : session.runtime.phone,
+      error: session.desired ? "Reconectando ao WhatsApp Web." : null,
+      lastDisconnectAt: new Date().toISOString(),
+      lastDisconnectMessage: reason,
+    });
+    scheduleReconnect(session);
+  });
+
+  client.on("change_state", (state) => {
+    if (generation !== session.generation) return;
+    diagnostic(session, "whatsapp_state", { state: String(state) });
+  });
+
+  void client
+    .initialize()
+    .then(async () => {
+      if (generation !== session.generation) return;
+      session.connecting = false;
+      const version = await client.getWWebVersion().catch(() => null);
+      if (version) update(session, { protocolVersion: version });
+    })
+    .catch(async (error) => {
+      if (generation !== session.generation) return;
+      const reason = safeMessage(error) || "Falha ao abrir o WhatsApp Web.";
+      diagnostic(session, "whatsapp_initialize_failure", { message: reason });
+      session.connecting = false;
+      session.client = null;
+      await destroyClient(client);
+      update(session, {
+        state: "erro",
+        qrDataUrl: null,
+        qrExpiresAt: null,
+        error: reason,
+        lastDisconnectAt: new Date().toISOString(),
+        lastDisconnectMessage: reason,
+      });
+      scheduleReconnect(session, 5000);
+    });
 }
 
 async function disconnect(session) {
   session.desired = false;
+  session.connecting = false;
   session.generation += 1;
-  clearSessionTimers(session);
-  const currentSocket = session.socket;
-  session.socket = null;
+  clearReconnect(session);
+  const client = session.client;
+  session.client = null;
   try {
-    await currentSocket?.logout();
+    await client?.logout();
   } catch {
-    // Credentials are removed below even if WhatsApp is already offline.
+    await destroyClient(client);
   }
-  resetAuthDirectory(session);
+  await removeTenantAuth(session).catch(() => undefined);
   update(session, initialRuntime());
 }
 
 async function resetAndConnect(session) {
   session.desired = false;
+  session.connecting = false;
   session.generation += 1;
-  clearSessionTimers(session);
-  const currentSocket = session.socket;
-  session.socket = null;
-  try {
-    currentSocket?.end(new Error("manual_qr_reset"));
-  } catch {
-    // A fresh local authentication state is created below.
-  }
-  resetAuthDirectory(session);
+  clearReconnect(session);
+  const client = session.client;
+  session.client = null;
+  await destroyClient(client);
+  await removeTenantAuth(session);
   update(session, initialRuntime());
-  await connect(session);
+  connect(session);
 }
 
 function authorized(request) {
@@ -269,6 +326,11 @@ function authorized(request) {
 }
 
 const app = express();
+const asyncRoute =
+  (handler) =>
+  (request, response, next) =>
+    Promise.resolve(handler(request, response, next)).catch(next);
+
 app.disable("x-powered-by");
 app.use(express.json({ limit: "32kb" }));
 app.use((request, response, next) => {
@@ -282,22 +344,21 @@ app.use((request, response, next) => {
 app.get("/status", (request, response) =>
   response.json(request.novomecSession.runtime),
 );
-app.post("/connect", async (request, response) => {
-  const session = request.novomecSession;
-  await connect(session);
-  response.json(session.runtime);
+app.post("/connect", (request, response) => {
+  connect(request.novomecSession);
+  response.json(request.novomecSession.runtime);
 });
-app.post("/reset", async (request, response) => {
+app.post("/reset", asyncRoute(async (request, response) => {
   await resetAndConnect(request.novomecSession);
   response.json(request.novomecSession.runtime);
-});
-app.post("/disconnect", async (request, response) => {
+}));
+app.post("/disconnect", asyncRoute(async (request, response) => {
   await disconnect(request.novomecSession);
   response.json(request.novomecSession.runtime);
-});
-app.post("/send", async (request, response) => {
+}));
+app.post("/send", asyncRoute(async (request, response) => {
   const session = request.novomecSession;
-  if (session.runtime.state !== "conectado" || !session.socket) {
+  if (session.runtime.state !== "conectado" || !session.client) {
     return response.status(409).json({ error: "whatsapp_not_connected" });
   }
   const phone = String(request.body?.phone ?? "").replace(/\D/g, "");
@@ -305,13 +366,20 @@ app.post("/send", async (request, response) => {
   if (!/^55\d{10,11}$/.test(phone) || text.length < 2 || text.length > 4000) {
     return response.status(400).json({ error: "invalid_message" });
   }
-  const jid = `${phone}@s.whatsapp.net`;
-  const available = await session.socket.onWhatsApp(jid);
-  if (!available?.[0]?.exists) {
+  const numberId = await session.client.getNumberId(phone);
+  if (!numberId) {
     return response.status(404).json({ error: "number_not_on_whatsapp" });
   }
-  const sent = await session.socket.sendMessage(jid, { text });
-  response.json({ messageId: sent?.key?.id ?? randomUUID() });
+  const sent = await session.client.sendMessage(numberId._serialized, text, {
+    linkPreview: true,
+  });
+  response.json({ messageId: sent?.id?.id ?? randomUUID() });
+}));
+app.use((error, request, response, next) => {
+  if (response.headersSent) return next(error);
+  const message = safeMessage(error) || "Falha interna na ponte do WhatsApp.";
+  diagnostic(request.novomecSession, "whatsapp_request_failure", { message });
+  response.status(502).json({ error: "whatsapp_request_failed" });
 });
 
 app.listen(port, "127.0.0.1");
