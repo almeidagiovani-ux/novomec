@@ -7,6 +7,7 @@ import type { AuthSession } from "@/lib/auth/session";
 import { audit } from "@/features/audit/audit.service";
 import { validateStripeCatalog } from "./catalog.service";
 import { stripeClient, stripeConfiguration } from "./stripe";
+import { stripeResourceMatchesMode } from "./stripe-environment";
 
 export async function createCheckout(
   session: AuthSession,
@@ -39,17 +40,24 @@ export async function createCheckout(
   if (existing?.stripeSessionUrl) return { url: existing.stripeSessionUrl, reused: true };
 
   const stripe = stripeClient();
+  const config = stripeConfiguration();
   let customerId = tenant.billing.stripeCustomerId;
   if (!customerId) {
     const customer = await stripe.customers.create(
       {
         name: tenant.name,
         email: session.email.includes("@legacy.novomec.local") ? undefined : session.email,
-        metadata: { tenantId: tenant.id, app: "novomec", environment: "test" },
+        metadata: {
+          tenantId: tenant.id,
+          app: "novomec",
+          environment: config.mode,
+        },
       },
       { idempotencyKey: `customer:create:${tenant.id}` },
     );
-    if (customer.livemode) throw new Error("stripe_livemode_resource_rejected");
+    if (!stripeResourceMatchesMode(customer.livemode, config.mode)) {
+      throw new Error("stripe_environment_mismatch");
+    }
     customerId = customer.id;
     await controlDb.billingAccount.update({
       where: { tenantId: tenant.id },
@@ -72,7 +80,6 @@ export async function createCheckout(
       status: "CREATING",
     },
   });
-  const config = stripeConfiguration();
   let checkout;
   try {
     checkout = await stripe.checkout.sessions.create(
@@ -107,7 +114,12 @@ export async function createCheckout(
     ]);
     throw error;
   }
-  if (!checkout.url || checkout.livemode) throw new Error("stripe_checkout_invalid");
+  if (
+    !checkout.url ||
+    !stripeResourceMatchesMode(checkout.livemode, config.mode)
+  ) {
+    throw new Error("stripe_checkout_invalid");
+  }
   await controlDb.$transaction([
     controlDb.checkoutAttempt.update({
       where: { id: attempt.id },
@@ -175,7 +187,15 @@ export async function createPortal(session: AuthSession): Promise<string> {
     });
     throw error;
   }
-  if (portal.livemode || !portal.url) throw new Error("stripe_portal_invalid");
+  if (
+    !stripeResourceMatchesMode(
+      portal.livemode,
+      stripeConfiguration().mode,
+    ) ||
+    !portal.url
+  ) {
+    throw new Error("stripe_portal_invalid");
+  }
   await controlDb.portalAttempt.update({
     where: { id: attempt.id },
     data: { status: "CREATED" },

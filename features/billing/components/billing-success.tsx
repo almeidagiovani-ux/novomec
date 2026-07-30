@@ -6,13 +6,15 @@ import { useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 
-export function BillingSuccess() {
+export function BillingSuccess({ sessionId }: { sessionId: string | null }) {
   const [active, setActive] = useState(false);
   const [finished, setFinished] = useState(false);
 
   useEffect(() => {
+    let canceled = false;
     let attempts = 0;
     const poll = async () => {
+      if (canceled) return;
       attempts += 1;
       const response = await fetch("/api/billing/status", { cache: "no-store" });
       const status = response.ok ? await response.json() : null;
@@ -27,8 +29,21 @@ export function BillingSuccess() {
       }
       window.setTimeout(() => void poll(), 2000);
     };
-    void poll();
-  }, []);
+    const confirm = async () => {
+      if (sessionId) {
+        await fetch("/api/billing/confirm-checkout", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ sessionId }),
+        }).catch(() => null);
+      }
+      await poll();
+    };
+    void confirm();
+    return () => {
+      canceled = true;
+    };
+  }, [sessionId]);
 
   if (active) {
     return (

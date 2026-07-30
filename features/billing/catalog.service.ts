@@ -3,6 +3,7 @@ import "server-only";
 import type Stripe from "stripe";
 
 import { NOVOMEC_PLAN, stripeClient, stripeConfiguration } from "./stripe";
+import { stripeResourceMatchesMode } from "./stripe-environment";
 
 export type ValidatedCatalog = {
   product: Stripe.Product;
@@ -20,9 +21,9 @@ export async function validateStripeCatalog(): Promise<ValidatedCatalog> {
   if (
     product.deleted ||
     !product.active ||
-    product.livemode ||
+    !stripeResourceMatchesMode(product.livemode, config.mode) ||
     !price.active ||
-    price.livemode ||
+    !stripeResourceMatchesMode(price.livemode, config.mode) ||
     priceProduct !== product.id ||
     price.currency !== NOVOMEC_PLAN.currency ||
     price.unit_amount !== NOVOMEC_PLAN.unitAmount ||

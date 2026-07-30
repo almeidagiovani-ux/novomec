@@ -51,6 +51,7 @@ next-env.d.ts
 /data/tenants/
 /data/tenant-template/
 /data/dev-mail/
+/data/secrets/
 /data/manuals/*.pdf
 
 # Testes

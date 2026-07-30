@@ -5,6 +5,7 @@ import type Stripe from "stripe";
 import { controlDb } from "@/lib/control-db";
 import { audit } from "@/features/audit/audit.service";
 import { NOVOMEC_PLAN, stripeClient, stripeConfiguration } from "./stripe";
+import { stripeResourceMatchesMode } from "./stripe-environment";
 
 function idOf(value: string | { id: string } | null | undefined): string | null {
   return typeof value === "string" ? value : value?.id ?? null;
@@ -32,7 +33,7 @@ function subscriptionCatalogValid(subscription: Stripe.Subscription): boolean {
       item.price.currency === NOVOMEC_PLAN.currency &&
       item.price.unit_amount === NOVOMEC_PLAN.unitAmount &&
       item.price.recurring?.interval === NOVOMEC_PLAN.interval &&
-      !item.price.livemode
+      stripeResourceMatchesMode(item.price.livemode, config.mode)
     );
   });
 }
@@ -61,7 +62,14 @@ async function billingForStripeObject(input: {
 }
 
 async function handleCheckout(session: Stripe.Checkout.Session, eventAt: Date) {
-  if (session.livemode) throw new Error("live_event_rejected");
+  if (
+    !stripeResourceMatchesMode(
+      session.livemode,
+      stripeConfiguration().mode,
+    )
+  ) {
+    throw new Error("stripe_environment_mismatch");
+  }
   const tenantId = session.metadata?.tenantId ?? session.client_reference_id;
   const customerId = idOf(session.customer);
   const subscriptionId = idOf(session.subscription);
@@ -87,7 +95,13 @@ async function handleCheckout(session: Stripe.Checkout.Session, eventAt: Date) {
 }
 
 async function handleSubscription(subscription: Stripe.Subscription, eventAt: Date) {
-  if (subscription.livemode || !subscriptionCatalogValid(subscription)) {
+  if (
+    !stripeResourceMatchesMode(
+      subscription.livemode,
+      stripeConfiguration().mode,
+    ) ||
+    !subscriptionCatalogValid(subscription)
+  ) {
     throw new Error("subscription_catalog_invalid");
   }
   const tenantId = subscription.metadata.tenantId || null;
@@ -137,7 +151,15 @@ function invoiceSubscriptionId(invoice: Stripe.Invoice): string | null {
 }
 
 async function handleInvoicePaid(invoice: Stripe.Invoice, eventAt: Date) {
-  if (invoice.livemode || invoice.status !== "paid") throw new Error("invoice_not_paid");
+  if (
+    !stripeResourceMatchesMode(
+      invoice.livemode,
+      stripeConfiguration().mode,
+    ) ||
+    invoice.status !== "paid"
+  ) {
+    throw new Error("invoice_not_paid");
+  }
   const subscriptionId = invoiceSubscriptionId(invoice);
   const customerId = idOf(invoice.customer);
   if (!subscriptionId || !customerId) throw new Error("invoice_subscription_missing");
@@ -189,7 +211,14 @@ async function handleInvoicePaid(invoice: Stripe.Invoice, eventAt: Date) {
 }
 
 async function handleInvoiceFailed(invoice: Stripe.Invoice, eventAt: Date) {
-  if (invoice.livemode) throw new Error("live_event_rejected");
+  if (
+    !stripeResourceMatchesMode(
+      invoice.livemode,
+      stripeConfiguration().mode,
+    )
+  ) {
+    throw new Error("stripe_environment_mismatch");
+  }
   const subscriptionId = invoiceSubscriptionId(invoice);
   const customerId = idOf(invoice.customer);
   const billing = await billingForStripeObject({ customerId, subscriptionId });
@@ -221,7 +250,14 @@ async function handleInvoiceFailed(invoice: Stripe.Invoice, eventAt: Date) {
 }
 
 export async function processStripeEvent(event: Stripe.Event): Promise<"processed" | "duplicate"> {
-  if (event.livemode) throw new Error("live_event_rejected");
+  if (
+    !stripeResourceMatchesMode(
+      event.livemode,
+      stripeConfiguration().mode,
+    )
+  ) {
+    throw new Error("stripe_environment_mismatch");
+  }
   const existing = await controlDb.stripeWebhookEvent.findUnique({
     where: { stripeEventId: event.id },
   });

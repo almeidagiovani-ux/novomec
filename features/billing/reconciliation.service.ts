@@ -4,7 +4,9 @@ import type Stripe from "stripe";
 
 import { audit } from "@/features/audit/audit.service";
 import { controlDb } from "@/lib/control-db";
+import type { AuthSession } from "@/lib/auth/session";
 import { NOVOMEC_PLAN, stripeClient, stripeConfiguration } from "./stripe";
+import { stripeResourceMatchesMode } from "./stripe-environment";
 
 function idOf(value: string | { id: string } | null | undefined): string | null {
   return typeof value === "string" ? value : value?.id ?? null;
@@ -32,7 +34,7 @@ function hasExpectedPlan(subscription: Stripe.Subscription): boolean {
       item.price.currency === NOVOMEC_PLAN.currency &&
       item.price.unit_amount === NOVOMEC_PLAN.unitAmount &&
       item.price.recurring?.interval === NOVOMEC_PLAN.interval &&
-      !item.price.livemode
+      stripeResourceMatchesMode(item.price.livemode, config.mode)
     );
   });
 }
@@ -47,6 +49,73 @@ export type ReconciliationResult = {
   status: string;
   operational: boolean;
 };
+
+export async function confirmCheckoutSession(
+  auth: AuthSession,
+  checkoutSessionId: string,
+): Promise<ReconciliationResult | { tenantId: string; status: "PENDING"; operational: false }> {
+  if (!["OWNER", "ADMIN"].includes(auth.role)) {
+    throw new Error("billing_role_required");
+  }
+  const attempt = await controlDb.checkoutAttempt.findFirst({
+    where: {
+      tenantId: auth.activeTenantId,
+      stripeSessionId: checkoutSessionId,
+    },
+  });
+  if (!attempt) throw new Error("checkout_attempt_not_found");
+
+  const checkout = await stripeClient().checkout.sessions.retrieve(
+    checkoutSessionId,
+  );
+  const config = stripeConfiguration();
+  const tenantId = checkout.metadata?.tenantId ?? checkout.client_reference_id;
+  if (
+    !stripeResourceMatchesMode(checkout.livemode, config.mode) ||
+    tenantId !== auth.activeTenantId
+  ) {
+    throw new Error("stripe_tenant_mismatch");
+  }
+  if (checkout.status !== "complete" || checkout.payment_status !== "paid") {
+    return {
+      tenantId: auth.activeTenantId,
+      status: "PENDING",
+      operational: false,
+    };
+  }
+
+  const customerId = idOf(checkout.customer);
+  const subscriptionId = idOf(checkout.subscription);
+  if (!customerId || !subscriptionId) {
+    throw new Error("checkout_correlation_missing");
+  }
+  const billing = await controlDb.billingAccount.findUnique({
+    where: { tenantId: auth.activeTenantId },
+  });
+  if (
+    !billing ||
+    (billing.stripeCustomerId && billing.stripeCustomerId !== customerId)
+  ) {
+    throw new Error("stripe_customer_mismatch");
+  }
+
+  await controlDb.$transaction([
+    controlDb.billingAccount.update({
+      where: { id: billing.id },
+      data: {
+        stripeCustomerId: customerId,
+        stripeSubscriptionId: subscriptionId,
+        billingStatus: "INCOMPLETE",
+        reconciliationRequired: true,
+      },
+    }),
+    controlDb.checkoutAttempt.update({
+      where: { id: attempt.id },
+      data: { status: "COMPLETED" },
+    }),
+  ]);
+  return reconcileBillingAccount(auth.activeTenantId);
+}
 
 export async function reconcileBillingAccount(tenantId: string): Promise<ReconciliationResult> {
   const billing = await controlDb.billingAccount.findUnique({
@@ -69,7 +138,13 @@ export async function reconcileBillingAccount(tenantId: string): Promise<Reconci
     billing.stripeSubscriptionId,
     { expand: ["items.data.price.product", "latest_invoice"] },
   );
-  if (subscription.livemode || !hasExpectedPlan(subscription)) {
+  if (
+    !stripeResourceMatchesMode(
+      subscription.livemode,
+      stripeConfiguration().mode,
+    ) ||
+    !hasExpectedPlan(subscription)
+  ) {
     await controlDb.billingAccount.update({
       where: { id: billing.id },
       data: { billingStatus: "ERROR", reconciliationRequired: true },

@@ -19,6 +19,12 @@ $WhatsAppOutputLog = Join-Path $RuntimeDirectory "whatsapp.stdout.log"
 $WhatsAppErrorLog = Join-Path $RuntimeDirectory "whatsapp.stderr.log"
 $PublicUrlFile = Join-Path $RuntimeDirectory "public-url.txt"
 $AccessFile = Join-Path $ProjectRoot "NOVOMEC-ACESSO.txt"
+$EnvFile = Join-Path $ProjectRoot ".env"
+$SecretsDirectory = Join-Path $ProjectRoot "data\secrets"
+$StripeKeyFile = Join-Path $SecretsDirectory "stripe-live-key.dpapi"
+$StripeWebhookSecretFile = Join-Path `
+  $SecretsDirectory `
+  "stripe-webhook-secret.dpapi"
 $LocalUrl = "http://127.0.0.1:3000"
 
 New-Item -ItemType Directory -Force -Path $RuntimeDirectory | Out-Null
@@ -28,6 +34,76 @@ function Write-Message {
   if (-not $Quiet) {
     Write-Host $Message
   }
+}
+
+function Read-ProtectedSecret {
+  param([string]$Path)
+
+  if (-not (Test-Path -LiteralPath $Path)) {
+    return $null
+  }
+  $secureValue = Get-Content -LiteralPath $Path -Raw |
+    ConvertTo-SecureString
+  $pointer = [Runtime.InteropServices.Marshal]::SecureStringToBSTR(
+    $secureValue
+  )
+  try {
+    return [Runtime.InteropServices.Marshal]::PtrToStringBSTR($pointer)
+  } finally {
+    [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($pointer)
+  }
+}
+
+function Save-ProtectedSecret {
+  param(
+    [string]$Path,
+    [string]$Value
+  )
+
+  New-Item -ItemType Directory -Force -Path $SecretsDirectory | Out-Null
+  ConvertTo-SecureString $Value -AsPlainText -Force |
+    ConvertFrom-SecureString |
+    Set-Content -LiteralPath $Path -Encoding ascii
+}
+
+function Import-StripeSecrets {
+  $stripeKey = Read-ProtectedSecret -Path $StripeKeyFile
+  if ($stripeKey) {
+    $env:STRIPE_SECRET_KEY = $stripeKey
+  }
+  $webhookSecret = Read-ProtectedSecret -Path $StripeWebhookSecretFile
+  if ($webhookSecret) {
+    $env:STRIPE_WEBHOOK_SECRET = $webhookSecret
+  }
+}
+
+function Set-DotEnvValue {
+  param(
+    [string]$Name,
+    [string]$Value
+  )
+
+  $lines = if (Test-Path -LiteralPath $EnvFile) {
+    @(Get-Content -LiteralPath $EnvFile)
+  } else {
+    @()
+  }
+  $replacement = "$Name=$Value"
+  $found = $false
+  $updated = foreach ($line in $lines) {
+    if ($line -match "^$([regex]::Escape($Name))=") {
+      if (-not $found) {
+        $replacement
+        $found = $true
+      }
+    } else {
+      $line
+    }
+  }
+  if (-not $found) {
+    $updated += $replacement
+  }
+  Set-Content -LiteralPath $EnvFile -Value $updated -Encoding utf8
 }
 
 function Normalize-PathEnvironment {
@@ -391,6 +467,63 @@ function Start-CloudflareTunnel {
   Write-Message "Acesso publico: $url"
 }
 
+function Sync-StripeWebhook {
+  if (-not $env:STRIPE_SECRET_KEY) {
+    return $false
+  }
+
+  $node = Resolve-Executable `
+    -Command "node.exe" `
+    -Candidates @("C:\Program Files\nodejs\node.exe")
+  $script = Join-Path $ProjectRoot "scripts\billing\sync-webhook.ts"
+  if (-not (Test-Path -LiteralPath $script)) {
+    throw "Sincronizador da Stripe nao encontrado."
+  }
+
+  Write-Message "Stripe: validando plano e webhook de producao..."
+  Push-Location $ProjectRoot
+  try {
+    $json = & $node `
+      "--env-file=$EnvFile" `
+      "--import" `
+      "tsx" `
+      $script
+    if ($LASTEXITCODE -ne 0 -or -not $json) {
+      throw "Nao foi possivel validar a Stripe em producao."
+    }
+  } finally {
+    Pop-Location
+  }
+
+  $result = $json | ConvertFrom-Json
+  if (
+    -not $result.endpointId -or
+    -not $result.endpointUrl -or
+    $result.amount -ne 12700 -or
+    $result.currency -ne "brl" -or
+    $result.interval -ne "month"
+  ) {
+    throw "A configuracao retornada pela Stripe nao corresponde ao plano."
+  }
+
+  Set-DotEnvValue `
+    -Name "STRIPE_WEBHOOK_ENDPOINT_ID" `
+    -Value $result.endpointId
+
+  $secretCreated = $false
+  if ($result.webhookSecret) {
+    Save-ProtectedSecret `
+      -Path $StripeWebhookSecretFile `
+      -Value $result.webhookSecret
+    $env:STRIPE_WEBHOOK_SECRET = $result.webhookSecret
+    $secretCreated = $true
+  }
+
+  Write-Message "Stripe: Novomec Essencial, R$ 127,00/mes, conectado."
+  Write-Message "Stripe webhook: $($result.endpointUrl)"
+  return $secretCreated
+}
+
 function Stop-ManagedProcess {
   param(
     [string]$PidFile,
@@ -467,9 +600,16 @@ function Show-Status {
   } else {
     Write-Host "WhatsApp: PONTE PARADA"
   }
+
+  if (Test-Path -LiteralPath $StripeKeyFile) {
+    Write-Host "Stripe: PRODUCAO CONFIGURADA"
+  } else {
+    Write-Host "Stripe: NAO CONFIGURADA"
+  }
 }
 
 Normalize-PathEnvironment
+Import-StripeSecrets
 
 try {
   switch ($Action) {
@@ -479,6 +619,15 @@ try {
       Start-LocalServer
       Start-WhatsAppBridge
       Start-CloudflareTunnel
+      $stripeSecretCreated = Sync-StripeWebhook
+      if ($stripeSecretCreated) {
+        Write-Message "Stripe: carregando a assinatura do webhook..."
+        Stop-ManagedProcess `
+          -PidFile $ServerPidFile `
+          -ExpectedName "node" `
+          -Label "Servidor Novomec"
+        Start-LocalServer
+      }
       Write-Message ""
       Write-Message "Pronto. O endereco tambem esta em NOVOMEC-ACESSO.txt"
     }

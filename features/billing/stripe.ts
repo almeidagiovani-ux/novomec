@@ -5,6 +5,12 @@ import { resolve } from "node:path";
 
 import Stripe from "stripe";
 
+import {
+  parseStripeMode,
+  stripeKeyMatchesMode,
+  type StripeMode,
+} from "./stripe-environment";
+
 export const STRIPE_API_VERSION = "2026-06-24.dahlia" as const;
 export const NOVOMEC_PLAN = {
   name: "Novomec Essencial",
@@ -19,14 +25,16 @@ export type StripeConfiguration = {
   productId: string;
   priceId: string;
   appUrl: string;
+  mode: StripeMode;
+  livemode: boolean;
 };
 
-function applicationUrl(): string {
-  const configured =
-    process.env.APP_URL?.trim() || process.env.NOVOMEC_PUBLIC_URL?.trim();
-  if (configured && /^https?:\/\/[^/]+/.test(configured)) {
-    return configured.replace(/\/$/, "");
+function applicationUrl(mode: StripeMode): string {
+  const configuredPublic = process.env.NOVOMEC_PUBLIC_URL?.trim();
+  if (configuredPublic && /^https:\/\/[^/]+/.test(configuredPublic)) {
+    return configuredPublic.replace(/\/$/, "");
   }
+
   try {
     const tunnelUrl = readFileSync(
       resolve(process.cwd(), ".tmp", "novomec-runtime", "public-url.txt"),
@@ -38,15 +46,28 @@ function applicationUrl(): string {
   } catch {
     // Checkout can still be validated locally before a tunnel is started.
   }
-  return "http://localhost:3000";
+
+  const configuredApp = process.env.APP_URL?.trim();
+  if (
+    configuredApp &&
+    (mode === "test"
+      ? /^https?:\/\/[^/]+/.test(configuredApp)
+      : /^https:\/\/[^/]+/.test(configuredApp))
+  ) {
+    return configuredApp.replace(/\/$/, "");
+  }
+  if (mode === "test") return "http://localhost:3000";
+  throw new Error("app_url_invalid");
 }
 
 export function stripeConfiguration(): StripeConfiguration {
+  const mode = parseStripeMode(process.env.STRIPE_MODE);
   const secretKey = process.env.STRIPE_SECRET_KEY?.trim() ?? "";
   const productId = process.env.STRIPE_PRODUCT_ID?.trim() ?? "";
   const priceId = process.env.STRIPE_PRICE_ID?.trim() ?? "";
-  const appUrl = applicationUrl();
-  if (!secretKey.startsWith("sk_test_")) throw new Error("stripe_test_secret_required");
+  if (!stripeKeyMatchesMode(secretKey, mode)) {
+    throw new Error(`stripe_${mode}_secret_required`);
+  }
   if (!/^prod_[A-Za-z0-9]+$/.test(productId)) throw new Error("stripe_product_missing");
   if (!/^price_[A-Za-z0-9]+$/.test(priceId)) throw new Error("stripe_price_missing");
   return {
@@ -54,21 +75,28 @@ export function stripeConfiguration(): StripeConfiguration {
     webhookSecret: process.env.STRIPE_WEBHOOK_SECRET?.trim() || null,
     productId,
     priceId,
-    appUrl,
+    appUrl: applicationUrl(mode),
+    mode,
+    livemode: mode === "live",
   };
 }
 
-let client: Stripe | null = null;
+let client: { key: string; stripe: Stripe } | null = null;
 
 export function stripeClient(): Stripe {
   const config = stripeConfiguration();
-  client ??= new Stripe(config.secretKey, {
-    apiVersion: STRIPE_API_VERSION,
-    maxNetworkRetries: 2,
-    timeout: 20_000,
-    appInfo: { name: "Novomec", version: "1.0.0" },
-  });
-  return client;
+  if (!client || client.key !== config.secretKey) {
+    client = {
+      key: config.secretKey,
+      stripe: new Stripe(config.secretKey, {
+        apiVersion: STRIPE_API_VERSION,
+        maxNetworkRetries: 2,
+        timeout: 20_000,
+        appInfo: { name: "Novomec", version: "1.0.0" },
+      }),
+    };
+  }
+  return client.stripe;
 }
 
 export function stripeErrorCategory(error: unknown): {
