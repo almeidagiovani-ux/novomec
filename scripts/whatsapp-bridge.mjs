@@ -5,6 +5,7 @@ import { resolve } from "node:path";
 import makeWASocket, {
   Browsers,
   DisconnectReason,
+  fetchLatestBaileysVersion,
   useMultiFileAuthState,
 } from "@whiskeysockets/baileys";
 import dotenv from "dotenv";
@@ -16,54 +17,128 @@ dotenv.config({ path: resolve(process.cwd(), ".env.local") });
 dotenv.config({ path: resolve(process.cwd(), ".env") });
 
 const port = 3101;
-const authDirectory = resolve(process.cwd(), ".data", "whatsapp");
+const authRoot = resolve(process.cwd(), ".data", "whatsapp");
 const secret = process.env.NOVOMEC_WHATSAPP_BRIDGE_SECRET?.trim();
+const tenantPattern = /^[A-Za-z0-9_-]{8,80}$/;
+const fallbackVersion = [2, 3000, 1032141294];
 if (!secret || secret.length < 32) {
   throw new Error("NOVOMEC_WHATSAPP_BRIDGE_SECRET ausente ou muito curto.");
 }
 
-mkdirSync(authDirectory, { recursive: true });
+mkdirSync(authRoot, { recursive: true });
 const logger = pino({ level: "silent" });
-const runtime = {
-  state: "iniciando",
-  qrDataUrl: null,
-  phone: null,
-  name: null,
-  error: null,
-  updatedAt: new Date().toISOString(),
-};
-let socket = null;
-let connecting = false;
-let reconnectTimer = null;
+const sessions = new Map();
 
-function update(values) {
-  Object.assign(runtime, values, { updatedAt: new Date().toISOString() });
+function initialRuntime() {
+  return {
+    state: "desconectado",
+    qrDataUrl: null,
+    phone: null,
+    name: null,
+    error: null,
+    updatedAt: new Date().toISOString(),
+  };
+}
+
+function tenantIdFrom(request) {
+  const tenantId = request.header("x-novomec-tenant-id")?.trim() ?? "";
+  return tenantPattern.test(tenantId) ? tenantId : null;
+}
+
+function sessionFor(tenantId) {
+  let session = sessions.get(tenantId);
+  if (!session) {
+    session = {
+      tenantId,
+      authDirectory: resolve(authRoot, tenantId),
+      runtime: initialRuntime(),
+      socket: null,
+      connecting: false,
+      reconnectTimer: null,
+      connectionTimer: null,
+    };
+    mkdirSync(session.authDirectory, { recursive: true });
+    sessions.set(tenantId, session);
+  }
+  return session;
+}
+
+function update(session, values) {
+  Object.assign(session.runtime, values, { updatedAt: new Date().toISOString() });
 }
 
 function statusCode(error) {
   return error?.output?.statusCode ?? error?.data?.statusCode ?? null;
 }
 
-async function connect() {
-  if (connecting || runtime.state === "conectado") return;
-  connecting = true;
-  update({ state: "conectando", error: null });
+function disconnectMessage(error) {
+  const code = statusCode(error);
+  if (code === 405) {
+    return "O WhatsApp recusou esta versao de conexao. Tente gerar o QR novamente.";
+  }
+  return error instanceof Error && error.message
+    ? `Conexao encerrada (${code ?? "sem codigo"}).`
+    : null;
+}
+
+async function currentWhatsAppVersion() {
   try {
-    // Baileys uses the "use" prefix, but this is a Node authentication helper, not a React Hook.
+    const result = await Promise.race([
+      fetchLatestBaileysVersion(),
+      new Promise((_, reject) =>
+        setTimeout(() => reject(new Error("version_timeout")), 6000),
+      ),
+    ]);
+    return result.version;
+  } catch {
+    return fallbackVersion;
+  }
+}
+
+function clearSessionTimers(session) {
+  clearTimeout(session.reconnectTimer);
+  clearTimeout(session.connectionTimer);
+  session.reconnectTimer = null;
+  session.connectionTimer = null;
+}
+
+async function connect(session) {
+  if (session.connecting || session.runtime.state === "conectado") return;
+  session.connecting = true;
+  clearSessionTimers(session);
+  update(session, { state: "conectando", qrDataUrl: null, error: null });
+  try {
+    const version = await currentWhatsAppVersion();
+    // Baileys uses the "use" prefix, but this is a Node authentication helper.
     // eslint-disable-next-line react-hooks/rules-of-hooks
-    const { state, saveCreds } = await useMultiFileAuthState(authDirectory);
-    socket = makeWASocket({
+    const { state, saveCreds } = await useMultiFileAuthState(session.authDirectory);
+    session.socket = makeWASocket({
       auth: state,
+      version,
       browser: Browsers.windows("Novomec"),
       printQRInTerminal: false,
       markOnlineOnConnect: false,
       syncFullHistory: false,
+      connectTimeoutMs: 20_000,
+      qrTimeout: 45_000,
       logger,
     });
-    socket.ev.on("creds.update", saveCreds);
-    socket.ev.on("connection.update", async (event) => {
+    session.connectionTimer = setTimeout(() => {
+      if (session.runtime.state === "conectando") {
+        update(session, {
+          state: "erro",
+          error: "O WhatsApp nao entregou o QR a tempo. Tente gerar novamente.",
+        });
+        session.socket?.end(new Error("qr_timeout"));
+      }
+    }, 25_000);
+
+    session.socket.ev.on("creds.update", saveCreds);
+    session.socket.ev.on("connection.update", async (event) => {
       if (event.qr) {
-        update({
+        clearTimeout(session.connectionTimer);
+        session.connectionTimer = null;
+        update(session, {
           state: "aguardando_qr",
           qrDataUrl: await QRCode.toDataURL(event.qr, {
             width: 360,
@@ -74,38 +149,57 @@ async function connect() {
         });
       }
       if (event.connection === "open") {
-        const rawPhone = socket?.user?.id?.split(":")[0]?.split("@")[0] ?? null;
-        update({
+        clearSessionTimers(session);
+        const rawPhone = session.socket?.user?.id?.split(":")[0]?.split("@")[0] ?? null;
+        update(session, {
           state: "conectado",
           qrDataUrl: null,
           phone: rawPhone,
-          name: socket?.user?.name ?? "WhatsApp da oficina",
+          name: session.socket?.user?.name ?? "WhatsApp da oficina",
           error: null,
         });
       }
       if (event.connection === "close") {
-        const loggedOut = statusCode(event.lastDisconnect?.error) === DisconnectReason.loggedOut;
-        socket = null;
-        update({
-          state: loggedOut ? "desconectado" : "reconectando",
+        clearTimeout(session.connectionTimer);
+        session.connectionTimer = null;
+        const loggedOut =
+          statusCode(event.lastDisconnect?.error) === DisconnectReason.loggedOut;
+        const wasWaitingForQr = session.runtime.state === "aguardando_qr";
+        session.socket = null;
+        update(session, {
+          state: loggedOut || wasWaitingForQr ? "desconectado" : "reconectando",
           qrDataUrl: null,
-          phone: loggedOut ? null : runtime.phone,
-          error: loggedOut ? "Sessao encerrada pelo WhatsApp." : null,
+          phone: loggedOut ? null : session.runtime.phone,
+          error: loggedOut
+            ? "Sessao encerrada pelo WhatsApp."
+            : disconnectMessage(event.lastDisconnect?.error),
         });
-        if (!loggedOut) {
-          clearTimeout(reconnectTimer);
-          reconnectTimer = setTimeout(() => void connect(), 3000);
+        if (!loggedOut && !wasWaitingForQr) {
+          session.reconnectTimer = setTimeout(() => void connect(session), 4000);
         }
       }
     });
   } catch (error) {
-    update({
+    update(session, {
       state: "erro",
       error: error instanceof Error ? error.message : "Falha ao conectar.",
     });
   } finally {
-    connecting = false;
+    session.connecting = false;
   }
+}
+
+async function disconnect(session) {
+  clearSessionTimers(session);
+  try {
+    await session.socket?.logout();
+  } catch {
+    // Credentials are removed below even if WhatsApp is already offline.
+  }
+  session.socket = null;
+  rmSync(session.authDirectory, { recursive: true, force: true });
+  mkdirSync(session.authDirectory, { recursive: true });
+  update(session, initialRuntime());
 }
 
 function authorized(request) {
@@ -120,35 +214,28 @@ app.disable("x-powered-by");
 app.use(express.json({ limit: "32kb" }));
 app.use((request, response, next) => {
   if (!authorized(request)) return response.status(401).json({ error: "unauthorized" });
+  const tenantId = tenantIdFrom(request);
+  if (!tenantId) return response.status(400).json({ error: "invalid_tenant" });
+  request.novomecSession = sessionFor(tenantId);
   next();
 });
 
-app.get("/status", (_request, response) => response.json(runtime));
-app.post("/connect", async (_request, response) => {
-  await connect();
-  response.json(runtime);
+app.get("/status", (request, response) =>
+  response.json(request.novomecSession.runtime),
+);
+app.post("/connect", async (request, response) => {
+  const session = request.novomecSession;
+  if (session.runtime.state === "erro") await disconnect(session);
+  await connect(session);
+  response.json(session.runtime);
 });
-app.post("/disconnect", async (_request, response) => {
-  clearTimeout(reconnectTimer);
-  try {
-    await socket?.logout();
-  } catch {
-    // Credentials are removed below even if WhatsApp is already offline.
-  }
-  socket = null;
-  rmSync(authDirectory, { recursive: true, force: true });
-  mkdirSync(authDirectory, { recursive: true });
-  update({
-    state: "desconectado",
-    qrDataUrl: null,
-    phone: null,
-    name: null,
-    error: null,
-  });
-  response.json(runtime);
+app.post("/disconnect", async (request, response) => {
+  await disconnect(request.novomecSession);
+  response.json(request.novomecSession.runtime);
 });
 app.post("/send", async (request, response) => {
-  if (runtime.state !== "conectado" || !socket) {
+  const session = request.novomecSession;
+  if (session.runtime.state !== "conectado" || !session.socket) {
     return response.status(409).json({ error: "whatsapp_not_connected" });
   }
   const phone = String(request.body?.phone ?? "").replace(/\D/g, "");
@@ -157,15 +244,12 @@ app.post("/send", async (request, response) => {
     return response.status(400).json({ error: "invalid_message" });
   }
   const jid = `${phone}@s.whatsapp.net`;
-  const available = await socket.onWhatsApp(jid);
+  const available = await session.socket.onWhatsApp(jid);
   if (!available?.[0]?.exists) {
     return response.status(404).json({ error: "number_not_on_whatsapp" });
   }
-  const sent = await socket.sendMessage(jid, { text });
+  const sent = await session.socket.sendMessage(jid, { text });
   response.json({ messageId: sent?.key?.id ?? randomUUID() });
 });
 
-app.listen(port, "127.0.0.1", () => {
-  update({ state: "desconectado" });
-  void connect();
-});
+app.listen(port, "127.0.0.1");

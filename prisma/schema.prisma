@@ -234,6 +234,8 @@ model ordens_servico {
   criado_em             String
   atualizado_em         String
   aprovado_em           String?
+  recusado_em            String?
+  decisao_cliente_em     String?
   iniciado_em           String?
   concluido_em          String?
   orcamento_token_hash  String?                  @unique
@@ -259,6 +261,8 @@ model ordem_servico_itens {
   quantidade        Float           @default(1)
   valor_centavos    Int             @default(0)
   origem_checklist  String?
+  decisao_cliente   String?
+  decidido_em       String?
   ordem             Int
   criado_em         String
   atualizado_em     String

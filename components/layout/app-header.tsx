@@ -1,9 +1,15 @@
+"use client";
+
 import { CarFront, ClipboardCheck, FileText, LockKeyhole, Search, UserRound } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 import { LogoutButton } from "@/features/auth/components/logout-button";
 
 export function AppHeader({ username }: { username: string | null }) {
+  const pathname = usePathname();
+  if (pathname.startsWith("/orcamento/")) return null;
+
   return (
     <header className="border-b border-border-subtle bg-sidebar/95">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">

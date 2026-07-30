@@ -19,6 +19,7 @@ import { WorkflowStepper } from "@/components/workflow/workflow-stepper";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { cn } from "@/lib/utils";
 import type { ServiceOrder, ServiceOrderItem } from "../types";
 import {
   currencyInputToCents,
@@ -37,6 +38,8 @@ const STATUS_LABELS = {
   rascunho: "Rascunho",
   aguardando_aprovacao: "Aguardando aprovação",
   aprovada: "Aprovada",
+  aprovada_parcialmente: "Aprovada parcialmente",
+  recusada: "Recusada pelo cliente",
   em_execucao: "Em execução",
   concluida: "Concluída",
 } as const;
@@ -96,6 +99,20 @@ function OrderItemRow({
             if (descricao && descricao !== item.descricao) onPatch(item, { descricao });
           }}
         />
+        {item.decisao_cliente ? (
+          <span
+            className={cn(
+              "mt-1 block text-[11px] normal-case",
+              item.decisao_cliente === "aprovado"
+                ? "text-success"
+                : "text-workflow-checklist",
+            )}
+          >
+            {item.decisao_cliente === "aprovado"
+              ? "Aprovado pelo cliente"
+              : "Recusado pelo cliente"}
+          </span>
+        ) : null}
       </label>
       <label className="text-xs font-semibold uppercase text-muted-foreground">
         Qtd.
@@ -255,7 +272,17 @@ export function ServiceOrderWorkspace({ id }: { id: number }) {
       <WorkflowStepper current="ordem" completed={["consulta", "checklist"]} />
       <div className="mb-4 mt-4 flex items-center justify-between gap-3">
         <Button asChild variant="ghost" size="sm"><Link href="/ordens-servico"><ChevronLeft className="size-4" /> Ordens</Link></Button>
-        <Badge variant={order.status === "concluida" ? "success" : "critical"}>{STATUS_LABELS[order.status]}</Badge>
+        <Badge
+          variant={
+            ["aprovada", "aprovada_parcialmente", "em_execucao", "concluida"].includes(
+              order.status,
+            )
+              ? "success"
+              : "neutral"
+          }
+        >
+          {STATUS_LABELS[order.status]}
+        </Badge>
       </div>
 
       <section className="border-y border-workflow-service/50 bg-card px-4 py-5 sm:rounded-md sm:border">
@@ -405,6 +432,12 @@ export function ServiceOrderWorkspace({ id }: { id: number }) {
             <Input className="h-9 w-32 text-right" inputMode="decimal" defaultValue={(order.desconto_centavos / 100).toFixed(2).replace(".", ",")} disabled={locked} onBlur={(event) => updateFields({ desconto_centavos: parseMoney(event.target.value) })} />
           </label>
           <div className="flex justify-between border-t border-workflow-service/30 pt-3 text-lg"><span className="font-semibold">Total</span><strong className="text-workflow-service">{money(order.total_centavos)}</strong></div>
+          {order.decisao_cliente_em ? (
+            <div className="flex justify-between border-t border-workflow-service/30 pt-3 text-lg">
+              <span className="font-semibold">Autorizado</span>
+              <strong className="text-success">{money(order.total_aprovado_centavos)}</strong>
+            </div>
+          ) : null}
         </div>
       </section>
 
@@ -431,7 +464,8 @@ export function ServiceOrderWorkspace({ id }: { id: number }) {
               Aguardando cliente · Reenviar
             </Button>
           ) : null}
-          {order.status === "aprovada" ? <Button className="w-full bg-workflow-service text-white hover:bg-workflow-service/90" disabled={saving} onClick={() => void patch({ action: "iniciar" })}><Play className="size-4" /> Iniciar serviço</Button> : null}
+          {order.status === "aprovada" || order.status === "aprovada_parcialmente" ? <Button className="w-full bg-workflow-service text-white hover:bg-workflow-service/90" disabled={saving} onClick={() => void patch({ action: "iniciar" })}><Play className="size-4" /> Iniciar itens autorizados</Button> : null}
+          {order.status === "recusada" ? <Button className="w-full" variant="secondary" disabled={saving} onClick={() => void patch({ action: "reabrir" })}><CircleDollarSign className="size-4" /> Revisar orçamento</Button> : null}
           {order.status === "em_execucao" ? <Button className="w-full bg-workflow-service text-white hover:bg-workflow-service/90" disabled={saving} onClick={() => void patch({ action: "concluir" })}><CheckCircle2 className="size-4" /> Concluir serviço</Button> : null}
           {order.status === "concluida" ? <Button className="w-full" variant="secondary" disabled={saving} onClick={() => void patch({ action: "reabrir" })}><CircleDollarSign className="size-4" /> Reabrir como rascunho</Button> : null}
         </div>

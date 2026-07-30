@@ -18,19 +18,20 @@ export type WhatsAppBridgeStatus = {
   updatedAt: string;
 };
 
-function headers(): HeadersInit {
+function headers(tenantId: string): HeadersInit {
   const secret = process.env.NOVOMEC_WHATSAPP_BRIDGE_SECRET?.trim();
   if (!secret) throw new Error("whatsapp_bridge_not_configured");
   return {
     "Content-Type": "application/json",
     "x-novomec-bridge-secret": secret,
+    "x-novomec-tenant-id": tenantId,
   };
 }
 
-async function request<T>(path: string, init?: RequestInit): Promise<T> {
+async function request<T>(tenantId: string, path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(`${BRIDGE_URL}${path}`, {
     ...init,
-    headers: { ...headers(), ...init?.headers },
+    headers: { ...headers(tenantId), ...init?.headers },
     signal: AbortSignal.timeout(10_000),
     cache: "no-store",
   });
@@ -43,9 +44,9 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   return payload as T;
 }
 
-export async function getWhatsAppStatus(): Promise<WhatsAppBridgeStatus> {
+export async function getWhatsAppStatus(tenantId: string): Promise<WhatsAppBridgeStatus> {
   try {
-    return await request<WhatsAppBridgeStatus>("/status");
+    return await request<WhatsAppBridgeStatus>(tenantId, "/status");
   } catch {
     return {
       state: "erro",
@@ -58,19 +59,20 @@ export async function getWhatsAppStatus(): Promise<WhatsAppBridgeStatus> {
   }
 }
 
-export function connectWhatsApp(): Promise<WhatsAppBridgeStatus> {
-  return request("/connect", { method: "POST" });
+export function connectWhatsApp(tenantId: string): Promise<WhatsAppBridgeStatus> {
+  return request(tenantId, "/connect", { method: "POST" });
 }
 
-export function disconnectWhatsApp(): Promise<WhatsAppBridgeStatus> {
-  return request("/disconnect", { method: "POST" });
+export function disconnectWhatsApp(tenantId: string): Promise<WhatsAppBridgeStatus> {
+  return request(tenantId, "/disconnect", { method: "POST" });
 }
 
 export async function sendWhatsAppMessage(
+  tenantId: string,
   phone: string,
   text: string,
 ): Promise<{ messageId: string }> {
-  return request("/send", {
+  return request(tenantId, "/send", {
     method: "POST",
     body: JSON.stringify({ phone: `55${phone.replace(/\D/g, "")}`, text }),
   });

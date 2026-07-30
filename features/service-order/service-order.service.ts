@@ -45,6 +45,11 @@ function serializeOrder(record: NonNullable<OrderWithItems>): ServiceOrder {
     quantidade: item.quantidade,
     valor_centavos: item.valor_centavos,
     origem_checklist: item.origem_checklist,
+    decisao_cliente:
+      item.decisao_cliente === "aprovado" || item.decisao_cliente === "recusado"
+        ? (item.decisao_cliente as ServiceOrderItem["decisao_cliente"])
+        : null,
+    decidido_em: item.decidido_em,
     ordem: item.ordem,
   }));
   const subtotal = itens.reduce(
@@ -69,9 +74,23 @@ function serializeOrder(record: NonNullable<OrderWithItems>): ServiceOrder {
     desconto_centavos: record.desconto_centavos,
     subtotal_centavos: subtotal,
     total_centavos: Math.max(0, subtotal - record.desconto_centavos),
+    total_aprovado_centavos: Math.max(
+      0,
+      itens
+        .filter((item) => item.decisao_cliente === "aprovado")
+        .reduce(
+          (total, item) => total + Math.round(item.quantidade * item.valor_centavos),
+          0,
+        ) -
+        (itens.every((item) => item.decisao_cliente === "aprovado")
+          ? record.desconto_centavos
+          : 0),
+    ),
     criado_em: record.criado_em,
     atualizado_em: record.atualizado_em,
     aprovado_em: record.aprovado_em,
+    recusado_em: record.recusado_em,
+    decisao_cliente_em: record.decisao_cliente_em,
     iniciado_em: record.iniciado_em,
     concluido_em: record.concluido_em,
     orcamento_expira_em: record.orcamento_expira_em,
@@ -273,6 +292,9 @@ export async function updateServiceOrder(
         ? {
             status: NEXT_STATUS[update.action],
             aprovado_em: update.action === "aprovar" ? now : current.aprovado_em,
+            recusado_em: update.action === "reabrir" ? null : current.recusado_em,
+            decisao_cliente_em:
+              update.action === "reabrir" ? null : current.decisao_cliente_em,
             iniciado_em: update.action === "iniciar" ? now : current.iniciado_em,
             concluido_em: update.action === "concluir" ? now : update.action === "reabrir" ? null : current.concluido_em,
             orcamento_token_hash:
@@ -285,6 +307,10 @@ export async function updateServiceOrder(
     },
   });
   if (update.action === "reabrir") {
+    await db.ordem_servico_itens.updateMany({
+      where: { ordem_servico_id: id },
+      data: { decisao_cliente: null, decidido_em: null },
+    });
     await controlDb.publicResourceToken.updateMany({
       where: {
         tenantId: tenantIdFromContext(),
@@ -369,8 +395,15 @@ export async function prepareServiceOrderApproval(
       orcamento_token_hash: tokenHash(token),
       orcamento_expira_em: expires,
       aprovacao_snapshot_hash: snapshotHash,
+      aprovado_em: null,
+      recusado_em: null,
+      decisao_cliente_em: null,
       atualizado_em: now.toISOString(),
     },
+  });
+  await db.ordem_servico_itens.updateMany({
+    where: { ordem_servico_id: id },
+    data: { decisao_cliente: null, decidido_em: null },
   });
   await controlDb.$transaction([
     controlDb.publicResourceToken.updateMany({
@@ -416,7 +449,10 @@ async function getPublicServiceOrderInTenant(token: string): Promise<PublicServi
     include: { itens: { orderBy: { ordem: "asc" } } },
   });
   if (!record || !record.orcamento_expira_em) return null;
-  if (record.status !== "aprovada" && new Date(record.orcamento_expira_em) < new Date()) return null;
+  if (
+    record.status === "aguardando_aprovacao" &&
+    new Date(record.orcamento_expira_em) < new Date()
+  ) return null;
   const order = serializeOrder(record);
   return {
     numero: order.numero,
@@ -429,9 +465,12 @@ async function getPublicServiceOrderInTenant(token: string): Promise<PublicServi
     subtotal_centavos: order.subtotal_centavos,
     desconto_centavos: order.desconto_centavos,
     total_centavos: order.total_centavos,
+    total_aprovado_centavos: order.total_aprovado_centavos,
     criado_em: order.criado_em,
     orcamento_expira_em: order.orcamento_expira_em,
     aprovado_em: order.aprovado_em,
+    recusado_em: order.recusado_em,
+    decisao_cliente_em: order.decisao_cliente_em,
     itens: order.itens,
   };
 }
@@ -444,8 +483,9 @@ export async function getPublicServiceOrder(token: string): Promise<PublicServic
   return withTenantContext(mapping.tenantId, () => getPublicServiceOrderInTenant(token));
 }
 
-async function approvePublicServiceOrderInTenant(
+async function decidePublicServiceOrderInTenant(
   token: string,
+  decisions: Array<{ itemId: string; decision: "aprovado" | "recusado" }>,
   audit: { ip: string | null; userAgent: string | null },
 ): Promise<PublicServiceOrder | null> {
   const hash = tokenHash(token);
@@ -457,7 +497,7 @@ async function approvePublicServiceOrderInTenant(
     !current ||
     !current.orcamento_expira_em ||
     new Date(current.orcamento_expira_em) < new Date() ||
-    (current.status !== "aguardando_aprovacao" && current.status !== "aprovada")
+    current.status !== "aguardando_aprovacao"
   ) {
     return null;
   }
@@ -468,24 +508,51 @@ async function approvePublicServiceOrderInTenant(
   ) {
     return null;
   }
-  if (current.status === "aguardando_aprovacao") {
-    const now = new Date().toISOString();
-    await db.ordens_servico.update({
+  if (
+    decisions.length !== current.itens.length ||
+    new Set(decisions.map((decision) => decision.itemId)).size !== current.itens.length ||
+    decisions.some(
+      (decision) => !current.itens.some((item) => item.id === decision.itemId),
+    )
+  ) {
+    return null;
+  }
+  const now = new Date().toISOString();
+  const approvedCount = decisions.filter(
+    (decision) => decision.decision === "aprovado",
+  ).length;
+  const status: ServiceOrderStatus =
+    approvedCount === decisions.length
+      ? "aprovada"
+      : approvedCount > 0
+        ? "aprovada_parcialmente"
+        : "recusada";
+  await db.$transaction([
+    ...decisions.map((decision) =>
+      db.ordem_servico_itens.update({
+        where: { id: decision.itemId },
+        data: { decisao_cliente: decision.decision, decidido_em: now },
+      }),
+    ),
+    db.ordens_servico.update({
       where: { id: current.id },
       data: {
-        status: "aprovada",
-        aprovado_em: now,
+        status,
+        aprovado_em: approvedCount > 0 ? now : null,
+        recusado_em: approvedCount === 0 ? now : null,
+        decisao_cliente_em: now,
         aprovacao_ip: audit.ip,
         aprovacao_user_agent: audit.userAgent,
         atualizado_em: now,
       },
-    });
-  }
+    }),
+  ]);
   return getPublicServiceOrderInTenant(token);
 }
 
-export async function approvePublicServiceOrder(
+export async function decidePublicServiceOrder(
   token: string,
+  decisions: Array<{ itemId: string; decision: "aprovado" | "recusado" }>,
   auditData: { ip: string | null; userAgent: string | null },
 ): Promise<PublicServiceOrder | null> {
   const mapping = await controlDb.publicResourceToken.findUnique({
@@ -493,6 +560,6 @@ export async function approvePublicServiceOrder(
   });
   if (!mapping || mapping.revokedAt || mapping.expiresAt <= new Date()) return null;
   return withTenantContext(mapping.tenantId, () =>
-    approvePublicServiceOrderInTenant(token, auditData),
+    decidePublicServiceOrderInTenant(token, decisions, auditData),
   );
 }

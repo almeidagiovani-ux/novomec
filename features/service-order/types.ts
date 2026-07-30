@@ -4,6 +4,8 @@ export type ServiceOrderStatus =
   | "rascunho"
   | "aguardando_aprovacao"
   | "aprovada"
+  | "aprovada_parcialmente"
+  | "recusada"
   | "em_execucao"
   | "concluida";
 
@@ -14,6 +16,8 @@ export type ServiceOrderItem = {
   quantidade: number;
   valor_centavos: number;
   origem_checklist: string | null;
+  decisao_cliente: "aprovado" | "recusado" | null;
+  decidido_em: string | null;
   ordem: number;
 };
 
@@ -35,9 +39,12 @@ export type ServiceOrder = {
   desconto_centavos: number;
   subtotal_centavos: number;
   total_centavos: number;
+  total_aprovado_centavos: number;
   criado_em: string;
   atualizado_em: string;
   aprovado_em: string | null;
+  recusado_em: string | null;
+  decisao_cliente_em: string | null;
   iniciado_em: string | null;
   concluido_em: string | null;
   orcamento_expira_em: string | null;
@@ -63,8 +70,11 @@ export type PublicServiceOrder = Pick<
   | "subtotal_centavos"
   | "desconto_centavos"
   | "total_centavos"
+  | "total_aprovado_centavos"
   | "criado_em"
   | "orcamento_expira_em"
   | "aprovado_em"
+  | "recusado_em"
+  | "decisao_cliente_em"
   | "itens"
 >;

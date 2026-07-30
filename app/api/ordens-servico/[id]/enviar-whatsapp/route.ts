@@ -37,7 +37,7 @@ export async function POST(
     return NextResponse.json({ erro: "OS invalida." }, { status: 400 });
   }
 
-  const bridge = await getWhatsAppStatus();
+  const bridge = await getWhatsAppStatus(session.activeTenantId);
   if (bridge.state !== "conectado") {
     return NextResponse.json(
       { erro: "Conecte o WhatsApp da oficina antes de enviar." },
@@ -62,14 +62,18 @@ export async function POST(
     `A oficina preparou o orçamento ${order.numero} para ${vehicle}, placa ${order.placa}.`,
     `Total: ${money(order.total_centavos)}.`,
     "",
-    "Veja todos os serviços e aprove com segurança pelo link:",
+    "Veja os itens e escolha o que deseja aprovar pelo link seguro:",
     link,
     "",
     "Este link é individual e válido por 7 dias.",
   ].join("\n");
 
   try {
-    const sent = await sendWhatsAppMessage(order.cliente_telefone || "", message);
+    const sent = await sendWhatsAppMessage(
+      session.activeTenantId,
+      order.cliente_telefone || "",
+      message,
+    );
     await withTenantContext(session.activeTenantId, () =>
       markServiceOrderSent(id, session.userId, sent.messageId),
     );

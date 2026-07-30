@@ -43,7 +43,11 @@ function Read-ProtectedSecret {
     return $null
   }
   $serialized = (Get-Content -LiteralPath $Path -Raw).Trim()
-  $secureValue = ConvertTo-SecureString $serialized
+  try {
+    $secureValue = ConvertTo-SecureString $serialized
+  } catch {
+    return $null
+  }
   $pointer = [Runtime.InteropServices.Marshal]::SecureStringToBSTR(
     $secureValue
   )
@@ -276,15 +280,14 @@ function Start-LocalServer {
     -Command "node.exe" `
     -Candidates @("C:\Program Files\nodejs\node.exe")
   $next = Join-Path $ProjectRoot "node_modules\next\dist\bin\next"
-  $npmCli = Join-Path `
-    (Split-Path -Parent $node) `
-    "node_modules\npm\bin\npm-cli.js"
+  $prisma = Join-Path $ProjectRoot "node_modules\prisma\build\index.js"
+  $bootstrap = Join-Path $ProjectRoot "scripts\control\bootstrap-local.ts"
 
   if (-not (Test-Path -LiteralPath $next)) {
     throw "Dependencias ausentes. Execute a instalacao do projeto antes de ligar."
   }
-  if (-not (Test-Path -LiteralPath $npmCli)) {
-    throw "npm nao encontrado."
+  if (-not (Test-Path -LiteralPath $prisma)) {
+    throw "Ferramentas do banco local nao encontradas."
   }
 
   Write-Message "Preparando bancos e a versao atual da aplicacao..."
@@ -292,11 +295,15 @@ function Start-LocalServer {
   try {
     $env:TEMP = Join-Path $ProjectRoot ".tmp"
     $env:TMP = $env:TEMP
-    & $node $npmCli run local:prepare
+    & $node $prisma migrate deploy --schema prisma/control/schema.prisma
+    if ($LASTEXITCODE -ne 0) {
+      throw "Nao foi possivel atualizar o banco de controle do Novomec."
+    }
+    & $node --import tsx $bootstrap
     if ($LASTEXITCODE -ne 0) {
       throw "Nao foi possivel preparar os bancos do Novomec."
     }
-    & $node $npmCli run build
+    & $node $next build
     if ($LASTEXITCODE -ne 0) {
       throw "Nao foi possivel compilar o Novomec."
     }
@@ -610,11 +617,11 @@ function Show-Status {
 }
 
 Normalize-PathEnvironment
-Import-StripeSecrets
 
 try {
   switch ($Action) {
     "Start" {
+      Import-StripeSecrets
       Write-Message ""
       Write-Message "Ligando o Novomec..."
       Start-LocalServer
