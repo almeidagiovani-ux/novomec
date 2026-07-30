@@ -171,9 +171,35 @@ function connect(session) {
     },
   });
   session.client = client;
+  let initializationTimer = setTimeout(async () => {
+    if (
+      generation !== session.generation ||
+      session.runtime.state !== "conectando"
+    ) {
+      return;
+    }
+    diagnostic(session, "whatsapp_initialize_timeout");
+    session.connecting = false;
+    session.client = null;
+    await destroyClient(client);
+    update(session, {
+      state: "erro",
+      qrDataUrl: null,
+      qrExpiresAt: null,
+      error: "O WhatsApp Web demorou para responder. Tentando novamente.",
+      lastDisconnectAt: new Date().toISOString(),
+      lastDisconnectMessage: "Tempo limite ao abrir o WhatsApp Web.",
+    });
+    scheduleReconnect(session, 3000);
+  }, 75_000);
+  const clearInitializationTimer = () => {
+    clearTimeout(initializationTimer);
+    initializationTimer = null;
+  };
 
   client.on("qr", async (qr) => {
     if (generation !== session.generation) return;
+    clearInitializationTimer();
     update(session, {
       state: "aguardando_qr",
       qrDataUrl: await QRCode.toDataURL(qr, {
@@ -190,6 +216,7 @@ function connect(session) {
 
   client.on("authenticated", () => {
     if (generation !== session.generation) return;
+    clearInitializationTimer();
     update(session, {
       state: "autenticando",
       qrDataUrl: null,
@@ -201,6 +228,7 @@ function connect(session) {
 
   client.on("ready", async () => {
     if (generation !== session.generation) return;
+    clearInitializationTimer();
     session.connecting = false;
     const rawPhone = client.info?.wid?.user ?? null;
     const version = await client.getWWebVersion().catch(() => null);
@@ -218,6 +246,7 @@ function connect(session) {
 
   client.on("auth_failure", async (message) => {
     if (generation !== session.generation) return;
+    clearInitializationTimer();
     const reason = safeMessage(message) || "Falha ao autenticar no WhatsApp Web.";
     diagnostic(session, "whatsapp_auth_failure", { message: reason });
     session.connecting = false;
@@ -237,6 +266,7 @@ function connect(session) {
 
   client.on("disconnected", async (reasonValue) => {
     if (generation !== session.generation) return;
+    clearInitializationTimer();
     const reason = safeMessage(reasonValue) || "WhatsApp Web desconectado.";
     diagnostic(session, "whatsapp_disconnected", { message: reason });
     session.connecting = false;
@@ -266,12 +296,14 @@ function connect(session) {
     .initialize()
     .then(async () => {
       if (generation !== session.generation) return;
+      clearInitializationTimer();
       session.connecting = false;
       const version = await client.getWWebVersion().catch(() => null);
       if (version) update(session, { protocolVersion: version });
     })
     .catch(async (error) => {
       if (generation !== session.generation) return;
+      clearInitializationTimer();
       const reason = safeMessage(error) || "Falha ao abrir o WhatsApp Web.";
       diagnostic(session, "whatsapp_initialize_failure", { message: reason });
       session.connecting = false;

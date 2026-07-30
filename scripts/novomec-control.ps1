@@ -181,10 +181,11 @@ function Get-ManagedProcess {
   }
 
   $storedId = 0
-  if (-not [int]::TryParse(
-    (Get-Content -LiteralPath $PidFile -Raw).Trim(),
-    [ref]$storedId
-  )) {
+  $storedValue = Get-Content -LiteralPath $PidFile -Raw
+  if (
+    [string]::IsNullOrWhiteSpace($storedValue) -or
+    -not [int]::TryParse($storedValue.Trim(), [ref]$storedId)
+  ) {
     Remove-Item -LiteralPath $PidFile -Force -ErrorAction SilentlyContinue
     return $null
   }

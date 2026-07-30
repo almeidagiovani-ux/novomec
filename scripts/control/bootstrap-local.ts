@@ -33,6 +33,7 @@ async function main() {
   const ownerUsername = process.env.NOVOMEC_LEGACY_OWNER_USERNAME?.trim().toLowerCase() || "giovani";
   const users = legacyUsers();
   const userMappings: Array<{ username: string; userId: string }> = [];
+  const tenantIdsToProvision = new Set<string>();
 
   if (!existsSync(resolve(process.cwd(), "data", "control", "control.db"))) {
     throw new Error("control_database_missing_run_migrations");
@@ -76,21 +77,53 @@ async function main() {
           emailVerifiedAt: new Date(),
         },
       });
+      const userTenant =
+        normalized === ownerUsername
+          ? tenant
+          : await db.tenant.upsert({
+              where: { slug: `oficina-${normalized}` },
+              update: {
+                name: `Oficina ${normalized.charAt(0).toUpperCase() + normalized.slice(1)}`,
+                billingExempt: true,
+              },
+              create: {
+                name: `Oficina ${normalized.charAt(0).toUpperCase() + normalized.slice(1)}`,
+                slug: `oficina-${normalized}`,
+                storageKey: randomUUID(),
+                status: "PROVISIONING",
+                billingExempt: true,
+                billing: { create: { billingStatus: "ACTIVE" } },
+              },
+            });
+      await db.billingAccount.upsert({
+        where: { tenantId: userTenant.id },
+        update: { billingStatus: "ACTIVE" },
+        create: { tenantId: userTenant.id, billingStatus: "ACTIVE" },
+      });
       await db.tenantMembership.upsert({
-        where: { tenantId_userId: { tenantId: tenant.id, userId: user.id } },
-        update: { role: normalized === ownerUsername ? "OWNER" : "TECHNICIAN" },
+        where: { tenantId_userId: { tenantId: userTenant.id, userId: user.id } },
+        update: { role: "OWNER" },
         create: {
-          tenantId: tenant.id,
+          tenantId: userTenant.id,
           userId: user.id,
-          role: normalized === ownerUsername ? "OWNER" : "TECHNICIAN",
+          role: "OWNER",
         },
       });
-      userMappings.push({ username: normalized, userId: user.id });
+      await db.tenantMembership.deleteMany({
+        where: { userId: user.id, tenantId: { not: userTenant.id } },
+      });
+      tenantIdsToProvision.add(userTenant.id);
+      if (userTenant.id === tenant.id) {
+        userMappings.push({ username: normalized, userId: user.id });
+      }
     }
   }
 
   await db.$disconnect();
   await provisionTenant(tenant.id, { preserveLegacyData: true });
+  for (const tenantId of tenantIdsToProvision) {
+    if (tenantId !== tenant.id) await provisionTenant(tenantId);
+  }
   const tenantDatabase = new DatabaseSync(resolve(tenantDirectory(tenant.storageKey), "tenant.db"));
   try {
     const tables = new Set(

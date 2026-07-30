@@ -25,10 +25,20 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ erro: "Autenticacao necessaria." }, { status: 401 });
   }
   if (!session.operationalAccess) return NextResponse.json({ erro: "Pagamento necessário." }, { status: 402 });
-  if (!hasTenantRole(session, ["OWNER", "ADMIN"])) {
+  const body = (await request.json().catch(() => null)) as { action?: unknown } | null;
+  if (
+    body?.action === "disconnect" &&
+    !hasTenantRole(session, ["OWNER", "ADMIN"])
+  ) {
     return NextResponse.json({ erro: "Permissão insuficiente." }, { status: 403 });
   }
-  const body = (await request.json().catch(() => null)) as { action?: unknown } | null;
+  if (
+    body?.action !== "connect" &&
+    body?.action !== "reset" &&
+    body?.action !== "disconnect"
+  ) {
+    return NextResponse.json({ erro: "Acao invalida." }, { status: 400 });
+  }
   try {
     const status =
       body?.action === "disconnect"
