@@ -45,6 +45,7 @@ async function validateCatalog(stripe: Stripe) {
   if (
     product.deleted ||
     !product.active ||
+    product.name !== "Novomec Essencial" ||
     !product.livemode ||
     !price.active ||
     !price.livemode ||
@@ -95,10 +96,14 @@ async function main() {
     timeout: 20_000,
     appInfo: { name: "Novomec Webhook Setup", version: "1.0.0" },
   });
-  const [{ product, price }, baseUrl] = await Promise.all([
+  const [{ product, price }, baseUrl, account] = await Promise.all([
     validateCatalog(stripe),
     publicUrl(),
+    stripe.accounts.retrieveCurrent(),
   ]);
+  if (!account.charges_enabled || !account.details_submitted) {
+    throw new Error("stripe_account_not_ready_for_live_charges");
+  }
   const endpointUrl = `${baseUrl}/api/stripe/webhook`;
   let endpoint = await findManagedEndpoint(stripe);
   let secret: string | null = null;
@@ -153,6 +158,8 @@ async function main() {
       amount: price.unit_amount,
       currency: price.currency,
       interval: price.recurring?.interval,
+      chargesEnabled: account.charges_enabled,
+      payoutsEnabled: account.payouts_enabled,
     }),
   );
 }

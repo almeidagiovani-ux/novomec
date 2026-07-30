@@ -501,7 +501,8 @@ function Sync-StripeWebhook {
     -not $result.endpointUrl -or
     $result.amount -ne 12700 -or
     $result.currency -ne "brl" -or
-    $result.interval -ne "month"
+    $result.interval -ne "month" -or
+    -not $result.chargesEnabled
   ) {
     throw "A configuracao retornada pela Stripe nao corresponde ao plano."
   }

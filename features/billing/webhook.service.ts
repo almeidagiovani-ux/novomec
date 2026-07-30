@@ -75,6 +75,10 @@ async function handleCheckout(session: Stripe.Checkout.Session, eventAt: Date) {
   const subscriptionId = idOf(session.subscription);
   if (!tenantId || !customerId) throw new Error("checkout_correlation_missing");
   const billing = await billingForStripeObject({ tenantId, customerId });
+  const stale =
+    billing.lastStripeEventCreatedAt &&
+    billing.lastStripeEventCreatedAt > eventAt;
+  if (stale) return;
   await controlDb.$transaction([
     controlDb.billingAccount.update({
       where: { id: billing.id },
@@ -167,6 +171,16 @@ async function handleInvoicePaid(invoice: Stripe.Invoice, eventAt: Date) {
     expand: ["items.data.price.product"],
   });
   if (!subscriptionCatalogValid(subscription)) throw new Error("invoice_catalog_invalid");
+  if (subscription.status !== "active") {
+    await audit({
+      tenantId: subscription.metadata.tenantId || undefined,
+      action: "PAYMENT_EVENT_IGNORED",
+      entityType: "Invoice",
+      entityId: invoice.id,
+      metadata: { subscriptionStatus: subscription.status },
+    });
+    return;
+  }
   const billing = await billingForStripeObject({
     tenantId: subscription.metadata.tenantId || null,
     customerId,
@@ -222,6 +236,10 @@ async function handleInvoiceFailed(invoice: Stripe.Invoice, eventAt: Date) {
   const subscriptionId = invoiceSubscriptionId(invoice);
   const customerId = idOf(invoice.customer);
   const billing = await billingForStripeObject({ customerId, subscriptionId });
+  const stale =
+    billing.lastStripeEventCreatedAt &&
+    billing.lastStripeEventCreatedAt > eventAt;
+  if (stale) return;
   const operational = Boolean(billing.accessUntil && billing.accessUntil > new Date());
   await controlDb.$transaction([
     controlDb.billingAccount.update({

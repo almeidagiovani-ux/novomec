@@ -21,6 +21,7 @@ export async function validateStripeCatalog(): Promise<ValidatedCatalog> {
   if (
     product.deleted ||
     !product.active ||
+    product.name !== NOVOMEC_PLAN.name ||
     !stripeResourceMatchesMode(product.livemode, config.mode) ||
     !price.active ||
     !stripeResourceMatchesMode(price.livemode, config.mode) ||
