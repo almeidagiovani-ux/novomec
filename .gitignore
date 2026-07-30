@@ -63,6 +63,7 @@ next-env.d.ts
 /.tmp/
 /tmp/
 .data/
+.wwebjs_cache/
 __pycache__/
 *.pyc
 NOVOMEC-ACESSO.txt

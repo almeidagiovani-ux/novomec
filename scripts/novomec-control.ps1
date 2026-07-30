@@ -25,6 +25,12 @@ $StripeKeyFile = Join-Path $SecretsDirectory "stripe-live-key.dpapi"
 $StripeWebhookSecretFile = Join-Path `
   $SecretsDirectory `
   "stripe-webhook-secret.dpapi"
+$CloudflareTokenFile = Join-Path `
+  $SecretsDirectory `
+  "cloudflare-tunnel-token.dpapi"
+$CloudflareHostnameFile = Join-Path `
+  $SecretsDirectory `
+  "cloudflare-tunnel-hostname.txt"
 $LocalUrl = "http://127.0.0.1:3000"
 
 New-Item -ItemType Directory -Force -Path $RuntimeDirectory | Out-Null
@@ -78,6 +84,19 @@ function Import-StripeSecrets {
   $webhookSecret = Read-ProtectedSecret -Path $StripeWebhookSecretFile
   if ($webhookSecret) {
     $env:STRIPE_WEBHOOK_SECRET = $webhookSecret
+  }
+}
+
+function Import-CloudflareSettings {
+  $token = Read-ProtectedSecret -Path $CloudflareTokenFile
+  if ($token) {
+    $env:TUNNEL_TOKEN = $token
+  }
+  if (Test-Path -LiteralPath $CloudflareHostnameFile) {
+    $hostname = (Get-Content -LiteralPath $CloudflareHostnameFile -Raw).Trim()
+    if ($hostname -match "^[a-z0-9.-]+\.[a-z]{2,}$") {
+      $env:NOVOMEC_PUBLIC_HOSTNAME = $hostname
+    }
   }
 }
 
@@ -207,7 +226,7 @@ function Wait-ForLocalServer {
 function Get-PublicUrl {
   if (Test-Path -LiteralPath $PublicUrlFile) {
     $storedUrl = (Get-Content -LiteralPath $PublicUrlFile -Raw).Trim()
-    if ($storedUrl -match "^https://[a-z0-9-]+\.trycloudflare\.com$") {
+    if ($storedUrl -match "^https://[a-z0-9.-]+$") {
       return $storedUrl
     }
   }
@@ -388,6 +407,12 @@ function Start-WhatsAppBridge {
 }
 
 function Start-CloudflareTunnel {
+  $fixedHostname = $env:NOVOMEC_PUBLIC_HOSTNAME
+  $fixedUrl = if ($env:TUNNEL_TOKEN -and $fixedHostname) {
+    "https://$fixedHostname"
+  } else {
+    $null
+  }
   $managedTunnel = Get-ManagedProcess `
     -PidFile $TunnelPidFile `
     -ExpectedName "cloudflared"
@@ -401,7 +426,10 @@ function Start-CloudflareTunnel {
       }
     }
 
-    if ($existingUrl) {
+    $canReuseTunnel = $existingUrl -and (
+      -not $fixedUrl -or $existingUrl -eq $fixedUrl
+    )
+    if ($canReuseTunnel) {
       Save-PublicUrl -Url $existingUrl
       Write-Message "Cloudflare Tunnel: ja esta ligado."
       Write-Message "Acesso publico: $existingUrl"
@@ -429,14 +457,23 @@ function Start-CloudflareTunnel {
   Set-Content -LiteralPath $TunnelErrorLog -Value "" -Encoding utf8
   Remove-Item -LiteralPath $PublicUrlFile -Force -ErrorAction SilentlyContinue
 
-  $process = Start-Process `
-    -FilePath $cloudflared `
-    -ArgumentList @(
+  $arguments = if ($fixedUrl) {
+    @(
+      "tunnel",
+      "--no-autoupdate",
+      "run"
+    )
+  } else {
+    @(
       "tunnel",
       "--url",
       $LocalUrl,
       "--no-autoupdate"
-    ) `
+    )
+  }
+  $process = Start-Process `
+    -FilePath $cloudflared `
+    -ArgumentList $arguments `
     -WorkingDirectory $ProjectRoot `
     -WindowStyle Hidden `
     -RedirectStandardOutput $TunnelOutputLog `
@@ -444,16 +481,28 @@ function Start-CloudflareTunnel {
     -PassThru
   Set-Content -LiteralPath $TunnelPidFile -Value $process.Id -Encoding ascii
 
-  $deadline = (Get-Date).AddSeconds(90)
-  $url = $null
+  $deadline = (Get-Date).AddSeconds($(if ($fixedUrl) { 20 } else { 90 }))
+  $url = $fixedUrl
   while ((Get-Date) -lt $deadline) {
     $running = Get-Process -Id $process.Id -ErrorAction SilentlyContinue
     if (-not $running) {
+      $url = $null
       break
     }
 
-    $url = Get-PublicUrl
-    if ($url) {
+    if ($fixedUrl) {
+      $connected = Select-String `
+        -Path $TunnelErrorLog `
+        -Pattern "Registered tunnel connection" `
+        -Quiet `
+        -ErrorAction SilentlyContinue
+      if ($connected) {
+        break
+      }
+    } else {
+      $url = Get-PublicUrl
+    }
+    if (-not $fixedUrl -and $url) {
       break
     }
     Start-Sleep -Seconds 1
@@ -622,6 +671,7 @@ try {
   switch ($Action) {
     "Start" {
       Import-StripeSecrets
+      Import-CloudflareSettings
       Write-Message ""
       Write-Message "Ligando o Novomec..."
       Start-LocalServer
