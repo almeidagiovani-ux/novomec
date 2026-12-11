@@ -1,15 +1,43 @@
 @import "tailwindcss";
 
+/* Tokens em camadas (RENOVACAO_REV2 §4.1): primitivos → semânticos → componentes.
+   Os nomes --brand-* antigos continuam valendo para as telas que ainda os usam. */
+:root {
+  /* Primitivos */
+  --green-900: #0e3022; --green-800: #123b2a; --green-700: #10583b; --green-600: #176b4a; --green-500: #16794c;
+  --paper-50: #faf7f0; --white: #ffffff; --sage-50: #f2f5ef;
+  --graphite-900: #20241f; --graphite-600: #5c665e; --graphite-400: #7a8278;
+  --sand-200: #e4ded2; --amber-500: #d99a2b; --amber-300: #edbd68; --amber-800: #8a5109; --red-700: #b42318;
+  /* Semânticos */
+  --color-canvas: var(--paper-50);
+  --color-surface-default: var(--white);
+  --color-surface-subtle: var(--sage-50);
+  --color-text-primary: var(--graphite-900);
+  --color-text-secondary: var(--graphite-600);
+  --color-brand-ink: var(--green-800);
+  --color-action-primary: var(--green-600);
+  --color-action-primary-hover: var(--green-700);
+  --color-on-action: var(--white);
+  --color-action-focus: var(--green-600);
+  --color-accent-warm: var(--amber-500);
+  --color-accent-text: var(--amber-800);
+  --color-border-decorative: var(--sand-200);
+  --color-border-control: var(--graphite-400);
+  --color-status-danger: var(--red-700);
+  --color-status-success: var(--green-500);
+  --color-on-brand: var(--white);
+  --color-on-brand-muted: #d8e3da;
+  --color-accent-on-brand: var(--amber-300);
+  /* Componentes */
+  --radius-card: 16px; --radius-button: 12px; --radius-input: 8px; --radius-chip: 999px;
+  --shadow-raised: 0 12px 32px rgba(18, 59, 42, .14);
+  --motion-fast: 180ms;
+}
+
 :root { --site-header-height: 5.0625rem; --brand-bg: #faf7f0; --brand-surface: #fff; --brand-green: #123b2a; --brand-action: #176b4a; --brand-green-deep: #0e3022; --brand-amber: #d99a2b; --brand-graphite: #20241f; --brand-muted: #5c665e; --brand-border: #e4ded2; background: var(--brand-bg); color: var(--brand-graphite); font-family: var(--font-interface), Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; scroll-behavior: smooth; scroll-padding-top: var(--site-header-height); }
 html, body { overflow-x: clip; }
 .shell { width: min(70rem, calc(100% - 2rem)); margin-inline: auto; }
 .siteHeader { position: sticky; top: 0; z-index: 100; width: 100%; border-bottom: 1px solid #ded8ce; background: #faf7f0; box-shadow: 0 8px 24px rgba(32, 36, 31, .045); }
-.siteHeader:has(+ main > .landing) { margin-bottom: calc(-1 * var(--site-header-height)); border-bottom-color: rgba(255, 255, 255, .2); background: rgba(18, 59, 42, .88); box-shadow: 0 8px 24px rgba(10, 40, 27, .12); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
-.siteHeader:has(+ main > .landing) .top { background: transparent; }
-.siteHeader:has(+ main > .landing) .brand { color: #ffffff; }
-.siteHeader:has(+ main > .landing) .brandLocal { color: #edbd68; }
-.siteHeader:has(+ main > .landing) .loginLink { background: #d99a2b; color: #0e3022; }
-.siteHeader:has(+ main > .landing) .loginLink:hover { background: #edbd68; }
 .top { min-height: 5rem; display: grid; grid-template-columns: auto auto; justify-content: space-between; gap: 1rem; align-items: center; }
 .brand { display: inline-flex; align-items: center; gap: .62rem; color: #123b2a; font-size: 1.2rem; font-weight: 780; letter-spacing: -.055em; text-decoration: none; }
 .brandMark { position: relative; display: grid; width: 2.25rem; aspect-ratio: 1; flex: 0 0 auto; place-items: center; border-radius: .72rem .72rem .72rem .28rem; background: linear-gradient(145deg, #176b4a, #0e3022); color: #ffffff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
@@ -143,21 +171,17 @@ p { margin-block: 1rem; max-width: 42ch; }
 @media (max-width: 760px) { .function-category-grid { grid-template-columns: 1fr; } .address-fields-row-street { grid-template-columns: minmax(0, 1fr) minmax(7rem, 9rem); } .address-fields-row-street label:first-child, .address-fields-row-street label:last-child { grid-column: 1 / -1; } .address-fields-row-location { grid-template-columns: minmax(0, 1fr) minmax(5rem, 7rem); } .address-fields-row-location label:first-child { grid-column: 1 / -1; } }
 @media (max-width: 520px) { .profile-step-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } .profile-progress-copy { font-size: .8rem; } .profile-step-actions .action, .profile-back { padding-inline: .75rem; } .profile-tabs { gap: .2rem; padding: .3rem; } .profile-tab { min-height: 3.35rem; padding: .5rem .45rem; } .profile-tab span { font-size: .86rem; } .profile-tab small { font-size: .65rem; } .mode-choice-grid { grid-template-columns: 1fr; } .function-option-grid { grid-template-columns: 1fr; } .cep-row { grid-template-columns: 1fr; } .cep-lookup { width: 100%; } .address-fields-row-street, .address-fields-row-location { grid-template-columns: 1fr; } .address-fields-row-street label:first-child, .address-fields-row-street label:last-child, .address-fields-row-location label:first-child { grid-column: auto; } .profile-form-footer { align-items: stretch; flex-direction: column; } .profile-form-footer .action { justify-content: center; } }
 
-.loginLink:focus-visible { outline: 3px solid #176b4a; outline-offset: 4px; }
-@media (max-width: 1120px) {
-  .siteHeader:has(+ main > .landing) { margin-bottom: 0; border-bottom-color: #e4ded2; background: #faf7f0; box-shadow: 0 4px 16px rgba(32, 36, 31, .06); backdrop-filter: none; -webkit-backdrop-filter: none; }
-  .siteHeader:has(+ main > .landing) .top { background: #faf7f0; }
-  .siteHeader:has(+ main > .landing) .brand { color: #123b2a; }
-  .siteHeader:has(+ main > .landing) .brandLocal { color: #9a5b0d; }
-  .siteHeader:has(+ main > .landing) .loginLink { background: #123b2a; color: #ffffff; }
-  .siteHeader:has(+ main > .landing) .loginLink:hover { background: #0e3022; }
-}
+.headerActions { display: flex; align-items: center; gap: .5rem; }
+.headerNavLink { display: inline-flex; min-height: 2.75rem; align-items: center; padding-inline: .75rem; color: var(--color-brand-ink); font-weight: 650; text-underline-offset: .2em; }
+.headerNavLink:hover { text-decoration: underline; }
+.headerNavLink:focus-visible, .loginLink:focus-visible { outline: 3px solid #176b4a; outline-offset: 4px; }
 @media (max-width: 700px) {
   :root { --site-header-height: 4.5rem; }
-  .shell { width: min(70rem, calc(100% - 1.5rem)); }
+  .shell { width: min(70rem, calc(100% - 2rem)); }
   .top { min-height: 4rem; grid-template-columns: minmax(0, 1fr) auto; padding-block: .35rem; }
   .brand { max-width: 15rem; font-size: 1.05rem; }
-  .loginLink { min-height: 2.3rem; padding: .45rem .7rem; font-size: .87rem; }
+  .loginLink { min-height: 2.75rem; padding: .5rem .8rem; font-size: .9rem; }
+  .headerNavLink { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
