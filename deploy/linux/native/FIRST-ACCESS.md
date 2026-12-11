@@ -118,3 +118,13 @@ Espere 200 na home e no health, callback canônico na resposta de providers, 308
 1. Em 360 px e 1440 px, com perfis sintéticos numa instância isolada, percorra home, seleção de modo, onboarding, publicação pelo contratante, busca/detalhe/interesse pelo profissional, seleção e aceite explícito. Confira foco por Tab e Enter, ausência de overflow, os termos congelados nos dois lados e a ausência de endereço residencial e dados de contato.
 2. Em navegador compatível, instale o PWA, abra uma página privada de teste, desligue a rede e faça uma nova navegação. Deve aparecer a tela offline neutra. Confira no Cache Storage que só há manifesto, ícones e tela neutra. Religue a rede e confirme recuperação. Repita em celular e desktop.
 3. No domínio autorizado, teste Google real com conta de teste autorizada, cancelamento/retentativa, sessão após o retorno e sair. Teste por uma entrada alternativa permitida e confirme que a jornada começa no host canônico. Registre resultado sem compartilhar valores de cookies, códigos ou tokens. Maps e Push ficam desativados nesta rodada.
+
+## Pendência: atualização com Google ligado (11/12/2026)
+
+O `first-access.sh` exige `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET` e `AUTH_GOOGLE_ALLOWED_EMAILS` vazios em todos os comandos (`read_config`). Por isso ele não atualiza uma produção que já tem o login Google configurado.
+
+Na publicação do recorte A (release `recorte-a-20261211-1730`, SHA-256 `e6d31b44dbfda705e1ab32de2152e06f5e4cfd5da5e06492e23a9f739754918b`), com autorização do Giovani, o operador rodou uma cópia temporária do instalador na VPS sem só essa checagem. A cópia foi apagada depois. Todas as outras etapas seguiram o roteiro acima: verificação do SHA e do arquivo, `prepare` com `https://novomec.com.br`, `build`, parada do serviço, backup em `/var/backups/freelimeira-public.U6hZdx`, `migrate` (sem migração nova), `activate --schema-compatible` e `health`. O `app.env` não foi lido nem alterado.
+
+Rollback: `sudo bash first-access.sh rollback first-access-20261211-1931 --schema-compatible`. A mesma checagem do Google bloqueia esse comando, então hoje ele também precisa da cópia sem a checagem.
+
+**A fazer:** criar um modo `update` no instalador que aceite credenciais Google já configuradas (sem lê-las nem imprimi-las) e mantenha a exigência de Google vazio só no primeiro `prepare`.
