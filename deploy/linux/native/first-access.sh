@@ -94,14 +94,28 @@ check_google_config() {
     fail 'Unexpected Google client ID format.'
   [[ $secret =~ ^[A-Za-z0-9_-]{20,128}$ ]] ||
     fail 'Unexpected Google client secret format.'
-  local email_pattern='^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$' email
-  local -a list=()
-  IFS=, read -r -a list <<< "$emails"
-  (( ${#list[@]} >= 1 && ${#list[@]} <= 20 )) || fail 'Unexpected Google allowed emails list.'
-  for email in "${list[@]}"; do
+  # Mirror normalizeEmail/parseGoogleAllowedEmails in src/domain/google-allowlist.ts:
+  # every comma-separated entry (empty ones included) must be printable ASCII and,
+  # once trimmed and lowercased, a dot-atom local part at an LDH domain.
+  local LC_ALL=C
+  local local_pattern='^[a-z0-9_+%-]+(\.[a-z0-9_+%-]+)*$'
+  local label='[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?'
+  local domain_pattern="^(${label}\.)+${label}\$"
+  local rest=$emails email local_part domain count=0
+  while :; do
+    email=${rest%%,*}
+    (( ++count <= 10000 )) || fail 'Unexpected Google allowed emails list.'
+    [[ ! $email =~ [^[:print:]$'\t'] ]] || fail 'Unexpected Google allowed emails list.'
     email=${email#"${email%%[![:space:]]*}"}
     email=${email%"${email##*[![:space:]]}"}
-    [[ $email =~ $email_pattern ]] || fail 'Unexpected Google allowed emails list.'
+    email=${email,,}
+    [[ $email == *@* && $email != *@*@* ]] || fail 'Unexpected Google allowed emails list.'
+    local_part=${email%%@*}
+    domain=${email#*@}
+    (( ${#email} <= 254 && ${#local_part} <= 64 )) || fail 'Unexpected Google allowed emails list.'
+    [[ $local_part =~ $local_pattern && $domain =~ $domain_pattern ]] || fail 'Unexpected Google allowed emails list.'
+    [[ $rest == *,* ]] || break
+    rest=${rest#*,}
   done
   google_login=on
 }

@@ -70,6 +70,16 @@ class FirstAccessTests(unittest.TestCase):
             ("missing key", "https://novomec.com.br", None, 1, "fully empty or fully configured"),
             ("bad client", "https://novomec.com.br", ("not-a-client", secret, "a@example.com"), 1, "client ID format"),
             ("bad emails", "https://novomec.com.br", (client, secret, "a@example.com,nope"), 1, "allowed emails"),
+            ("more than 20 emails", "https://novomec.com.br", (client, secret, ",".join(f"user{i}@example.com" for i in range(25))), 0, "google_login=on"),
+            ("mixed case and plus tag", "https://novomec.com.br", (client, secret, "Ana.Silva+turnos@Example.COM"), 0, "google_login=on"),
+            ("double dot local part", "https://novomec.com.br", (client, secret, "a..b@example.com"), 1, "allowed emails"),
+            ("leading dot local part", "https://novomec.com.br", (client, secret, ".a@example.com"), 1, "allowed emails"),
+            ("hyphen domain label", "https://novomec.com.br", (client, secret, "a@-example.com"), 1, "allowed emails"),
+            ("single label domain", "https://novomec.com.br", (client, secret, "a@localhost"), 1, "allowed emails"),
+            ("trailing comma", "https://novomec.com.br", (client, secret, "a@example.com,"), 1, "allowed emails"),
+            ("empty entry", "https://novomec.com.br", (client, secret, "a@example.com,,b@example.com"), 1, "allowed emails"),
+            ("non ascii", "https://novomec.com.br", (client, secret, "jos\u00e9@example.com"), 1, "allowed emails"),
+            ("local part too long", "https://novomec.com.br", (client, secret, "a" * 65 + "@example.com"), 1, "allowed emails"),
         )
         harness = r"""
 source "$1"
@@ -84,7 +94,7 @@ printf 'google_login=%s\n' "$google_login"
                 if google is not None:
                     values.update(zip(("AUTH_GOOGLE_ID", "AUTH_GOOGLE_SECRET", "AUTH_GOOGLE_ALLOWED_EMAILS"), google))
                 env = Path(directory) / "app.env"
-                env.write_text("".join(f"{key}={value}\n" for key, value in values.items()), newline="\n")
+                env.write_text("".join(f"{key}={value}\n" for key, value in values.items()), encoding="utf-8", newline="\n")
                 result = self.shell(["-c", harness, "_", SCRIPT, env.as_posix()])
                 self.assertEqual(result.returncode, status, result.stdout + result.stderr)
                 self.assertIn(message, result.stdout + result.stderr)
