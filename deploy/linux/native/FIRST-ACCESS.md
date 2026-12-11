@@ -127,4 +127,4 @@ Na publicação do recorte A (release `recorte-a-20261211-1730`, SHA-256 `e6d31b
 
 Rollback: `sudo bash first-access.sh rollback first-access-20261211-1931 --schema-compatible`. A mesma checagem do Google bloqueia esse comando, então hoje ele também precisa da cópia sem a checagem.
 
-**A fazer:** criar um modo `update` no instalador que aceite credenciais Google já configuradas (sem lê-las nem imprimi-las) e mantenha a exigência de Google vazio só no primeiro `prepare`.
+**Resolvido no branch `renovacao/instalador-update`:** o instalador aceita dois estados do Google. "Desligado": os três valores vazios, como o `prepare` grava no primeiro acesso. "Ligado": os três preenchidos e `AUTH_URL` em HTTPS aprovado. Configuração parcial, origem em loopback com Google ligado, ID fora do formato do Google ou lista de e-mails inválida continuam bloqueando todos os comandos. Os valores só são comparados com padrões e nunca são impressos. Com isso, `prepare`, `build`, `migrate`, `activate`, `health` e `rollback` funcionam na produção atual sem cópia modificada. Testes: `python -m unittest tests/first_access_test.py`.

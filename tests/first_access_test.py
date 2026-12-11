@@ -52,6 +52,54 @@ class FirstAccessTests(unittest.TestCase):
             refused = self.shell([SCRIPT, "verify", archive.as_posix(), "../preview", "0" * 64])
             self.assertIn("Invalid release tag", refused.stderr)
 
+    def test_google_login_is_either_off_or_fully_configured(self):
+        # Synthetic values only: shaped like Google credentials, never real ones.
+        client = "123456789012-abcdefghijklmnop.apps.googleusercontent.com"
+        secret = "SYNTHETIC-test-value_0123456789"
+        base = {
+            "DATABASE_URL": "postgres://freelimeira_public:" + "a" * 64 + "@127.0.0.1:5432/freelimeira_public",
+            "AUTH_SECRET": "b" * 64,
+            "CONTACT_PHONE_ENCRYPTION_KEY": "c" * 43,
+        }
+        cases = (
+            ("off on loopback", "http://127.0.0.1:3182", ("", "", ""), 0, "google_login=off"),
+            ("off on https", "https://novomec.com.br", ("", "", ""), 0, "google_login=off"),
+            ("on on https", "https://novomec.com.br", (client, secret, "a@example.com, b@example.org"), 0, "google_login=on"),
+            ("on on loopback", "http://127.0.0.1:3182", (client, secret, "a@example.com"), 1, "approved HTTPS"),
+            ("partial", "https://novomec.com.br", (client, "", "a@example.com"), 1, "fully empty or fully configured"),
+            ("missing key", "https://novomec.com.br", None, 1, "fully empty or fully configured"),
+            ("bad client", "https://novomec.com.br", ("not-a-client", secret, "a@example.com"), 1, "client ID format"),
+            ("bad emails", "https://novomec.com.br", (client, secret, "a@example.com,nope"), 1, "allowed emails"),
+            ("more than 20 emails", "https://novomec.com.br", (client, secret, ",".join(f"user{i}@example.com" for i in range(25))), 0, "google_login=on"),
+            ("mixed case and plus tag", "https://novomec.com.br", (client, secret, "Ana.Silva+turnos@Example.COM"), 0, "google_login=on"),
+            ("double dot local part", "https://novomec.com.br", (client, secret, "a..b@example.com"), 1, "allowed emails"),
+            ("leading dot local part", "https://novomec.com.br", (client, secret, ".a@example.com"), 1, "allowed emails"),
+            ("hyphen domain label", "https://novomec.com.br", (client, secret, "a@-example.com"), 1, "allowed emails"),
+            ("single label domain", "https://novomec.com.br", (client, secret, "a@localhost"), 1, "allowed emails"),
+            ("trailing comma", "https://novomec.com.br", (client, secret, "a@example.com,"), 1, "allowed emails"),
+            ("empty entry", "https://novomec.com.br", (client, secret, "a@example.com,,b@example.com"), 1, "allowed emails"),
+            ("non ascii", "https://novomec.com.br", (client, secret, "jos\u00e9@example.com"), 1, "allowed emails"),
+            ("local part too long", "https://novomec.com.br", (client, secret, "a" * 65 + "@example.com"), 1, "allowed emails"),
+        )
+        harness = r"""
+source "$1"
+env_file=$2
+root_file() { :; }
+read_config
+printf 'google_login=%s\n' "$google_login"
+"""
+        for case, origin, google, status, message in cases:
+            with self.subTest(case=case), tempfile.TemporaryDirectory(prefix="novomec-first-access-test-") as directory:
+                values = dict(base, AUTH_URL=origin)
+                if google is not None:
+                    values.update(zip(("AUTH_GOOGLE_ID", "AUTH_GOOGLE_SECRET", "AUTH_GOOGLE_ALLOWED_EMAILS"), google))
+                env = Path(directory) / "app.env"
+                env.write_text("".join(f"{key}={value}\n" for key, value in values.items()), encoding="utf-8", newline="\n")
+                result = self.shell(["-c", harness, "_", SCRIPT, env.as_posix()])
+                self.assertEqual(result.returncode, status, result.stdout + result.stderr)
+                self.assertIn(message, result.stdout + result.stderr)
+                self.assertNotIn(secret, result.stdout + result.stderr)
+
     def test_start_guard_and_rollback_use_only_dedicated_service(self):
         cases = (
             ("first failure", "activate", "", False, False, "", 1,
