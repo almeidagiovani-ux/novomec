@@ -53,7 +53,7 @@ test("rodapé só aponta para destinos reais", () => {
 test("o cabeçalho mantém faixa sticky com marca e acesso", () => {
   assert.match(layout, /<header className="siteHeader">/);
   assert.match(layout, /className="brand"/);
-  assert.match(layout, /<HeaderAccessLink authenticated=\{Boolean\(session\?\.user\)\} \/>/);
+  assert.match(layout, /<HeaderAccessLink authenticated=\{Boolean\(session\?\.user\)\}[^>]*\/>/);
   assert.match(globalStyles, /\.siteHeader\s*\{[^}]*position:\s*sticky[^}]*top:\s*0[^}]*width:\s*100%/s);
 });
 
