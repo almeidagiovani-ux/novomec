@@ -33,7 +33,7 @@ function RevokeSession($Cookie) {
 if ((Status '/conta') -ne '307') { throw 'Visitor must be redirected.' }
 $landing = & curl.exe -sS "$Origin/"
 if ($LASTEXITCODE -ne 0 -or ($landing -join '') -notmatch 'com o combinado') { throw 'Landing page server output is missing its main message.' }
-if (($landing -join '') -notmatch 'freelancer-limeira-hero\.png' -or ($landing -join '') -match 'freelancer-limeira-(explore|regiao)\.png') { throw 'The initial landing response should include only the first hero image.' }
+if (($landing -join '') -notmatch 'hero-cozinha\.jpg' -or ($landing -join '') -match 'freelancer-limeira-(explore|regiao)\.png') { throw 'The initial landing response should include only the first hero image.' }
 $demo = & curl.exe -sS -i -H "Origin: $Origin" -d 'profile=demo-trabalhador' "$Origin/api/demo"
 if ($LASTEXITCODE -ne 0) { throw 'Demo request failed.' }
 $header = @($demo | Where-Object { $_ -match '^set-cookie: authjs.session-token=' })

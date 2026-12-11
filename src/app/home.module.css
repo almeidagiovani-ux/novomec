@@ -119,7 +119,7 @@
   background: var(--color-surface-subtle);
 }
 
-.heroImage { object-fit: cover; object-position: 22% center; }
+.heroImage { object-fit: cover; object-position: 78% center; }
 
 .exampleCard {
   position: absolute;
@@ -336,7 +336,7 @@
 @media (max-width: 900px) {
   .hero, .split { grid-template-columns: 1fr; }
   .heroMedia { aspect-ratio: 16 / 11; }
-  .heroImage { object-position: center 30%; }
+  .heroImage { object-position: 60% center; }
   .heroFigure { padding-bottom: 0; }
   .exampleCard { position: relative; right: auto; left: auto; margin: -3rem .75rem 0; }
   .steps { grid-template-columns: 1fr; gap: 1.25rem; }
