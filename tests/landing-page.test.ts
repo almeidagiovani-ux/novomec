@@ -37,8 +37,11 @@ test("a ordem das seções segue o plano aprovado", () => {
 });
 
 test("o exemplo é marcado como ilustrativo e não promete recursos inexistentes", () => {
-  assert.match(page, /Exemplo ilustrativo/);
-  assert.match(page, /não é uma vaga aberta/);
+  const carousel = read("../src/app/_components/hero-carousel.tsx");
+  assert.match(page, /<HeroCarousel slides=\{heroSlides\} \/>/);
+  assert.match(carousel, /Exemplo ilustrativo/);
+  assert.match(carousel, /não é uma vaga aberta/);
+  assert.doesNotMatch(carousel, /href=/, "exemplo ilustrativo nunca vira link de vaga");
   assert.match(page, /ainda não há pagamentos, avaliações nem histórico de comparecimento/);
   assert.match(page, /A plataforma não processa pagamentos nesta versão/);
   assert.doesNotMatch(page, /nota média|milhares de|garantimos pagamento|risco zero|empresa verificada/i);
