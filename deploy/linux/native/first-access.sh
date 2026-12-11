@@ -75,6 +75,37 @@ root_file() {
   [[ -f $1 && ! -L $1 && $(stat -c '%u:%g:%a' -- "$1") == "0:0:$2" ]]
 }
 
+# Google login has two accepted states. "Off": the three values are present and empty,
+# as written by prepare for a private first access. "On": an operator already
+# configured all three for an approved HTTPS origin, so updates and rollbacks keep
+# working. Partial or malformed values still stop every command. Values are only
+# matched against patterns; they are never printed.
+check_google_config() {
+  local id=$1 secret=$2 emails=$3 origin=$4
+  if [[ $id == '' && $secret == '' && $emails == '' ]]; then
+    google_login=off
+    return 0
+  fi
+  [[ $id != missing && $secret != missing && $emails != missing && -n $id && -n $secret && -n $emails ]] ||
+    fail 'Google login must be either fully empty or fully configured (ID, secret and allowed emails).'
+  [[ $origin == https://* ]] ||
+    fail 'Google login is configured only for an approved HTTPS AUTH_URL.'
+  [[ $id =~ ^[0-9]+-[a-z0-9]+\.apps\.googleusercontent\.com$ ]] ||
+    fail 'Unexpected Google client ID format.'
+  [[ $secret =~ ^[A-Za-z0-9_-]{20,128}$ ]] ||
+    fail 'Unexpected Google client secret format.'
+  local email_pattern='^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$' email
+  local -a list=()
+  IFS=, read -r -a list <<< "$emails"
+  (( ${#list[@]} >= 1 && ${#list[@]} <= 20 )) || fail 'Unexpected Google allowed emails list.'
+  for email in "${list[@]}"; do
+    email=${email#"${email%%[![:space:]]*}"}
+    email=${email%"${email##*[![:space:]]}"}
+    [[ $email =~ $email_pattern ]] || fail 'Unexpected Google allowed emails list.'
+  done
+  google_login=on
+}
+
 read_config() {
   root_file "$env_file" 600 || fail 'Expected app.env owned by root with mode 0600.'
   local line key value
@@ -93,11 +124,10 @@ read_config() {
     esac
     config_values[$key]=$value
   done < "$env_file"
-  [[ ${config_values[AUTH_GOOGLE_ID]-missing} == '' && ${config_values[AUTH_GOOGLE_SECRET]-missing} == '' &&
-     ${config_values[AUTH_GOOGLE_ALLOWED_EMAILS]-} == '' ]] ||
-    fail 'Google credentials and allowed emails must be empty for private first access.'
   configured_origin=${config_values[AUTH_URL]-}
   valid_origin "$configured_origin" || fail 'Invalid first-access AUTH_URL.'
+  check_google_config "${config_values[AUTH_GOOGLE_ID]-missing}" "${config_values[AUTH_GOOGLE_SECRET]-missing}" \
+    "${config_values[AUTH_GOOGLE_ALLOWED_EMAILS]-missing}" "$configured_origin"
   [[ ${config_values[AUTH_SECRET]-} =~ ^[a-fA-F0-9]{64}$ &&
      ${config_values[CONTACT_PHONE_ENCRYPTION_KEY]-} =~ ^[a-zA-Z0-9_-]{43}$ ]] ||
     fail 'Invalid first-access secrets.'

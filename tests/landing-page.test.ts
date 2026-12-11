@@ -73,7 +73,7 @@ test("teclado, foco visível, toque e movimento reduzido têm estilos explícito
   assert.match(globalStyles, /:focus-visible\s*\{[^}]*outline:/s);
   assert.match(styles, /\.primaryCta:focus-visible/);
   assert.match(styles, /\.faqItem summary:focus-visible/);
-  assert.match(styles, /\.primaryCta,\n\.secondaryCta \{[^}]*min-height:\s*3rem/s);
+  assert.match(styles, /\.primaryCta,\r?\n\.secondaryCta \{[^}]*min-height:\s*3rem/s);
   assert.match(styles, /@media\s*\(max-width:\s*900px\)/);
   assert.match(styles, /@media\s*\(prefers-reduced-motion:\s*reduce\)/);
   assert.match(globalStyles, /prefers-reduced-motion:\s*reduce[\s\S]*?scroll-behavior:\s*auto/s);
