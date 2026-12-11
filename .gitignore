@@ -1,0 +1,22 @@
+node_modules/
+.next/
+.next-qa/
+.next-release/
+next-env.d.ts
+*.tsbuildinfo
+.env*
+!.env.example
+*.log
+client_secret_*.json
+
+# Artefatos locais de ferramentas e QA
+.playwright-mcp/
+.superpowers/
+.next-*/
+test-results/
+playwright-report/
+coverage/
+.DS_Store
+Thumbs.db
+*.pem
+*.key

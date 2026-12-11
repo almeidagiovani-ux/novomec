@@ -1,0 +1,71 @@
+# Use in the http context, on the same host as the dedicated cloudflared connector.
+# Keep the direct TLS vhost and the private SSH preview separate.
+map $http_cf_connecting_ip $freelimeira_tunnel_ip_present {
+    default 0;
+    ~^[0-9.]+$ 1;
+    ~^[0-9A-Fa-f.]*:[0-9A-Fa-f.]*:[0-9A-Fa-f:.]*$ 1;
+}
+map $http_x_forwarded_proto $freelimeira_tunnel_visitor_scheme {
+    default invalid;
+    ~^https$ https;
+    ~^http$ http;
+}
+map $uri $freelimeira_tunnel_auth_key {
+    default "";
+    ~^/entrar/?$ $binary_remote_addr;
+    ~^/api/auth(?:/|$) $binary_remote_addr;
+}
+limit_req_zone $freelimeira_tunnel_auth_key zone=freelimeira_tunnel_auth:1m rate=30r/m;
+log_format freelimeira_tunnel '$request_method $uri $status';
+
+server {
+    listen 127.0.0.1:3183 default_server;
+    server_name _;
+    add_header X-Robots-Tag "noindex, nofollow, noarchive, nosnippet" always;
+    return 421;
+}
+
+server {
+    listen 127.0.0.1:3183;
+    server_name novomec.com.br www.novomec.com.br;
+    set_real_ip_from 127.0.0.1;
+    real_ip_header CF-Connecting-IP;
+    real_ip_recursive off;
+
+    access_log /var/log/nginx/freelimeira-tunnel-access.log freelimeira_tunnel;
+    add_header X-Robots-Tag "noindex, nofollow, noarchive, nosnippet" always;
+    add_header Referrer-Policy "no-referrer" always;
+    if ($freelimeira_tunnel_visitor_scheme = invalid) { return 421; }
+    if ($freelimeira_tunnel_ip_present = 0) { return 421; }
+    if ($remote_addr = 127.0.0.1) { return 421; }
+
+    proxy_set_header Host novomec.com.br;
+    proxy_set_header X-Forwarded-Host novomec.com.br;
+    proxy_set_header X-Forwarded-Proto https;
+    proxy_set_header X-Forwarded-Port 443;
+    proxy_set_header X-Forwarded-For $remote_addr;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header Forwarded "";
+    proxy_set_header CF-Connecting-IP "";
+    proxy_set_header CF-Connecting-IPv6 "";
+    proxy_set_header True-Client-IP "";
+    proxy_cache off;
+
+    location ~ ^/(?:dev|api/demo)(?:/|$) { return 404; }
+    location ~ ^/api/auth(?:/|$) {
+        access_log off;
+        error_log /var/log/nginx/freelimeira-tunnel-auth-error.log crit;
+        if ($host != novomec.com.br) { return 421; }
+        if ($freelimeira_tunnel_visitor_scheme != https) { return 421; }
+        limit_req zone=freelimeira_tunnel_auth burst=12 nodelay;
+        limit_req_status 429;
+        proxy_pass http://127.0.0.1:3182;
+    }
+    location / {
+        if ($host != novomec.com.br) { return 308 https://novomec.com.br$request_uri; }
+        if ($freelimeira_tunnel_visitor_scheme != https) { return 308 https://novomec.com.br$request_uri; }
+        limit_req zone=freelimeira_tunnel_auth burst=12 nodelay;
+        limit_req_status 429;
+        proxy_pass http://127.0.0.1:3182;
+    }
+}

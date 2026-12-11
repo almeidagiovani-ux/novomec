@@ -1,0 +1,6 @@
+ALTER TABLE "availability_exceptions" DROP CONSTRAINT "availability_exceptions_interval_check";--> statement-breakpoint
+ALTER TABLE "availability_windows" DROP CONSTRAINT "availability_windows_interval_check";--> statement-breakpoint
+ALTER TABLE "availability_exceptions" ADD COLUMN "ends_next_day" boolean DEFAULT false NOT NULL;--> statement-breakpoint
+ALTER TABLE "availability_windows" ADD COLUMN "ends_next_day" boolean DEFAULT false NOT NULL;--> statement-breakpoint
+ALTER TABLE "availability_exceptions" ADD CONSTRAINT "availability_exceptions_interval_check" CHECK ("availability_exceptions"."starts_at" is null or ("availability_exceptions"."ends_at" is not null and (("availability_exceptions"."ends_next_day" and "availability_exceptions"."starts_at" > "availability_exceptions"."ends_at") or (not "availability_exceptions"."ends_next_day" and "availability_exceptions"."starts_at" < "availability_exceptions"."ends_at"))));--> statement-breakpoint
+ALTER TABLE "availability_windows" ADD CONSTRAINT "availability_windows_interval_check" CHECK (("availability_windows"."ends_next_day" and "availability_windows"."starts_at" > "availability_windows"."ends_at") or (not "availability_windows"."ends_next_day" and "availability_windows"."starts_at" < "availability_windows"."ends_at"));

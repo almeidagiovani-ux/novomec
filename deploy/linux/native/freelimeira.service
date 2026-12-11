@@ -1,0 +1,29 @@
+[Unit]
+Description=Freela Limeira private preview
+After=network.target postgresql.service
+
+[Service]
+Type=simple
+User=freelimeira
+Group=freelimeira
+WorkingDirectory=/opt/freelimeira-native/current/.next-release/standalone
+EnvironmentFile=/etc/freelimeira-native/app.env
+Environment=NODE_ENV=production HOSTNAME=127.0.0.1 PORT=3181
+Environment=DEMO_MODE=false PHONE_CONSENT_TEST_MODE=false PUBLIC_SITE_URL=
+Environment=NEXT_PUBLIC_GOOGLE_MAPS_API_KEY= NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID=
+Environment=WEB_PUSH_ENABLED=false WEB_PUSH_PUBLIC_KEY= WEB_PUSH_PRIVATE_KEY= WEB_PUSH_SUBJECT= WEB_PUSH_SUBSCRIPTION_ENCRYPTION_KEY=
+Environment=PHOTO_STORAGE_DIR=/var/lib/freelimeira-native/photos
+UnsetEnvironment=AUTH_GOOGLE_ID AUTH_GOOGLE_SECRET AUTH_GOOGLE_ISSUER AUTH_REDIRECT_PROXY_URL NEXTAUTH_URL
+UnsetEnvironment=DEMO_MODE PHONE_CONSENT_TEST_MODE PUBLIC_SITE_URL NEXT_PUBLIC_GOOGLE_MAPS_API_KEY NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID
+UnsetEnvironment=WEB_PUSH_ENABLED WEB_PUSH_PUBLIC_KEY WEB_PUSH_PRIVATE_KEY WEB_PUSH_SUBJECT WEB_PUSH_SUBSCRIPTION_ENCRYPTION_KEY
+ExecStart=/usr/bin/node server.js
+Restart=on-failure
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/freelimeira-native/photos /var/cache/freelimeira-native
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

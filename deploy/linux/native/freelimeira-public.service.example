@@ -1,0 +1,25 @@
+[Unit]
+Description=Freela Limeira public application
+After=network.target postgresql.service
+
+[Service]
+Type=simple
+User=freelimeira-public
+Group=freelimeira-public
+WorkingDirectory=/opt/freelimeira-public/current/.next-release/standalone
+EnvironmentFile=/etc/freelimeira-public/app.env
+Environment=NODE_ENV=production HOSTNAME=127.0.0.1 PORT=3182
+Environment=PHOTO_STORAGE_DIR=/var/lib/freelimeira-public/photos
+UnsetEnvironment=DEMO_MODE PHONE_CONSENT_TEST_MODE PUBLIC_SITE_URL AUTH_REDIRECT_PROXY_URL NEXTAUTH_URL AUTH_GOOGLE_ISSUER
+UnsetEnvironment=NEXT_PUBLIC_GOOGLE_MAPS_API_KEY NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID WEB_PUSH_ENABLED WEB_PUSH_PUBLIC_KEY WEB_PUSH_PRIVATE_KEY WEB_PUSH_SUBJECT WEB_PUSH_SUBSCRIPTION_ENCRYPTION_KEY
+ExecStart=/usr/bin/node server.js
+Restart=on-failure
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/freelimeira-public/photos /var/cache/freelimeira-public
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

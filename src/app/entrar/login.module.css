@@ -1,0 +1,283 @@
+.loginPage {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: calc(100svh - 5rem);
+  place-items: center;
+  padding-block: clamp(1rem, 4vh, 2.5rem) clamp(2rem, 6vh, 3.5rem);
+}
+
+.loginPage::before {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  background-image: url("/food-doodle-pattern.svg");
+  background-repeat: repeat;
+  background-size: 480px 480px;
+  content: "";
+  opacity: .24;
+  pointer-events: none;
+  animation: foodDoodleDrift 54s ease-in-out infinite alternate;
+}
+
+.authCard {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 32rem);
+  border: 1px solid #deddd3;
+  border-radius: 1.25rem;
+  padding: clamp(1.25rem, 4vw, 2rem);
+  background: linear-gradient(180deg, #fffdf9 0%, #ffffff 100%);
+  box-shadow: 0 20px 56px rgba(31, 48, 39, .09);
+  animation: cardEnter 360ms cubic-bezier(.2, .75, .2, 1) both;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+}
+
+.cardIcon {
+  display: grid;
+  width: 2.35rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid #ead8ce;
+  border-radius: .75rem .75rem .75rem .28rem;
+  background: #f8eee7;
+  color: #123b2a;
+}
+
+.cardKicker {
+  color: #71645f;
+  font-size: .76rem;
+  font-weight: 760;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+
+.authCard h1 {
+  margin: 1.15rem 0 .45rem;
+  color: #20241f;
+  font-size: clamp(1.75rem, 4vw, 2.15rem);
+  font-weight: 740;
+  letter-spacing: -.05em;
+  line-height: 1.1;
+}
+
+.cardIntro {
+  margin: 0 0 1.25rem;
+  color: #5f6862;
+  font-size: .92rem;
+  line-height: 1.55;
+}
+
+.loginDivider {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  margin: 1.15rem 0 .95rem;
+  color: #73655f;
+  font-size: .7rem;
+  font-weight: 720;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.loginDivider::before,
+.loginDivider::after {
+  height: 1px;
+  flex: 1;
+  background: #e5e3da;
+  content: "";
+}
+
+.authError {
+  max-width: none;
+  border-left: 3px solid #176b4a;
+  margin: 0 0 1rem;
+  padding: .7rem .85rem;
+  background: #fff0ec;
+  color: #123b2a;
+  font-size: .85rem;
+  line-height: 1.5;
+}
+
+.signInForm { display: grid; gap: .8rem; }
+
+.modeFieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.modeLegend {
+  margin-bottom: .6rem;
+  color: #493832;
+  font-size: .84rem;
+  font-weight: 700;
+}
+
+.modeChoices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .5rem;
+}
+
+.modeChoice {
+  display: grid;
+  min-width: 0;
+  min-height: 3.15rem;
+  grid-template-columns: minmax(0, 1fr) 1rem;
+  align-items: center;
+  gap: .4rem;
+  border: 1px solid #deddd3;
+  border-radius: .68rem;
+  padding: .55rem .65rem;
+  background: #fff;
+  color: #382d28;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.modeChoice:hover { border-color: #d7b8a5; }
+
+.modeChoiceSelected {
+  border-color: #176b4a;
+  background: #f8eee7;
+  box-shadow: inset 0 0 0 1px rgba(95, 43, 35, .08);
+}
+
+.modeChoice:focus-within {
+  outline: 3px solid #d99a2b;
+  outline-offset: 3px;
+}
+
+.modeChoiceText {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: .42rem;
+  font-size: .77rem;
+  line-height: 1.2;
+}
+
+.modeChoiceText > :first-child { flex: 0 0 auto; color: #875d14; }
+.modeChoiceText strong { font-weight: 700; }
+
+.modeRadio {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  accent-color: #123b2a;
+}
+
+.modeHelp {
+  margin: .5rem 0 0;
+  color: #707a73;
+  font-size: .73rem;
+  line-height: 1.4;
+}
+
+.googleButton {
+  display: grid;
+  width: 100%;
+  min-height: 3.35rem;
+  grid-template-columns: 2rem minmax(0, 1fr) 1rem;
+  align-items: center;
+  gap: .72rem;
+  border: 1px solid #123b2a;
+  border-radius: .72rem;
+  padding: .48rem .85rem;
+  background: #123b2a;
+  color: #ffffff;
+  cursor: pointer;
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 720;
+  text-align: left;
+  transition: background-color 180ms ease, box-shadow 180ms ease, transform 180ms ease, opacity 180ms ease;
+}
+
+.googleButton:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: #0e3022;
+  box-shadow: 0 8px 20px rgba(95, 43, 35, .18);
+}
+
+.googleButton:focus-visible,
+.demoButton:focus-visible,
+.homeLink:focus-visible {
+  outline: 3px solid #d99a2b;
+  outline-offset: 3px;
+}
+
+.googleButton:disabled {
+  opacity: .53;
+  cursor: not-allowed;
+}
+
+.googleIcon {
+  display: grid;
+  width: 2rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: .45rem;
+  background: #fff;
+}
+
+.googleMark { display: block; width: 1.2rem; height: 1.2rem; }
+.buttonArrow { justify-self: end; color: #f1cb87; font-size: 1.15rem; transition: transform 180ms ease; }
+.googleButton:hover:not(:disabled) .buttonArrow { transform: translateX(3px); }
+
+.googleUnavailable {
+  border-left: 3px solid #d99a2b;
+  margin: 0;
+  padding: .7rem .8rem;
+  background: #f8f3e8;
+  color: #5d5548;
+  font-size: .8rem;
+  line-height: 1.45;
+}
+
+.homeLink {
+  display: inline-flex;
+  margin-top: 1.2rem;
+  color: #66534d;
+  font-size: .78rem;
+  font-weight: 620;
+  text-decoration-color: #d5b9a8;
+  text-underline-offset: .2em;
+  transition: color 160ms ease;
+}
+
+.homeLink:hover { color: #123b2a; }
+
+@keyframes cardEnter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes foodDoodleDrift {
+  from { background-position: 0 0; }
+  to { background-position: 22px 16px; }
+}
+
+@media (max-width: 440px) {
+  .loginPage { min-height: calc(100svh - 7rem); padding-block: .85rem 1.5rem; }
+  .authCard { border-radius: 1rem; padding: 1.1rem; }
+  .modeChoice { gap: .25rem; padding-inline: .5rem; }
+  .modeChoiceText { gap: .28rem; font-size: .7rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loginPage::before { animation: none; background-position: 0 0; }
+  .authCard { animation: none; }
+  .googleButton,
+  .buttonArrow,
+  .homeLink { transition: none; }
+  .googleButton:hover:not(:disabled),
+  .googleButton:hover:not(:disabled) .buttonArrow { transform: none; }
+}

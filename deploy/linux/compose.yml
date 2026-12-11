@@ -1,0 +1,103 @@
+services:
+  db:
+    image: freelimeira/postgres:${RELEASE_TAG:?set RELEASE_TAG}
+    build:
+      context: ../..
+      dockerfile: deploy/linux/postgres/Dockerfile
+      args:
+        POSTGRES_BASE_IMAGE: ${POSTGRES_BASE_IMAGE:-postgres:17.12-bookworm}
+    restart: unless-stopped
+    env_file:
+      - ${FREELIMEIRA_DB_ENV_FILE:-/etc/freelimeira/db.env}
+    volumes:
+      - ${FREELIMEIRA_DATA_DIR:-/var/lib/freelimeira}/postgres:/var/lib/postgresql/data
+    networks:
+      - database
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    security_opt:
+      - no-new-privileges:true
+
+  migrate:
+    image: freelimeira/migrator:${RELEASE_TAG:?set RELEASE_TAG}
+    build:
+      context: ../..
+      dockerfile: Dockerfile
+      target: migrator
+      args:
+        NODE_BASE_IMAGE: ${NODE_BASE_IMAGE:-node:24.20.0-bookworm-slim}
+    env_file:
+      - ${FREELIMEIRA_APP_ENV_FILE:-/etc/freelimeira/app.env}
+    environment:
+      NODE_ENV: production
+      DEMO_MODE: "false"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - database
+    restart: "no"
+    security_opt:
+      - no-new-privileges:true
+
+  app:
+    image: freelimeira/app:${RELEASE_TAG:?set RELEASE_TAG}
+    build:
+      context: ../..
+      dockerfile: Dockerfile
+      target: runtime
+      args:
+        NODE_BASE_IMAGE: ${NODE_BASE_IMAGE:-node:24.20.0-bookworm-slim}
+    restart: unless-stopped
+    user: "10001:10001"
+    env_file:
+      - ${FREELIMEIRA_APP_ENV_FILE:-/etc/freelimeira/app.env}
+    environment:
+      NODE_ENV: production
+      HOSTNAME: 0.0.0.0
+      PORT: "3000"
+      PHOTO_STORAGE_DIR: /var/lib/freelimeira/photos
+      DEMO_MODE: "false"
+      PUBLIC_SITE_URL: ""
+      NEXT_PUBLIC_GOOGLE_MAPS_API_KEY: ""
+      NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID: ""
+      WEB_PUSH_ENABLED: "false"
+      WEB_PUSH_PUBLIC_KEY: ""
+      WEB_PUSH_PRIVATE_KEY: ""
+      WEB_PUSH_SUBJECT: ""
+      WEB_PUSH_SUBSCRIPTION_ENCRYPTION_KEY: ""
+    volumes:
+      - ${FREELIMEIRA_DATA_DIR:-/var/lib/freelimeira}/photos:/var/lib/freelimeira/photos
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - database
+      - egress
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/api/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+networks:
+  database:
+    internal: true
+  egress:
+    driver: bridge
+

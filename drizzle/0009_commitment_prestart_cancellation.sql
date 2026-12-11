@@ -1,0 +1,7 @@
+ALTER TABLE "commitment_events" DROP CONSTRAINT "commitment_events_type_check";--> statement-breakpoint
+ALTER TABLE "commitments" DROP CONSTRAINT "commitments_status_check";--> statement-breakpoint
+ALTER TABLE "commitments" DROP CONSTRAINT "commitments_confirmation_check";--> statement-breakpoint
+CREATE UNIQUE INDEX "commitment_events_cancel_once_idx" ON "commitment_events" USING btree ("commitment_id") WHERE "commitment_events"."type" in ('cancelado_pelo_contratante', 'cancelado_pelo_profissional');--> statement-breakpoint
+ALTER TABLE "commitment_events" ADD CONSTRAINT "commitment_events_type_check" CHECK ("commitment_events"."type" in ('selecionado_pelo_contratante', 'aceito_pelo_profissional', 'cancelado_pelo_contratante', 'cancelado_pelo_profissional'));--> statement-breakpoint
+ALTER TABLE "commitments" ADD CONSTRAINT "commitments_status_check" CHECK ("commitments"."status" in ('aguardando_aceite', 'confirmado', 'cancelado_antes_inicio'));--> statement-breakpoint
+ALTER TABLE "commitments" ADD CONSTRAINT "commitments_confirmation_check" CHECK (("commitments"."status" = 'aguardando_aceite' and "commitments"."confirmed_at" is null) or ("commitments"."status" = 'confirmado' and "commitments"."confirmed_at" is not null) or "commitments"."status" = 'cancelado_antes_inicio');

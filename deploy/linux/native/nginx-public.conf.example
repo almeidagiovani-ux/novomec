@@ -1,0 +1,59 @@
+# Include in the http context after reviewing existing virtual hosts.
+map $uri $freelimeira_auth_limit {
+    default "";
+    ~^/entrar/?$ $binary_remote_addr;
+    ~^/api/auth(?:/|$) $binary_remote_addr;
+}
+limit_req_zone $freelimeira_auth_limit zone=freelimeira_auth:1m rate=30r/m;
+log_format freelimeira_public '$remote_addr $request_method $uri $status';
+
+server {
+    listen 80;
+    server_name novomec.com.br www.novomec.com.br;
+    access_log /var/log/nginx/freelimeira-access.log freelimeira_public;
+    location ~ ^/api/auth(?:/|$) { return 421; }
+    location / { return 308 https://novomec.com.br$request_uri; }
+}
+
+server {
+    listen 443 ssl;
+    server_name www.novomec.com.br;
+    ssl_certificate /APPROVED_CERT_PATH/fullchain.pem;
+    ssl_certificate_key /APPROVED_CERT_PATH/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    access_log /var/log/nginx/freelimeira-access.log freelimeira_public;
+    location ~ ^/api/auth(?:/|$) { return 421; }
+    location / { return 308 https://novomec.com.br$request_uri; }
+}
+
+server {
+    listen 443 ssl;
+    server_name novomec.com.br;
+    ssl_certificate /APPROVED_CERT_PATH/fullchain.pem;
+    ssl_certificate_key /APPROVED_CERT_PATH/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    access_log /var/log/nginx/freelimeira-access.log freelimeira_public;
+
+    if ($host != novomec.com.br) { return 421; }
+    add_header X-Robots-Tag "noindex, nofollow, noarchive, nosnippet" always;
+    add_header Referrer-Policy "no-referrer" always;
+    limit_req zone=freelimeira_auth burst=12 nodelay;
+    limit_req_status 429;
+
+    proxy_set_header Host novomec.com.br;
+    proxy_set_header X-Forwarded-Host novomec.com.br;
+    proxy_set_header X-Forwarded-Proto https;
+    proxy_set_header X-Forwarded-Port 443;
+    proxy_set_header X-Forwarded-For $remote_addr;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header Forwarded "";
+    proxy_cache off;
+
+    location ~ ^/(?:dev|api/demo)(?:/|$) { return 404; }
+    location ~ ^/api/auth(?:/|$) {
+        access_log off;
+        error_log /var/log/nginx/freelimeira-auth-error.log crit;
+        proxy_pass http://127.0.0.1:3182;
+    }
+    location / { proxy_pass http://127.0.0.1:3182; }
+}

@@ -1,0 +1,20 @@
+[Unit]
+Description=Dedicated Cloudflare Tunnel connector for Novomec
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=cloudflared-novomec
+Group=cloudflared-novomec
+ExecStart=/usr/bin/cloudflared tunnel --no-autoupdate run --token-file /etc/cloudflared-novomec/token
+Restart=on-failure
+RestartSec=5s
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

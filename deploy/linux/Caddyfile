@@ -1,0 +1,5 @@
+{$PREVIEW_HOST} {
+	encode zstd gzip
+	header X-Robots-Tag "noindex, nofollow, noarchive, nosnippet"
+	reverse_proxy 127.0.0.1:3000
+}

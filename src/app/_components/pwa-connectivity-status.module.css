@@ -1,0 +1,19 @@
+.notice {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  margin: 0;
+  border-bottom: 1px solid #e4c78d;
+  padding: .7rem max(1rem, calc((100vw - 76rem) / 2));
+  background: #fff6df;
+  color: #392b1c;
+  font-size: .9rem;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.notice strong { color: #123b2a; }
+
+@media (max-width: 520px) {
+  .notice { padding: .7rem 1rem; text-align: left; }
+}

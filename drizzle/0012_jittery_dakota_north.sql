@@ -1,0 +1,1 @@
+CREATE INDEX "participant_blocks_source_conversation_idx" ON "participant_blocks" USING btree ("source_conversation_id");
