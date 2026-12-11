@@ -128,7 +128,7 @@ assert.equal((await cachedIcon.text()).startsWith("synthetic asset /icons/pwa-19
 for (const request of [
   { method: "GET", mode: "cors", url: `${origin}/api/conta` },
   { method: "GET", mode: "cors", url: `${origin}/conversas?_rsc=private` },
-  { method: "GET", mode: "cors", url: `${origin}/freelancer-limeira-hero.png` },
+  { method: "GET", mode: "cors", url: `${origin}/hero-cozinha.jpg` },
   { method: "POST", mode: "cors", url: `${origin}/api/auth/session` },
 ]) {
   assert.equal(await fetchThroughWorker(request), undefined, `${new URL(request.url).pathname} is not handled or cached`);

@@ -77,7 +77,7 @@ export default function Home() {
           <div className={styles.heroMedia}>
             <Image
               className={styles.heroImage}
-              src="/freelancer-limeira-hero.png"
+              src="/hero-cozinha.jpg"
               alt=""
               fill
               sizes="(max-width: 900px) 100vw, 46vw"
