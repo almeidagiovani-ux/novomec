@@ -1,4 +1,5 @@
-type IconName = "work" | "publish" | "worker" | "hirer" | "pin" | "clock" | "money" | "calendar" | "arrow";
+export type IconName = "work" | "publish" | "worker" | "hirer" | "pin" | "clock" | "money" | "calendar" | "arrow"
+  | "home" | "search" | "heart" | "list" | "chat" | "bell";
 
 export function Icon({
   name,
@@ -55,6 +56,15 @@ export function Icon({
         <path d="M8 3v4m8-4v4M4 9h16m-12 4h2m3 0h2m-7 4h2" />
       </>}
       {name === "arrow" && <path d="M4 12h15m-6-6 6 6-6 6" />}
+      {name === "home" && <path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1Z" />}
+      {name === "search" && <>
+        <circle cx="11" cy="11" r="6.5" />
+        <path d="m16 16 4.5 4.5" />
+      </>}
+      {name === "heart" && <path d="M12 20s-7.5-4.6-7.5-10A4.25 4.25 0 0 1 12 7.4 4.25 4.25 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z" />}
+      {name === "list" && <path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01" />}
+      {name === "chat" && <path d="M20 12a7.5 7.5 0 0 1-11 6.6L4 20l1.4-4.6A7.5 7.5 0 1 1 20 12Z" />}
+      {name === "bell" && <path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15Zm4 4h4" />}
     </svg>
   );
 }

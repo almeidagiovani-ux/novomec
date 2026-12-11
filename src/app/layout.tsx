@@ -6,6 +6,9 @@ import { Icon } from "./_components/icons";
 import { HeaderAccessLink } from "./_components/header-access-link";
 import { PwaConnectivityStatus } from "./_components/pwa-connectivity-status";
 import { PwaRegistration } from "./_components/pwa-registration";
+import { AppNav } from "./_components/app-nav";
+import { readAccountMode } from "@/server/home-summary";
+import { countUnreadNotifications } from "@/server/internal-notifications";
 import { getPublicSiteOrigin } from "@/domain/seo-policy";
 import "./globals.css";
 
@@ -45,6 +48,9 @@ export const viewport: Viewport = {
 
 export default async function Layout({ children }: { children: React.ReactNode }) {
   const session = await auth();
+  const userId = session?.user?.id;
+  const mode = userId ? await readAccountMode(userId) : null;
+  const unread = userId && mode ? await countUnreadNotifications(userId) : 0;
   return <html lang="pt-BR" className={`${inter.variable} ${sora.variable}`} data-scroll-behavior="smooth"><body>
     <PwaRegistration />
     <PwaConnectivityStatus />
@@ -54,9 +60,12 @@ export default async function Layout({ children }: { children: React.ReactNode }
           <span className="brandMark"><Icon name="work" size={21} /></span>
           <span className="brandText"><span>Freela</span><span className="brandLocal">Limeira</span></span>
         </Link>
-        <HeaderAccessLink authenticated={Boolean(session?.user)} />
+        <HeaderAccessLink authenticated={Boolean(session?.user)} unread={unread} />
       </div>
     </header>
-    <main className="shell">{children}</main>
+    <div className={mode ? "appShell" : undefined}>
+      {mode && <AppNav mode={mode} />}
+      <main className="shell">{children}</main>
+    </div>
   </body></html>;
 }
