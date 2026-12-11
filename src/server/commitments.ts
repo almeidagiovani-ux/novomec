@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, inArray, or } from "drizzle-orm";
+import { and, asc, countDistinct, desc, eq, gt, inArray, or } from "drizzle-orm";
 import { database } from "@/db/client";
 import {
   commitmentEvents,
@@ -19,6 +19,41 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-
 
 function validId(value: string) {
   return UUID.test(value);
+}
+
+/**
+ * Regras de uma candidatura que o contratante pode revisar: interesse ativo de
+ * conta ainda no modo trabalho, com a função da vaga ativa no perfil e no
+ * catálogo. A lista de candidaturas e a contagem do Início usam as mesmas regras.
+ */
+function reviewableCandidateClauses(vacancyFunctionSlug: string | typeof vacancies.functionSlug) {
+  const clauses = [
+    eq(vacancyInterests.status, "ativo"),
+    eq(users.worker, true),
+    eq(workerFunctions.functionSlug, vacancyFunctionSlug),
+    eq(workerFunctions.active, true),
+    eq(functionCatalog.active, true),
+  ];
+  if (!profileAccountAllowed(true)) clauses.push(eq(users.demo, false));
+  return clauses;
+}
+
+/** Candidaturas revisáveis em vagas abertas e no prazo do contratante, contadas como na lista. */
+export async function countReviewableCandidatesForOwner(userId: string, now = new Date()) {
+  const [row] = await database().select({ value: countDistinct(vacancyInterests.id) })
+    .from(vacancyInterests)
+    .innerJoin(vacancies, eq(vacancies.id, vacancyInterests.vacancyId))
+    .innerJoin(users, eq(users.id, vacancyInterests.workerUserId))
+    .innerJoin(profiles, eq(profiles.userId, users.id))
+    .innerJoin(workerFunctions, eq(workerFunctions.userId, users.id))
+    .innerJoin(functionCatalog, eq(functionCatalog.slug, workerFunctions.functionSlug))
+    .where(and(
+      eq(vacancies.ownerUserId, userId),
+      eq(vacancies.status, "aberta"),
+      gt(vacancies.closesAt, now),
+      ...reviewableCandidateClauses(vacancies.functionSlug),
+    ));
+  return Number(row?.value ?? 0);
 }
 
 export async function listActiveCandidatesForOwner(userId: string, vacancyId: string) {
@@ -50,13 +85,8 @@ export async function listActiveCandidatesForOwner(userId: string, vacancyId: st
 
   const candidateClauses = [
     eq(vacancyInterests.vacancyId, vacancyId),
-    eq(vacancyInterests.status, "ativo"),
-    eq(users.worker, true),
-    eq(workerFunctions.functionSlug, vacancy.functionSlug),
-    eq(workerFunctions.active, true),
-    eq(functionCatalog.active, true),
+    ...reviewableCandidateClauses(vacancy.functionSlug),
   ];
-  if (!profileAccountAllowed(true)) candidateClauses.push(eq(users.demo, false));
   const candidates = await db.select({
     interestId: vacancyInterests.id,
     conversationId: conversations.id,

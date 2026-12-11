@@ -96,3 +96,11 @@ export function decideNextAction(input: NextActionInput): NextAction {
     secondary: { label: "Minhas vagas", href: "/vagas/minhas" },
   };
 }
+
+/**
+ * Interesse que ainda espera retorno: ativo, vaga aberta e prazo não vencido.
+ * Mesma regra da página de interesses; vaga aberta com prazo vencido não conta.
+ */
+export function isAwaitingReturn(item: { status: string; vacancyStatus: string; closesAt: Date }, now: Date) {
+  return item.status === "ativo" && item.vacancyStatus === "aberta" && item.closesAt > now;
+}
