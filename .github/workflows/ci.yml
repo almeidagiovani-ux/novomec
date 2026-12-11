@@ -31,6 +31,8 @@ jobs:
         run: npm run typecheck
       - name: Testes
         run: npm test
+      - name: Testes do instalador e do pacote
+        run: python3 -m unittest tests/first_access_test.py tests/archive_check_test.py
       # build:qa injeta somente valores fictícios (scripts/build-qa.mjs); nenhum segredo é usado.
       - name: Build
         run: npm run build:qa
