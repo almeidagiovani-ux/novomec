@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
 import { CAROUSEL_INTERVAL_MS, carouselReducer, initialCarouselState, isPlaying, shouldAutoAdvance, type CarouselAction, type CarouselState } from "../src/domain/carousel.ts";
 import { heroSlides } from "../src/app/_lib/hero-slides.ts";
@@ -34,6 +34,17 @@ test("hover e foco por teclado seguram o slide sem mudar o botão", () => {
   }
 });
 
+test("escolher um exemplo pelas bolinhas pausa até a pessoa tocar em Retomar", () => {
+  const chosen = run(start, { type: "go", index: 2 });
+  assert.equal(chosen.index, 2);
+  assert.equal(isPlaying(chosen), false, "botão passa a Retomar");
+  assert.equal(shouldAutoAdvance(chosen), false);
+  assert.equal(run(chosen, { type: "hover", value: false }, { type: "focus", value: false }, { type: "tick" }).index, 2);
+  const resumed = run(chosen, { type: "toggle" });
+  assert.equal(isPlaying(resumed), true);
+  assert.equal(run(resumed, { type: "tick" }).index, 3);
+});
+
 test("toque pausa de forma explícita", () => {
   const touched = run(start, { type: "touch" });
   assert.equal(isPlaying(touched), false);
@@ -54,12 +65,16 @@ test("um único exemplo não avança", () => {
   assert.equal(shouldAutoAdvance(initialCarouselState(1)), false);
 });
 
-test("cinco exemplos ilustrativos com funções diferentes e fotos locais", () => {
-  assert.equal(heroSlides.length, 5);
-  assert.equal(new Set(heroSlides.map((slide) => slide.role)).size, 5);
+test("seis exemplos ilustrativos com funções e fotos diferentes, todas existentes", () => {
+  assert.equal(heroSlides.length, 6);
+  assert.equal(new Set(heroSlides.map((slide) => slide.role)).size, 6);
+  assert.equal(new Set(heroSlides.map((slide) => slide.image)).size, 6);
   for (const slide of heroSlides) {
     assert.match(slide.image, /^\/hero-[a-z]+\.jpg$/);
+    assert.ok(existsSync(new URL(`../public${slide.image}`, import.meta.url)), slide.image);
     assert.match(slide.pay, /^R\$ \d+ pela diária$/);
+    assert.match(slide.position.desktop, /^\d{1,3}% center$/);
+    assert.match(slide.position.mobile, /^\d{1,3}% center$/);
   }
   assert.equal(heroSlides[0].image, "/hero-cozinha.jpg");
 });

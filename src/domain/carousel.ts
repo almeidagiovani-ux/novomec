@@ -8,7 +8,7 @@ export const CAROUSEL_INTERVAL_MS = 6000;
 export type CarouselState = {
   index: number;
   count: number;
-  /** Pausa explícita: botão Pausar ou toque na área. Só o botão Retomar desfaz. */
+  /** Pausa explícita: botão Pausar, toque na área ou escolha de um exemplo. Só o botão Retomar desfaz. */
   userPaused: boolean;
   /** A pessoa pediu para rodar mesmo com preferência por menos movimento. */
   userResumed: boolean;
@@ -48,7 +48,9 @@ export function carouselReducer(state: CarouselState, action: CarouselAction): C
     case "tick":
       return shouldAutoAdvance(state) ? { ...state, index: wrapIndex(state.index + 1, state.count) } : state;
     case "go":
-      return { ...state, index: wrapIndex(action.index, state.count) };
+      // Escolher um exemplo pelas bolinhas (toque ou clique) também pausa:
+      // a pessoa quer ler aquele exemplo. Só o botão Retomar volta a rodar.
+      return { ...state, index: wrapIndex(action.index, state.count), userPaused: true, userResumed: false };
     case "toggle":
       return isPlaying(state)
         ? { ...state, userPaused: true, userResumed: false }

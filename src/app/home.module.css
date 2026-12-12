@@ -166,6 +166,7 @@
 /* Carrossel de exemplos ilustrativos (docs/HERO_CARROSSEL.md) */
 .carousel { min-width: 0; }
 .carouselLayer { opacity: 0; transition: opacity 500ms ease; }
+.heroMedia .carouselLayer { object-position: var(--hero-position, 78% center); }
 .carouselLayer[data-active="true"] { opacity: 1; }
 .carouselSlides { display: grid; }
 .carouselSlide { grid-area: 1 / 1; display: grid; gap: .5rem; opacity: 0; visibility: hidden; transition: opacity 500ms ease, visibility 0s linear 500ms; }
@@ -382,6 +383,7 @@
   .hero, .split { grid-template-columns: 1fr; }
   .heroMedia { aspect-ratio: 16 / 11; }
   .heroImage { object-position: 60% center; }
+  .heroMedia .carouselLayer { object-position: var(--hero-position-mobile, 60% center); }
   .heroFigure { padding-bottom: 0; }
   .exampleCard { position: relative; right: auto; left: auto; margin: -3rem .75rem 0; }
   .steps { grid-template-columns: 1fr; gap: 1.25rem; }

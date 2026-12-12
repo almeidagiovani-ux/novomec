@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useReducer } from "react";
+import { useEffect, useReducer, type CSSProperties } from "react";
 import type { HeroSlide } from "@/app/_lib/hero-slides";
 import { CAROUSEL_INTERVAL_MS, carouselReducer, initialCarouselState, isPlaying, shouldAutoAdvance } from "@/domain/carousel";
 import { Icon } from "./icons";
@@ -48,6 +48,7 @@ export function HeroCarousel({ slides }: { slides: readonly HeroSlide[] }) {
           key={index}
           className={`${styles.heroImage} ${styles.carouselLayer}`}
           data-active={index === state.index}
+          style={{ "--hero-position": slide.position.desktop, "--hero-position-mobile": slide.position.mobile } as CSSProperties}
           src={slide.image}
           alt=""
           fill
