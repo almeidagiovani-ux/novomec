@@ -54,7 +54,7 @@ export default async function VacanciesPage({ searchParams }: { searchParams: Pr
   const names = new Map(functions.map((item) => [item.slug, item.name]));
   const chips = activeFilterChips(query, names);
   const panelCount = panelFilterCount(query);
-  const currentHref = vacancyListHref(normalized, loaded?.page);
+  const currentHref = vacancyListHref(normalized, loaded?.page ?? requestedPage);
 
   return <section className={styles.page}>
     <header className={styles.intro}>
