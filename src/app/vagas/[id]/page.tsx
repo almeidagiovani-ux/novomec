@@ -59,13 +59,11 @@ export default async function VacancyDetailsPage({
   const interest = session?.user?.id && !isOwner ? await interestStatusForUser(session.user.id, id) : null;
   const workerReady = Boolean(profile?.worker && profile.profile?.displayName?.trim() && profile.profile.neighborhood?.trim() &&
     profile.functions.some((item) => item.active && item.slug === vacancy.functionSlug) && profile.availabilityWindows.length);
-  const successMessage = query.interesse === "enviado"
-    ? "Seu interesse foi registrado. A conversa depende do aceite da outra parte; seleção e compromisso exigem a confirmação dos dois lados."
-    : query.interesse === "retirado" ? "Seu interesse foi retirado." : null;
 
   return <section className={`${styles.page} ${styles.detailsPage}`}>
-    <Link className={styles.back} href="/vagas">← Voltar às vagas abertas</Link>
-    {successMessage && <p className={styles.status} role="status">{successMessage}</p>}
+    <Link className={styles.back} href="/vagas">← Voltar às vagas</Link>
+    {query.interesse === "enviado" && <p className={styles.status} role="status">Interesse enviado. Você pode acompanhar o retorno em <Link href="/vagas/interesses">Interesses</Link>.</p>}
+    {query.interesse === "retirado" && <p className={styles.status} role="status">Interesse retirado. Você saiu da lista de candidaturas desta vaga.</p>}
     {query.erro === "interesse" && <p className={styles.formError} role="alert">Não foi possível registrar o interesse. Confira se seu perfil tem a função e a disponibilidade necessárias e tente novamente.</p>}
     {query.erro === "limite-interesse" && <p className={styles.formError} role="alert">Você atingiu o limite temporário de interesses. Aguarde um pouco e tente novamente.</p>}
     {query.erro === "interesse-indisponivel" && <p className={styles.formError} role="alert">Não foi possível registrar seu interesse agora. Tente novamente em instantes.</p>}
@@ -90,8 +88,8 @@ export default async function VacancyDetailsPage({
           <p>Esta publicação é sua.{profile?.hirer ? " Acompanhe a vaga na área de publicações." : ""}</p>
           {profile?.hirer && <Link className={styles.primary} href="/vagas/minhas">Gerenciar publicação</Link>}
         </> : !session?.user?.id ? <>
-          <p>Entre na sua conta e configure o modo Quero trabalhar para demonstrar interesse.</p>
-          <Link className={styles.primary} href="/entrar">Entrar para continuar</Link>
+          <p>Para demonstrar interesse, entre com uma conta no modo trabalhar.</p>
+          <Link className={styles.primary} href="/entrar">Entrar para demonstrar interesse</Link>
         </> : !profile?.worker ? <>
           <p>A candidatura está disponível para contas no modo Quero trabalhar.</p>
           {!profile?.hirer && <Link className={styles.primary} href="/conta/perfil">Configurar meu perfil</Link>}
@@ -99,8 +97,12 @@ export default async function VacancyDetailsPage({
           <p>Para demonstrar interesse, complete seu bairro, esta função e sua disponibilidade.</p>
           <Link className={styles.primary} href="/conta/perfil">Completar perfil de trabalho</Link>
         </> : interest === "ativo" ? <>
-          <p role="status">Você já demonstrou interesse nesta vaga.</p>
-          <form action={withdrawInterestAction}><input type="hidden" name="vacancyId" value={vacancy.id} /><button className={styles.secondary} type="submit">Retirar interesse</button></form>
+          <p className={styles.registered} role="status"><strong>Interesse registrado</strong> Acompanhe o retorno em <Link href="/vagas/interesses">Interesses</Link>.</p>
+          <form action={withdrawInterestAction}>
+            <input type="hidden" name="vacancyId" value={vacancy.id} />
+            <p className={styles.mutedNote} id="withdraw-effect">Ao retirar, você sai da lista de candidaturas desta vaga. Pode enviar de novo enquanto ela estiver aberta.</p>
+            <button className={styles.secondary} type="submit" aria-describedby="withdraw-effect">Retirar interesse</button>
+          </form>
         </> : <>
           {interest === "retirado" && <p>Você retirou seu interesse anteriormente. Pode enviar novamente enquanto a vaga estiver aberta.</p>}
           <form action={expressInterestAction}><input type="hidden" name="vacancyId" value={vacancy.id} /><button className={styles.primary} type="submit">Demonstrar interesse</button></form>

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { readProfileForUser } from "@/server/profile";
+import { interestView, sortInterests } from "@/domain/discovery";
 import { listInterestsForWorker } from "@/server/vacancies";
 import { requestConversationAction } from "@/app/conversas/actions";
 import styles from "../vacancies.module.css";
@@ -24,30 +25,31 @@ export default async function MyInterestsPage({ searchParams }: { searchParams: 
   const viewerId = session.user.id;
   const profile = await readProfileForUser(session.user.id);
   if (!profile?.worker) redirect("/conta/perfil");
-  const items = await listInterestsForWorker(session.user.id);
   const now = new Date();
+  const items = sortInterests(await listInterestsForWorker(session.user.id), now);
 
   return <section className={styles.page}>
     <Link className={styles.back} href="/vagas">← Voltar às vagas abertas</Link>
     <header className={styles.intro}>
       <p className={styles.eyebrow}>Área de quem trabalha</p>
-      <h1>Minhas candidaturas</h1>
-      <p>Acompanhe os interesses que enviou e retire um enquanto a vaga ainda estiver aberta.</p>
+      <h1>Interesses</h1>
+      <p>O que precisa da sua resposta aparece primeiro. Você pode retirar um interesse enquanto a vaga estiver aberta.</p>
     </header>
     {query.erro === "conversa" && <p className={styles.formError} role="alert">Não foi possível solicitar ou alterar a conversa. Confira se a candidatura ainda está ativa e atualize a página.</p>}
     {items.length ? <div className={styles.grid}>
       {items.map((item) => {
-        const open = item.vacancyStatus === "aberta" && item.closesAt > now;
-        const label = item.commitmentStatus === "cancelado_antes_inicio" ? "Compromisso cancelado antes do início" : item.status === "selecionado" ? item.commitmentStatus === "confirmado" ? "Compromisso confirmado" : "Você foi selecionado · aceite pendente" : item.status === "retirado" ? "Interesse retirado" : item.vacancyStatus === "fechada_com_alguem" ? "Vaga preenchida" : open ? "Vaga aberta · interesse registrado" : "Vaga cancelada ou com prazo vencido";
+        const view = interestView(item, now);
         return <article className={styles.card} key={item.id}>
-          <div className={styles.cardTop}><span className={styles.badge}>{item.type === "diaria" ? "Diária" : "Vaga fixa"}</span><span>{label}</span></div>
+          <div className={styles.cardTop}><span className={styles.stateTag} data-tone={view.tone}>{view.label}</span><span>{item.type === "diaria" ? "Diária" : "Vaga fixa"}</span></div>
           <h2>{item.title}</h2>
           <p className={styles.business}>{item.establishmentName}</p>
           <div className={styles.details}><span>{item.functionName}</span><span>{item.neighborhood} · {item.city}</span><span>{formatDate(item.workDate)}</span><span>{item.startsAt.slice(0, 5)}–{item.endsAt.slice(0, 5)}{item.endsNextDay ? " (+1 dia)" : ""}</span></div>
           <footer className={styles.cardFooter}>
             <span className={styles.payment}>{formatAmount(item.amountCents)}{item.type === "diaria" ? " por diária" : " por período inicial"}</span>
-            {item.status === "selecionado" && <Link className={styles.primary} href="/compromissos">{item.commitmentStatus === "cancelado_antes_inicio" ? "Ver histórico do compromisso" : "Ver e responder à proposta"}</Link>}
-            {item.status === "ativo" && open && <Link className={styles.secondary} href={`/vagas/${item.vacancyId}`}>Ver vaga e retirar interesse</Link>}
+            {view.next === "responder" && <Link className={styles.primary} href="/compromissos">Revisar e confirmar</Link>}
+            {view.next === "acompanhar" && <Link className={styles.secondary} href="/compromissos">Ver compromisso</Link>}
+            {view.next === "historico" && <Link className={styles.secondary} href="/compromissos">Ver histórico</Link>}
+            {view.next === "ver-vaga" && <Link className={styles.secondary} href={`/vagas/${item.vacancyId}`}>Ver vaga</Link>}
           </footer>
           {item.conversationId ? <div className={styles.conversationBox}>
             <h3>Conversa</h3>

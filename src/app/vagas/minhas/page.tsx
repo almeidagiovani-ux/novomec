@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { readProfileForUser } from "@/server/profile";
+import { groupOwnerVacancies, ownerVacancyView } from "@/domain/discovery";
 import { listVacanciesForOwner } from "@/server/vacancies";
 import { closeVacancyAction } from "../actions";
 import styles from "../vacancies.module.css";
@@ -22,32 +23,40 @@ export default async function MyVacanciesPage() {
   if (!profile?.hirer) redirect("/conta/perfil");
   const items = await listVacanciesForOwner(session.user.id);
   const now = new Date();
+  const groups = groupOwnerVacancies(items, now);
+  const renderCard = (item: (typeof items)[number]) => {
+    const view = ownerVacancyView(item, now);
+    return <article className={styles.card} key={item.id}>
+      <div className={styles.cardTop}><span className={styles.stateTag} data-tone={view.tone}>{view.label}</span><span>{item.type === "diaria" ? "Diária" : "Vaga fixa"}</span></div>
+      <h2>{item.title}</h2>
+      <div className={styles.details}><span>{item.functionName}</span><span>{formatDate(item.workDate)}</span><span>{item.startsAt.slice(0, 5)}–{item.endsAt.slice(0, 5)}</span></div>
+      <footer className={styles.cardFooter}><span className={styles.payment}>{formatAmount(item.amountCents)}{item.type === "diaria" ? " por diária" : " por período"}</span>
+        {view.group === "abertas" && <div className={styles.actions}>
+          <Link className={styles.primary} href={`/vagas/minhas/${item.id}/candidaturas`}>Ver candidaturas</Link>
+          <form action={closeVacancyAction}>
+            <input type="hidden" name="vacancyId" value={item.id} />
+            <button className={styles.close} type="submit" aria-describedby={`cancel-${item.id}`}>Cancelar publicação</button>
+            <p className={styles.mutedNote} id={`cancel-${item.id}`}>A vaga sai da lista e deixa de receber interesse.</p>
+          </form>
+        </div>}
+        {item.status === "fechada_com_alguem" && <Link className={styles.secondary} href="/compromissos">{view.group === "andamento" ? "Acompanhar compromisso" : "Ver histórico"}</Link>}
+      </footer>
+    </article>;
+  };
 
   return <section className={styles.page}>
     <Link className={styles.back} href="/vagas">← Voltar para vagas abertas</Link>
     <header className={styles.intro}>
       <p className={styles.eyebrow}>Área do contratante</p>
-      <h1>Minhas publicações</h1>
-      <p>Acompanhe vagas abertas, canceladas e vencidas.</p>
+      <h1>Minhas vagas</h1>
+      <p>Próximos turnos primeiro. Abra as candidaturas de cada vaga aberta para selecionar quem vai trabalhar.</p>
       <div className={styles.actions}><Link className={styles.primary} href="/vagas/nova">Publicar outra vaga</Link></div>
     </header>
-    {items.length ? <div className={styles.grid}>
-      {items.map((item) => {
-        const expired = item.status === "aberta" && item.closesAt <= now;
-        const statusLabel = item.status === "cancelada" ? "Cancelada" : item.status === "fechada_com_alguem" ? item.commitmentStatus === "cancelado_antes_inicio" ? "Compromisso cancelado antes do início" : item.commitmentStatus === "confirmado" ? "Compromisso confirmado" : "Aguardando aceite" : expired ? "Prazo encerrado" : "Aberta";
-        return <article className={styles.card} key={item.id}>
-          <div className={styles.cardTop}><span className={styles.badge}>{item.type === "diaria" ? "Diária" : "Vaga fixa"}</span><span>{statusLabel}</span></div>
-          <h2>{item.title}</h2>
-          <div className={styles.details}><span>{item.functionName}</span><span>{formatDate(item.workDate)}</span><span>{item.startsAt.slice(0, 5)}–{item.endsAt.slice(0, 5)}</span></div>
-          <footer className={styles.cardFooter}><span className={styles.payment}>{formatAmount(item.amountCents)}{item.type === "diaria" ? " por diária" : " por período"}</span>
-            {item.status === "aberta" && !expired && <div className={styles.actions}>
-              <Link className={styles.secondary} href={`/vagas/minhas/${item.id}/candidaturas`}>Ver candidaturas</Link>
-              <form action={closeVacancyAction}><input type="hidden" name="vacancyId" value={item.id} /><button className={styles.close} type="submit">Cancelar publicação</button></form>
-            </div>}
-            {item.status === "fechada_com_alguem" && <Link className={styles.secondary} href="/compromissos">{item.commitmentStatus === "cancelado_antes_inicio" ? "Ver histórico do compromisso" : "Acompanhar compromisso"}</Link>}
-          </footer>
-        </article>;
-      })}
-    </div> : <div className={styles.empty}><h2>Você ainda não publicou vagas</h2><p>Uma publicação real aparecerá aqui e na lista aberta.</p><Link className={styles.primary} href="/vagas/nova">Criar primeira vaga</Link></div>}
+    {items.length ? <>
+      {([["abertas", "Recebendo candidaturas"], ["andamento", "Em andamento"], ["encerradas", "Encerradas"]] as const).map(([key, title]) => groups[key].length > 0 && <section key={key} aria-labelledby={`grupo-${key}`}>
+        <h2 className={styles.groupTitle} id={`grupo-${key}`}>{title} <span>{groups[key].length}</span></h2>
+        <div className={styles.grid}>{groups[key].map(renderCard)}</div>
+      </section>)}
+    </> : <div className={styles.empty}><h2>Você ainda não publicou vagas</h2><p>Uma publicação real aparecerá aqui e na lista aberta.</p><Link className={styles.primary} href="/vagas/nova">Criar primeira vaga</Link></div>}
   </section>;
 }
