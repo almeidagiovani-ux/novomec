@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          fetch-depth: 4
+          fetch-depth: 5
       - uses: actions/setup-node@v4
         with:
           node-version: 24.23.0
@@ -43,11 +43,24 @@ jobs:
           python3 - <<'PY'
           from pathlib import Path
           root = Path.cwd()
-          for link in Path(".next-release/standalone").rglob("*"):
+          forbidden = {".env", ".git", "src", "deploy"}
+          runtime = Path(".next-release/standalone").resolve()
+          for link in runtime.rglob("*"):
               if link.is_symlink():
-                  assert link.resolve(strict=True).is_relative_to(root) and link.resolve().is_file(), link
+                  destination = link.resolve(strict=True)
+                  assert destination.is_relative_to(root), link
+                  assert not any(component in forbidden or component.startswith((".env.", "client_secret")) for component in destination.relative_to(root).parts), link
+                  assert not link.is_relative_to(destination), link
           PY
           tar --dereference --hard-dereference -czf "$RUNNER_TEMP/delivery/runtime.tar.gz" -C .next-release standalone
+          python3 - "$RUNNER_TEMP/delivery/runtime.tar.gz" <<'PY'
+          import sys, tarfile
+          with tarfile.open(sys.argv[1], "r:gz") as archive:
+              for member in archive:
+                  parts = member.name.split("/")
+                  assert member.isfile() or member.isdir(), member.name
+                  assert not any(p.startswith((".env", "client_secret")) or p in {"fixtures", "__fixtures__", ".git"} for p in parts), member.name
+          PY
           cd "$RUNNER_TEMP/delivery"
           printf '%s\n' 06f0f922d465662ae8cebbe1d702b4240584b792 > SOURCE-COMMIT
           sha256sum SOURCE-COMMIT source.tar.gz runtime.tar.gz > SHA256SUMS
