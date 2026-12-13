@@ -42,7 +42,7 @@ test("o exemplo é marcado como ilustrativo e não promete recursos inexistentes
   assert.match(carousel, /Exemplo ilustrativo/);
   assert.match(carousel, /não é uma vaga aberta/);
   assert.doesNotMatch(carousel, /href=/, "exemplo ilustrativo nunca vira link de vaga");
-  assert.match(page, /ainda não há pagamentos, avaliações nem histórico de comparecimento/);
+  assert.match(page, /Depois do turno, cada parte pode registrar como foi o trabalho/);
   assert.match(page, /A plataforma não processa pagamentos nesta versão/);
   assert.doesNotMatch(page, /nota média|milhares de|garantimos pagamento|risco zero|empresa verificada/i);
 });
@@ -50,7 +50,8 @@ test("o exemplo é marcado como ilustrativo e não promete recursos inexistentes
 test("rodapé só aponta para destinos reais", () => {
   const footer = page.slice(page.indexOf("<footer"));
   const targets = [...footer.matchAll(/href="([^"]+)"/g)].map((match) => match[1]);
-  assert.deepEqual(targets, ["#como-funciona", "/vagas", "/entrar"]);
+  assert.deepEqual(targets, ["#como-funciona", "/vagas", "/apoie", "/privacidade", "/termos", "/entrar"]);
+  assert.match(read("../src/app/apoie/page.tsx"), /export default async function SupportPage/);
 });
 
 test("o cabeçalho mantém faixa sticky com marca e acesso", () => {

@@ -144,6 +144,7 @@ export default async function ConversationPage({
           </li>)}
         </ol>
       </section>
+      <Link className={styles.secondary} href={`/denunciar?tipo=conversa&id=${id}`}>Denunciar conversa</Link>
     </article>
   </section>;
 }

@@ -1,8 +1,10 @@
 import Image from "next/image";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { auth, signOut } from "@/auth";
 import { accountModeOf } from "@/domain/login-modes";
 import { readProfileForUser } from "@/server/profile";
+import { canModerate } from "@/server/moderation";
 import { Icon } from "@/app/_components/icons";
 import { Avatar, Chip, ListRow, SectionTitle } from "@/app/_components/ui/ui";
 import ui from "@/app/_components/ui/ui.module.css";
@@ -13,7 +15,7 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
   const session = await auth();
   const userId = session?.user?.id;
   if (!userId) redirect("/entrar");
-  const data = await readProfileForUser(userId);
+  const [data, admin] = await Promise.all([readProfileForUser(userId), canModerate(userId)]);
   if (!data) redirect("/entrar");
   const { foto, modo } = await searchParams;
   const profile = data.profile;
@@ -61,10 +63,13 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
       <ListRow icon="bell" title="Avisos neste aparelho" subtitle="Ligue ou desligue as notificações do navegador" href="/avisos" />
       <ListRow icon="phone" title="Telefone nas conversas" subtitle="Você decide em cada conversa se mostra o seu número" href="/conversas" />
       <ListRow icon="lock" title="Endereço" subtitle="Só cidade e bairro aparecem no seu perfil" />
+      <Link className={styles.secondaryButton} href="/api/conta/dados" prefetch={false} download><Icon name="list" size={18} />Baixar meus dados</Link>
+      {!data.demo && <ListRow icon="lock" title="Excluir minha conta" subtitle="Apagar os dados do seu perfil e encerrar o acesso" href="/conta/excluir" tone="danger" />}
     </section>
 
     <section className={styles.card} aria-labelledby="account-title">
       <SectionTitle id="account-title" icon="user">Conta</SectionTitle>
+      {admin && <ListRow icon="shield" title="Moderação" subtitle="Analisar contestações" href="/admin" />}
       <form action={async () => {
         "use server";
         await signOut({ redirectTo: "/entrar" });

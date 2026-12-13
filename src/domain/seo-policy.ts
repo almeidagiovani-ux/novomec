@@ -4,6 +4,8 @@ const RESERVED_HOSTS = new Set(["example.com", "example.net", "example.org"]);
 
 export const privateRobotsPaths = [
   "/api/",
+  "/admin/",
+  "/denunciar",
   "/dev/",
   "/offline.html",
   "/manifest.webmanifest",

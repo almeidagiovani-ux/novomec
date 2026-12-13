@@ -134,7 +134,7 @@ export default async function ReportPage({ params, searchParams }: {
         </fieldset>
         <button className={styles.primary} type="submit">Responder</button>
       </form>}
-      {context.contestOnMine && <p className={styles.meta}>A outra parte contestou este relato. Ele fica fora do cálculo até a decisão da moderação.</p>}
+      {context.contestOnMine && <p className={styles.meta}>{context.contestOnMine.status === "aberta" ? "A outra parte contestou este relato. Ele fica fora do cálculo até a decisão da moderação." : context.contestOnMine.status === "removido" ? "A moderação retirou este relato do cálculo de confiança." : "A moderação manteve este relato após analisar a contestação."}</p>}
     </section>}
 
     {mine && !context.revealed && <p className={styles.note}><Icon name="lock" size={16} /> {context.theirsSubmitted ? "O outro lado já relatou." : "O outro lado ainda não relatou."} Os relatos aparecem juntos quando os dois enviarem, ou quando o prazo acabar.</p>}
@@ -151,8 +151,8 @@ export default async function ReportPage({ params, searchParams }: {
           <div><dt>Função anunciada</dt><dd>{labelOf(yesNoOptions, theirs.functionAsAnnounced)}</dd></div>
           <div><dt>Condições respeitadas</dt><dd>{labelOf(yesNoOptions, theirs.conditionsRespected)}</dd></div>
         </>}
-      </dl> : <p className={styles.meta}>Não enviou relato dentro do prazo.</p>}
-      {context.contestAboutMe && <p className={styles.meta}>Você contestou este relato em {dateTime.format(context.contestAboutMe.createdAt)}. {context.contestAboutMe.status === "aberta" ? "Ele está fora do cálculo até a decisão da moderação." : context.contestAboutMe.status === "removido" ? "A moderação removeu o relato." : "A moderação manteve o relato."}</p>}
+      </dl> : <p className={styles.meta}>{context.theirsRemoved ? "O relato foi retirado." : "Não enviou relato dentro do prazo."}</p>}
+      {context.contestAboutMe && <p className={styles.meta}>Você contestou este relato em {dateTime.format(context.contestAboutMe.createdAt)}. {context.contestAboutMe.status === "aberta" ? "Ele está fora do cálculo até a decisão da moderação." : context.contestAboutMe.status === "removido" ? "A moderação retirou este relato do cálculo de confiança." : "A moderação manteve o relato."}</p>}
       {context.canContest && context.contestDeadline && <details className={styles.contest}>
         <summary>Contestar este relato</summary>
         <form action={contestReportAction}>
@@ -165,6 +165,7 @@ export default async function ReportPage({ params, searchParams }: {
           <button className={styles.secondary} type="submit">Enviar contestação</button>
         </form>
       </details>}
+      {theirs && <Link className={styles.secondary} href={`/denunciar?tipo=relato&id=${id}`}>Denunciar relato</Link>}
     </section>}
   </section>;
 }

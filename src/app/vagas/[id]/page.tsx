@@ -108,6 +108,7 @@ export default async function VacancyDetailsPage({
           <form action={expressInterestAction}><input type="hidden" name="vacancyId" value={vacancy.id} /><button className={styles.primary} type="submit">Demonstrar interesse</button></form>
         </>}
       </div>
+      {session?.user?.id && !isOwner && !vacancy.demo && <Link className={styles.secondary} href={`/denunciar?tipo=vaga&id=${id}`}>Denunciar vaga</Link>}
     </article>
   </section>;
 }

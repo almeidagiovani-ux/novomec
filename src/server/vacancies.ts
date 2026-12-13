@@ -1,4 +1,4 @@
-import { and, asc, count, desc, eq, gte, gt, ilike, or } from "drizzle-orm";
+import { and, asc, count, desc, eq, gte, gt, ilike, isNull, or } from "drizzle-orm";
 import { database } from "@/db/client";
 import { availabilityWindows, commitments, conversations, establishments, functionCatalog, profiles, users, vacancies, vacancyInterests, workerFunctions } from "@/db/schema";
 import { validateVacancyDraft, type VacancyDraft } from "@/domain/vacancy-rules";
@@ -17,7 +17,7 @@ function validDateOnly(value: string) {
 }
 
 function openVacancyClauses(filters: VacancyFilters, now: Date) {
-  const clauses = [eq(vacancies.status, "aberta"), gt(vacancies.closesAt, now)];
+  const clauses = [eq(vacancies.status, "aberta"), gt(vacancies.closesAt, now), isNull(vacancies.hiddenAt), isNull(users.suspendedAt), isNull(users.deletedAt)];
   if (!profileAccountAllowed(true)) clauses.push(eq(users.demo, false));
   if (filters.type === "diaria" || filters.type === "fixa") clauses.push(eq(vacancies.type, filters.type));
   if (filters.functionSlug) clauses.push(eq(vacancies.functionSlug, filters.functionSlug));
@@ -84,8 +84,7 @@ export async function countOpenVacancies(filters: VacancyFilters = {}, now = new
 
 export async function getOpenVacancyById(id: string, now = new Date()) {
   if (!isVacancyId(id)) return null;
-  const clauses = [eq(vacancies.id, id), eq(vacancies.status, "aberta"), gt(vacancies.closesAt, now)];
-  if (!profileAccountAllowed(true)) clauses.push(eq(users.demo, false));
+  const clauses = [eq(vacancies.id, id), ...openVacancyClauses({}, now)];
   const [item] = await database().select({
     id: vacancies.id,
     ownerUserId: vacancies.ownerUserId,
@@ -204,7 +203,9 @@ export async function expressInterestForUser(userId: string, vacancyId: string, 
     if (!worker?.worker || !profileAccountAllowed(worker.demo)) return { ok: false as const, reason: "A candidatura exige uma conta no modo Quero trabalhar." };
 
     const [vacancy] = await tx.select({ id: vacancies.id, ownerUserId: vacancies.ownerUserId, functionSlug: vacancies.functionSlug, status: vacancies.status, closesAt: vacancies.closesAt })
-      .from(vacancies).where(eq(vacancies.id, vacancyId)).for("update").limit(1);
+      .from(vacancies).innerJoin(users, eq(users.id, vacancies.ownerUserId))
+      .where(and(eq(vacancies.id, vacancyId), isNull(vacancies.hiddenAt), isNull(users.suspendedAt), isNull(users.deletedAt)))
+      .for("update", { of: vacancies }).limit(1);
     if (!vacancy || vacancy.status !== "aberta" || vacancy.closesAt <= now) return { ok: false as const, reason: "Esta vaga não está mais recebendo interesses." };
     if (vacancy.ownerUserId === userId) return { ok: false as const, reason: "Você não pode demonstrar interesse na sua própria vaga." };
 
@@ -212,15 +213,12 @@ export async function expressInterestForUser(userId: string, vacancyId: string, 
       .from(profiles).where(eq(profiles.userId, userId)).limit(1);
     const [functionRow] = await tx.select({ slug: workerFunctions.functionSlug }).from(workerFunctions)
       .innerJoin(functionCatalog, eq(functionCatalog.slug, workerFunctions.functionSlug))
-      .where(and(eq(workerFunctions.userId, userId), eq(workerFunctions.active, true), eq(functionCatalog.active, true)))
+      .where(and(eq(workerFunctions.userId, userId), eq(workerFunctions.functionSlug, vacancy.functionSlug), eq(workerFunctions.active, true), eq(functionCatalog.active, true)))
       .limit(1);
     const [availability] = await tx.select({ id: availabilityWindows.id }).from(availabilityWindows)
       .where(eq(availabilityWindows.userId, userId)).limit(1);
     if (!profile?.displayName?.trim() || !profile.neighborhood?.trim() || !functionRow || !availability) {
       return { ok: false as const, reason: "Complete seu perfil de trabalho, com bairro, função e disponibilidade, antes de demonstrar interesse." };
-    }
-    if (functionRow.slug !== vacancy.functionSlug) {
-      return { ok: false as const, reason: "Seu perfil não inclui a função desta vaga. Atualize suas funções para continuar." };
     }
 
     const [existing] = await tx.select({ status: vacancyInterests.status }).from(vacancyInterests)
@@ -341,5 +339,6 @@ export async function listMapVacancySignals(now = new Date()) {
   }).from(vacancies)
     .innerJoin(users, eq(users.id, vacancies.ownerUserId))
     .innerJoin(functionCatalog, eq(functionCatalog.slug, vacancies.functionSlug))
-    .where(and(eq(users.demo, false), or(gte(vacancies.createdAt, since), and(eq(vacancies.status, "aberta"), gt(vacancies.closesAt, now)))));
+    .where(and(eq(users.demo, false), isNull(users.suspendedAt), isNull(users.deletedAt), isNull(vacancies.hiddenAt),
+      or(gte(vacancies.createdAt, since), and(eq(vacancies.status, "aberta"), gt(vacancies.closesAt, now)))));
 }

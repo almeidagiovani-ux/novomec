@@ -1,0 +1,24 @@
+.page { max-width: 48rem; margin: 0 auto; padding: 1rem 0 2rem; display: grid; gap: 1rem; }
+.page h1 { margin: 0; font-size: clamp(1.85rem, 5vw, 2.75rem); }
+.page h2, .page h3, .page p { margin: 0; }
+.page h2 { font-size: 1.2rem; }
+.page h3 { font-size: 1rem; }
+.page p { color: var(--color-text-secondary); }
+.back { justify-self: start; align-content: center; min-height: var(--touch); color: var(--color-action-ink); }
+.list { display: grid; gap: 1rem; list-style: none; margin: 0; padding: 0; }
+.card, .feedback { padding: 1rem; border: 1px solid var(--color-border-decorative); border-radius: 16px; background: var(--color-surface-default); }
+.card { display: grid; gap: .7rem; }
+.reason { white-space: pre-wrap; overflow-wrap: anywhere; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .75rem; }
+.facts > div { padding: .75rem; border-radius: 12px; background: var(--color-surface-subtle); }
+.facts h4, .facts dl, .facts dd { margin: 0; }
+.facts dl { display: grid; gap: .45rem; margin-top: .5rem; }
+.facts dt { font-size: .8rem; color: var(--color-text-secondary); }
+.facts dd { font-size: .9rem; font-weight: 700; }
+.form { display: grid; gap: .75rem; }
+.form label { display: grid; gap: .4rem; font-size: .9rem; font-weight: 700; }
+.form textarea, .form select { min-height: var(--touch); width: 100%; padding: .6rem; border: 1px solid var(--color-border-control); border-radius: 12px; background: var(--color-surface-default); color: var(--color-text-primary); font: inherit; }
+.form textarea { resize: vertical; }
+.form button { justify-self: start; min-height: var(--touch); padding: .65rem 1rem; border: 0; border-radius: 12px; background: var(--color-action-primary); color: var(--color-on-action); font-weight: 700; cursor: pointer; }
+.form button:hover { background: var(--color-action-primary-hover); }
+.form :focus-visible, .back:focus-visible { outline: 3px solid var(--color-action-focus); outline-offset: 3px; }

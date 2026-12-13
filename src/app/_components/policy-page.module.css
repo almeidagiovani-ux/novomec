@@ -1,0 +1,9 @@
+.page { display: grid; gap: 1.25rem; max-width: 44rem; margin: 0 auto; padding: 1rem 0 3rem; }
+.page h1, .page h2, .page p { margin: 0; }
+.page h1 { font-size: clamp(1.85rem, 5vw, 2.75rem); line-height: 1.15; }
+.page h2 { font-size: 1.15rem; }
+.page p { color: var(--color-text-secondary); line-height: 1.65; margin-top: .45rem; overflow-wrap: anywhere; }
+.page header p { margin: 0 0 .4rem; color: var(--color-accent-text); font-size: .85rem; font-weight: 750; }
+.page > a { justify-self: start; align-content: center; min-height: var(--touch); }
+.page a { color: var(--color-action-ink); }
+.page a:focus-visible { outline: 3px solid var(--color-action-focus); outline-offset: 3px; }

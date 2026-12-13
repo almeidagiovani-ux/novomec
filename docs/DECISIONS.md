@@ -107,9 +107,9 @@ Fonte do aceite: o coordenador do projeto informou que Giovani aceitou as recome
 Mesma fonte de aceite das R2–R6, mais a mensagem de Giovani de 13/12/2026, 01:21 UTC: “Login com o google vai ficar, quero assim. Continue com o resto. PIX meu é 59.410.058/0001-56”.
 
 - **R10 (retenção).** Conta excluída: os dados pessoais são apagados na hora. Compromissos, relatos e mensagens ficam para a outra parte, como “Conta excluída”, sem nome nem texto da pessoa. A trilha de moderação fica 6 meses. Os backups expiram em 30 dias; isso depende da operação do servidor (recorte O).
-- **R11 (Pix de apoio).** A chave é o CNPJ 59.410.058/0001-56. Ela entra como configuração do servidor (`PIX_KEY`), nunca fixa no código, em teste ou no seed. O apoio é voluntário e não dá vantagem em ranking, destaque nem acesso.
+- **R11 (Pix de apoio).** A chave é o CNPJ indicado pelo Giovani. Ela entra como configuração do servidor (`PIX_KEY`). O apoio é voluntário e não dá vantagem em ranking, destaque nem acesso.
 - **Login com Google fica como está.** A troca do segredo do Google continua adiada, por decisão de Giovani.
 - **Admin.** Só tem acesso quem está em `ADMIN_EMAILS`, na configuração do servidor, e também marcado no banco (`users.admin`). Nada no navegador decide permissão.
 - **Pendências para Giovani, sem bloquear o código:**
   - Os textos de `/privacidade` e `/termos` são um rascunho e precisam de revisão jurídica antes do piloto.
-  - Falta definir o canal de contato do titular (`PRIVACY_CONTACT_EMAIL`).
+  - Giovani indicou o canal do titular e a conta de administração em 12/12/2026. Configure `PRIVACY_CONTACT_EMAIL` e `ADMIN_EMAILS` no servidor, com permissão de administrador também no banco.

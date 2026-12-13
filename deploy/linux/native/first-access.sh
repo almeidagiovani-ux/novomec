@@ -132,6 +132,12 @@ read_config() {
     [[ ! ${config_values[$key]+present} ]] || fail 'Duplicate first-access configuration key.'
     case $key in
       DATABASE_URL|AUTH_URL|AUTH_SECRET|AUTH_GOOGLE_ID|AUTH_GOOGLE_SECRET|AUTH_GOOGLE_ALLOWED_EMAILS|CONTACT_PHONE_ENCRYPTION_KEY) ;;
+      ADMIN_EMAILS|PRIVACY_CONTACT_EMAIL|PIX_KEY|PIX_MERCHANT_NAME|PIX_MERCHANT_CITY)
+        [[ $value != *$'\r'* && ${#value} -le 4096 ]] || fail 'Invalid launch configuration.' ;;
+      LEGAL_DOCUMENTS_VERSION)
+        [[ -z $value || $value =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}\.[0-9]+$ ]] || fail 'Invalid legal documents version.' ;;
+      PUBLIC_SIGNUPS)
+        [[ $value == true || $value == false ]] || fail 'Invalid public signup configuration.' ;;
       VACANCY_PUBLISH_RATE_LIMIT|VACANCY_PUBLISH_WINDOW_SECONDS|VACANCY_INTEREST_RATE_LIMIT|VACANCY_INTEREST_WINDOW_SECONDS)
         [[ $value =~ ^[1-9][0-9]{0,5}$ ]] || fail 'Invalid first-access rate limit.' ;;
       *) fail 'Unexpected first-access configuration key.' ;;
@@ -142,6 +148,10 @@ read_config() {
   valid_origin "$configured_origin" || fail 'Invalid first-access AUTH_URL.'
   check_google_config "${config_values[AUTH_GOOGLE_ID]-missing}" "${config_values[AUTH_GOOGLE_SECRET]-missing}" \
     "${config_values[AUTH_GOOGLE_ALLOWED_EMAILS]-missing}" "$configured_origin"
+  if [[ ${config_values[PUBLIC_SIGNUPS]-false} == true ]]; then
+    [[ $google_login == on && -n ${config_values[LEGAL_DOCUMENTS_VERSION]-} && -n ${config_values[PRIVACY_CONTACT_EMAIL]-} ]] ||
+      fail 'Public signups require Google and versioned legal documents with a privacy contact.'
+  fi
   [[ ${config_values[AUTH_SECRET]-} =~ ^[a-fA-F0-9]{64}$ &&
      ${config_values[CONTACT_PHONE_ENCRYPTION_KEY]-} =~ ^[a-zA-Z0-9_-]{43}$ ]] ||
     fail 'Invalid first-access secrets.'

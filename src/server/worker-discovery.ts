@@ -1,4 +1,4 @@
-import { and, asc, eq, ilike, inArray, isNotNull, ne } from "drizzle-orm";
+import { and, asc, eq, ilike, inArray, isNotNull, isNull, ne } from "drizzle-orm";
 import { database } from "@/db/client";
 import { availabilityExceptions, availabilityWindows, functionCatalog, profiles, users, workerFunctions } from "@/db/schema";
 import { isAvailableForShift, parseRequestedShift, reserveRecentProfileExposure, type DatedAvailabilityException, type WeeklyAvailability } from "@/domain/worker-discovery";
@@ -24,6 +24,8 @@ export async function getWorkerRecommendations(
   const db = database();
   const clauses = [
     eq(users.worker, true),
+    isNull(users.suspendedAt),
+    isNull(users.deletedAt),
     eq(workerFunctions.active, true),
     eq(functionCatalog.active, true),
     isNotNull(profiles.displayName),

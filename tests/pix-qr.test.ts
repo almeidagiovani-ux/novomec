@@ -33,7 +33,7 @@ test("código estático: campos na ordem, sem valor (campo 54) e com CRC confer�
   assert.match(payload, /26360014br\.gov\.bcb\.pix011411222333000181/);
   assert.match(payload, /52040000530398658\d\dBR/);
   assert.doesNotMatch(payload, /54\d\d\d+\.\d\d58/);
-  assert.match(payload, /5913FREELA LIMEIRA6007LIMEIRA62070503\*\*\*6304[0-9A-F]{4}$/);
+  assert.match(payload, /5914FREELA LIMEIRA6007LIMEIRA62070503\*\*\*6304[0-9A-F]{4}$/);
   assert.equal(payload.slice(-4), crc16(payload.slice(0, -4)));
 });
 

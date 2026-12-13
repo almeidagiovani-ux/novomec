@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { getPublicSiteOrigin } from "@/domain/seo-policy";
+import { privacyContact } from "@/domain/legal";
 import { HeroCarousel } from "./_components/hero-carousel";
 import { Icon } from "./_components/icons";
 import { heroSlides } from "./_lib/hero-slides";
@@ -114,7 +115,7 @@ export default function Home() {
           <p className={styles.sectionEyebrow}>Confiança e limites</p>
           <h2 id="trust-title">Um combinado claro evita surpresa.</h2>
           <p>
-            Função, horário e valor ficam juntos. Seleção não é confirmação: o compromisso depende do aceite. Nesta prévia ainda não há pagamentos, avaliações nem histórico de comparecimento.
+            Função, horário e valor ficam juntos. O compromisso depende do aceite dos dois lados. Depois do turno, cada parte pode registrar como foi o trabalho.
           </p>
         </div>
       </section>
@@ -147,6 +148,8 @@ export default function Home() {
         <nav aria-label="Rodapé">
           <a href="#como-funciona">Como funciona</a>
           <Link href="/vagas">Vagas</Link>
+          <Link href="/apoie">Apoie</Link>
+          {privacyContact(process.env.PRIVACY_CONTACT_EMAIL) && <><Link href="/privacidade">Privacidade</Link><Link href="/termos">Termos</Link></>}
           <Link href="/entrar">Entrar</Link>
         </nav>
       </footer>
