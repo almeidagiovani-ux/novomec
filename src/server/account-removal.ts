@@ -1,7 +1,6 @@
 import { and, eq, inArray, or } from "drizzle-orm";
 import { database } from "@/db/client";
 import * as schema from "@/db/schema";
-import { removeProfilePhoto } from "@/server/profile-photo";
 
 const removed = "Conta excluída";
 const erased = "Mensagem removida após a exclusão da conta.";
@@ -63,7 +62,10 @@ export async function removeAccount(userId: string) {
       inArray(schema.phoneShareConsents.commitmentId, tx.select({ id: schema.commitments.id }).from(schema.commitments)
         .where(or(eq(schema.commitments.hirerUserId, userId), eq(schema.commitments.workerUserId, userId)))),
     ));
-    if (profile?.photo) await removeProfilePhoto(profile.photo);
+    if (profile?.photo) {
+      const { removeProfilePhoto } = await import("@/server/profile-photo");
+      await removeProfilePhoto(profile.photo);
+    }
     return true;
   });
 }

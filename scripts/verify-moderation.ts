@@ -199,7 +199,7 @@ try {
   assert.match(await (await request("/avisos", "worker")).text(), /Decisão da moderação/);
 
   const deletePage = await request("/conta/excluir", "worker");
-  assert.equal(deletePage.status, 200);
+  assert.equal(deletePage.status, 200, serverError);
   const deleteHtml = await deletePage.text();
   const deleteForm = serverAction(deleteHtml, "confirm");
   deleteForm.set("confirm", "EXCLUIR");
