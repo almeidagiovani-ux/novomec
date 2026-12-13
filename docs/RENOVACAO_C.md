@@ -21,7 +21,7 @@ As regras ficam em `src/domain/discovery.ts`, com testes em `tests/discovery.tes
 - **Contagem de candidaturas por vaga em Minhas vagas:** ficou de fora para não conflitar com o PR #4, que criou as regras compartilhadas de candidato revisável. Entra depois do merge, usando a mesma regra.
 - **Painel de filtros no desktop:** usa o mesmo `<details>` do celular, aberto quando há filtro ativo. Funciona sem JavaScript.
 - **Conversas, perfil e avisos (§6.2):** não foram tocados neste recorte.
-- **Capturas dos cartões de vaga:** a base local de demonstração está sem vagas abertas. Ela também está sem a tabela `vacancy_action_limits` (migração 0017), e `npm run db:migrate` não aplica nada nela. Por isso publicar pela tela local falha com "Não foi possível publicar agora". O erro vem do banco local, não do código: a produção tem 0000–0018 aplicadas. As capturas mostram vazio, filtros, erro de vaga encerrada, nova vaga, interesses, minhas vagas e compromissos.
+- **Banco local de demonstração (resolvido em 13/12):** a migração 0018 (um modo por conta) parava num usuário local não fictício com os dois modos. Como o Drizzle aplica as pendentes numa transação só, 0016–0018 voltavam juntas, e por isso faltava a `vacancy_action_limits` (0017). Deixei essa conta só no modo contratar e guardei os valores originais em `Novomec-arquivos-pessoais/backup-banco-demo-20261213/`. Depois apliquei 0016–0018 e o seed, e publiquei duas vagas pela tela. As capturas agora mostram cartões reais de demonstração.
 
 ## Capturas
 
