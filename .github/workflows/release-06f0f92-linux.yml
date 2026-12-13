@@ -15,6 +15,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 3
       - uses: actions/setup-node@v4
         with:
           node-version: 24.23.0
@@ -23,8 +24,8 @@ jobs:
           NEXT_TELEMETRY_DISABLED: "1"
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD^)" = 06f0f922d465662ae8cebbe1d702b4240584b792
-          test "$(git diff --name-only HEAD^ HEAD)" = .github/workflows/release-06f0f92-linux.yml
+          test "$(git merge-base HEAD 06f0f922d465662ae8cebbe1d702b4240584b792)" = 06f0f922d465662ae8cebbe1d702b4240584b792
+          test "$(git diff --name-only 06f0f922d465662ae8cebbe1d702b4240584b792 HEAD)" = .github/workflows/release-06f0f92-linux.yml
           mkdir "$RUNNER_TEMP/delivery" "$RUNNER_TEMP/source"
           node scripts/package-linux.mjs --out "$RUNNER_TEMP/delivery/source.tar.gz"
           python3 -B deploy/linux/archive-check.py verified-release "$RUNNER_TEMP/delivery/source.tar.gz"
