@@ -1,0 +1,44 @@
+.page { width: min(100% - 2rem, 40rem); margin: 0 auto; padding: 1.25rem 0 2.5rem; display: grid; gap: 1rem; }
+.back { display: inline-flex; align-items: center; gap: .35rem; color: var(--color-action-ink); font-weight: 700; text-decoration: none; min-height: var(--touch); width: fit-content; }
+.back svg { transform: rotate(180deg); }
+.header { display: grid; gap: .6rem; }
+.eyebrow { margin: 0; color: var(--color-accent-text); font-size: .8rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.header h1 { margin: 0; font-size: clamp(1.6rem, 5vw, 2rem); line-height: 1.15; color: var(--color-text-primary); }
+.shift { display: grid; gap: .3rem; padding: .9rem 1rem; border-radius: var(--radius-card); background: var(--color-surface-default); border: 1px solid var(--color-border-decorative); color: var(--color-text-secondary); }
+.shift strong { color: var(--color-text-primary); }
+.shift span { display: inline-flex; align-items: center; gap: .4rem; }
+.lead { margin: 0; color: var(--color-text-secondary); line-height: 1.5; }
+.form, .card { display: grid; gap: 1rem; padding: 1.1rem; border-radius: var(--radius-card); background: var(--color-surface-default); border: 1px solid var(--color-border-decorative); box-shadow: var(--shadow-raised); }
+.card h2 { margin: 0; font-size: 1.1rem; }
+.choice { border: 0; margin: 0; padding: 0; display: grid; gap: .5rem; }
+.choice legend { font-weight: 800; color: var(--color-text-primary); margin-bottom: .5rem; padding: 0; }
+.hint { margin: -.35rem 0 0; color: var(--color-text-secondary); font-size: .9rem; }
+.options { display: flex; flex-wrap: wrap; gap: .5rem; }
+.option { position: relative; display: inline-flex; }
+.option input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.option span { display: inline-flex; align-items: center; min-height: var(--touch); padding: 0 1rem; border-radius: var(--radius-chip); border: 1.5px solid var(--color-border-control); background: var(--color-surface-default); color: var(--color-text-primary); font-weight: 700; transition: background var(--motion-fast), color var(--motion-fast), border-color var(--motion-fast); }
+.option input:checked + span { background: var(--color-action-primary); border-color: var(--color-action-primary); color: var(--color-on-action); }
+.option input:focus-visible + span { outline: 3px solid var(--color-action-focus); outline-offset: 2px; }
+/* Pontualidade e "como combinado" só quando a pessoa compareceu; sem JS, o servidor ignora o resto. */
+.ifPresent { display: grid; gap: 1rem; }
+.form:has(input[name="attendance"]:not([value="compareceu"]):checked) .ifPresent { display: none; }
+.ifPending { display: none; }
+.form:has(input[name="payment"][value="ainda_nao_venceu"]:checked) .ifPending { display: grid; }
+.field { display: grid; gap: .35rem; font-weight: 700; color: var(--color-text-primary); }
+.field textarea, .field input { font: inherit; font-weight: 400; padding: .7rem .8rem; border-radius: var(--radius-input); border: 1.5px solid var(--color-border-control); background: var(--color-surface-default); color: var(--color-text-primary); min-height: var(--touch); }
+.field small { font-weight: 400; color: var(--color-text-secondary); }
+.primary, .secondary { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; min-height: 3rem; padding: 0 1.25rem; border-radius: var(--radius-button); font: inherit; font-weight: 800; cursor: pointer; }
+.primary { border: 0; background: var(--color-action-primary); color: var(--color-on-action); }
+.primary:hover { background: var(--color-action-primary-hover); }
+.secondary { border: 1.5px solid var(--color-action-primary); background: var(--color-surface-default); color: var(--color-action-ink); }
+.answers { margin: 0; display: grid; gap: .5rem; }
+.answers div { display: flex; justify-content: space-between; gap: 1rem; padding: .6rem 0; border-bottom: 1px solid var(--color-border-decorative); }
+.answers dt { color: var(--color-text-secondary); }
+.answers dd { margin: 0; font-weight: 800; text-align: right; }
+.meta { margin: 0; color: var(--color-text-secondary); font-size: .92rem; }
+.note { margin: 0; display: flex; gap: .5rem; align-items: flex-start; padding: .85rem 1rem; border-radius: var(--radius-card); background: var(--color-action-soft); color: var(--color-action-ink); }
+.status { margin: 0; padding: .85rem 1rem; border-radius: var(--radius-card); background: var(--color-status-success-soft); color: var(--color-status-success); font-weight: 700; }
+.error { margin: 0; padding: .85rem 1rem; border-radius: var(--radius-card); background: var(--color-accent-soft); color: var(--color-status-danger); font-weight: 700; }
+.inline { display: grid; gap: .75rem; padding-top: .5rem; border-top: 1px solid var(--color-border-decorative); }
+.contest summary { cursor: pointer; font-weight: 800; color: var(--color-action-ink); min-height: var(--touch); display: flex; align-items: center; }
+.contest form { display: grid; gap: .75rem; margin-top: .5rem; }

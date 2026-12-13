@@ -6,6 +6,7 @@ import { requestConversationAction } from "@/app/conversas/actions";
 import { selectionBlockReason } from "@/domain/commitment-rules";
 import { readProfileForUser } from "@/server/profile";
 import { listActiveCandidatesForOwner } from "@/server/commitments";
+import { workerCountsLabel } from "@/domain/trust";
 import styles from "@/app/vagas/vacancies.module.css";
 
 const levelLabel = { iniciante: "Iniciante", intermediario: "Intermediário", experiente: "Experiente" } as const;
@@ -62,6 +63,7 @@ export default async function VacancyCandidatesPage({
         </div>
         <h2>{candidate.displayName || "Perfil profissional"}</h2>
         <p className={styles.business}>{candidate.functionName} · {levelLabel[candidate.experienceLevel]}</p>
+        <p className={styles.nextStep}>{candidate.trustCounts ? workerCountsLabel(candidate.trustCounts) : "Sem histórico"}</p>
         <div className={styles.details}><span>{candidate.neighborhood || "Bairro não informado"} · {candidate.city}</span><span>Interesse recebido {new Intl.DateTimeFormat("pt-BR", { dateStyle: "medium", timeStyle: "short", timeZone: "America/Sao_Paulo" }).format(candidate.interestedAt)}</span></div>
         <footer className={styles.cardFooter}>
           <div className={styles.actions}>

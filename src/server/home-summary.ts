@@ -7,6 +7,7 @@ import { getWorkStart } from "@/domain/commitment-rules";
 import { isAwaitingReturn, type NextActionInput } from "@/domain/next-action";
 import { countReviewableCandidatesForOwner, listCommitmentsForParticipant } from "@/server/commitments";
 import { profileAccountAllowed } from "@/server/profile";
+import { listPendingReports } from "@/server/trust";
 import { listInterestsForWorker, listVacanciesForOwner } from "@/server/vacancies";
 
 /** Modo da conta para a navegação. Consulta leve, sem carregar o perfil inteiro. */
@@ -27,13 +28,15 @@ export async function readHomeSummary(userId: string, mode: AccountMode, now = n
   // Primeiro compromisso aguardando aceite do lado desta conta, para detalhar o cartão da próxima ação.
   const pendingSide = mode === "trabalhar" ? "trabalhador" : "contratante";
   const pending = commitments.find((item) => item.status === "aguardando_aceite" && item.side === pendingSide) ?? null;
+  const reports = await listPendingReports(userId, now);
+  const reportFields = { pendingReports: reports.length, reportHref: reports[0] ? `/compromissos/${reports[0].id}/relato` : undefined };
 
   if (mode === "trabalhar") {
     const interests = await listInterestsForWorker(userId);
     const active = interests.filter((item) => isAwaitingReturn(item, now));
     const input: NextActionInput = {
       mode, awaitingMyAcceptance, awaitingWorkerAcceptance,
-      activeInterests: active.length, interestsToReview: 0, publishedVacancies: 0,
+      activeInterests: active.length, interestsToReview: 0, publishedVacancies: 0, ...reportFields,
     };
     return { input, upcoming, pending, recentInterests: active.slice(0, 3), openVacancies: [] as Awaited<ReturnType<typeof listVacanciesForOwner>> };
   }
@@ -42,7 +45,7 @@ export async function readHomeSummary(userId: string, mode: AccountMode, now = n
   const openVacancies = owned.filter((item) => item.status === "aberta" && item.closesAt > now);
   const input: NextActionInput = {
     mode, awaitingMyAcceptance, awaitingWorkerAcceptance,
-    activeInterests: 0, interestsToReview, publishedVacancies: owned.length,
+    activeInterests: 0, interestsToReview, publishedVacancies: owned.length, ...reportFields,
   };
   return { input, upcoming, pending, recentInterests: [] as Awaited<ReturnType<typeof listInterestsForWorker>>, openVacancies: openVacancies.slice(0, 3) };
 }

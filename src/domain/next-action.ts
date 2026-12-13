@@ -24,7 +24,23 @@ export type NextActionInput = {
   interestsToReview: number;
   /** Vagas já publicadas pelo contratante, em qualquer estado. */
   publishedVacancies: number;
+  /** Recorte T: relatos pós-turno abertos que esta conta ainda não enviou. */
+  pendingReports?: number;
+  /** Link do primeiro relato pendente. */
+  reportHref?: string;
 };
+
+function reportAction(input: NextActionInput): NextAction | null {
+  const count = input.pendingReports ?? 0;
+  if (count <= 0) return null;
+  return {
+    kind: "report-pending",
+    title: count === 1 ? "Como foi o turno?" : `Como foram os ${count} turnos?`,
+    description: "Leva três toques. O outro lado só vê o seu relato depois de enviar o dele, ou quando o prazo de 7 dias acabar.",
+    primary: { label: "Relatar o turno", href: input.reportHref ?? "/compromissos" },
+    secondary: { label: "Ver agenda", href: "/compromissos" },
+  };
+}
 
 function plural(count: number, singular: string, many: string) {
   return count === 1 ? singular : many;
@@ -43,6 +59,8 @@ export function decideNextAction(input: NextActionInput): NextAction {
         secondary: { label: "Ver vagas", href: "/vagas" },
       };
     }
+    const workerReport = reportAction(input);
+    if (workerReport) return workerReport;
     if (input.activeInterests > 0) {
       return {
         kind: "worker-waiting",
@@ -70,6 +88,8 @@ export function decideNextAction(input: NextActionInput): NextAction {
       secondary: { label: "Publicar vaga", href: "/vagas/nova" },
     };
   }
+  const hirerReport = reportAction(input);
+  if (hirerReport) return hirerReport;
   if (input.awaitingWorkerAcceptance > 0) {
     return {
       kind: "hirer-waiting",

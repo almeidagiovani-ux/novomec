@@ -36,6 +36,7 @@
     "fixture:contact-phone": "tsx scripts/fixture-contact-phone.ts",
     "fixture:notifications": "tsx scripts/fixture-notifications.ts",
     "verify:discovery": "tsx scripts/verify-discovery.ts",
+    "verify:trust": "tsx scripts/verify-trust.ts",
     "verify:map": "node scripts/verify-map.mjs",
     "verify:vacancy-form": "node scripts/verify-vacancy-form.mjs"
   },

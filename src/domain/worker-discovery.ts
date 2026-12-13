@@ -101,29 +101,30 @@ export type ExposureCandidate = { userId: string; createdAt: Date | null };
 export type ExposureResult<T> = { candidate: T; reservedExposure: boolean };
 
 /**
- * After each four ordinary results, reserve the next slot for the most recently
- * created compatible profile. Null timestamps belong to the ordinary queue so
- * legacy rows are never falsely labelled as newly registered.
+ * Keeps the given order (D4 ranking, recorte T) and, after each four results,
+ * reserves the next slot for the most recently created compatible profile not
+ * shown yet. Null timestamps never take a reserved slot, so legacy rows are
+ * never falsely labelled as newly registered.
  */
 export function reserveRecentProfileExposure<T extends ExposureCandidate>(items: readonly T[], every = 5) {
-  const ordinary = items.filter((item) => !item.createdAt);
   const recent = items.filter((item) => item.createdAt).sort((a, b) =>
     (b.createdAt?.getTime() ?? 0) - (a.createdAt?.getTime() ?? 0) || a.userId.localeCompare(b.userId));
+  const used = new Set<T>();
   const result: ExposureResult<T>[] = [];
-  let ordinaryIndex = 0;
+  let orderIndex = 0;
   let recentIndex = 0;
   while (result.length < items.length) {
-    const shouldReserve = (result.length + 1) % every === 0 && recentIndex < recent.length;
-    if (shouldReserve) {
-      result.push({ candidate: recent[recentIndex]!, reservedExposure: true });
-      recentIndex += 1;
-    } else if (ordinaryIndex < ordinary.length) {
-      result.push({ candidate: ordinary[ordinaryIndex]!, reservedExposure: false });
-      ordinaryIndex += 1;
-    } else if (recentIndex < recent.length) {
-      result.push({ candidate: recent[recentIndex]!, reservedExposure: false });
-      recentIndex += 1;
+    while (recentIndex < recent.length && used.has(recent[recentIndex]!)) recentIndex += 1;
+    if ((result.length + 1) % every === 0 && recentIndex < recent.length) {
+      const candidate = recent[recentIndex]!;
+      used.add(candidate);
+      result.push({ candidate, reservedExposure: true });
+      continue;
     }
+    while (used.has(items[orderIndex]!)) orderIndex += 1;
+    const candidate = items[orderIndex]!;
+    used.add(candidate);
+    result.push({ candidate, reservedExposure: false });
   }
   return result;
 }

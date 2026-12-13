@@ -501,6 +501,8 @@ Antes de `db:setup`, `db:migrate`, `db:seed` ou fixtures: leia o script associad
 
 Cada item tem a minha recomendação. Nenhum entra no código sem aceite registrado em `docs/DECISIONS.md`.
 
+**Aceite registrado em 13/12/2026:** segundo o coordenador do projeto, Giovani aceitou R1–R13 com as recomendações abaixo ao responder “Siga com o plano” em 11/12/2026, às 20:09 UTC. R2–R6 estão detalhadas em `docs/DECISIONS.md`.
+
 | # | Decisão | Minha recomendação | Alternativa |
 |---|---|---|---|
 | R1 | Ordem do plano | Fase 0 primeiro, depois A → B → C → T → L → O → D → piloto. | Manter a ordem da versão 1 (A primeiro) e deixar confiança para depois do piloto. |

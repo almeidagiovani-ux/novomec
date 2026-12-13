@@ -295,6 +295,64 @@ export const commitmentEvents = pgTable("commitment_events", {
   index("commitment_events_timeline_idx").on(table.commitmentId, table.createdAt),
 ]);
 
+// Recorte T (RENOVACAO_REV2 §6.4): um relato por lado e compromisso, cego até a revelação.
+export type ShiftReportSide = "contratante" | "trabalhador";
+export const shiftReports = pgTable("shift_reports", {
+  id: uuid().defaultRandom().primaryKey(),
+  commitmentId: uuid("commitment_id").notNull().references(() => commitments.id, { onDelete: "restrict" }),
+  authorUserId: text("author_user_id").notNull().references(() => users.id, { onDelete: "restrict" }),
+  subjectUserId: text("subject_user_id").notNull().references(() => users.id, { onDelete: "restrict" }),
+  /** Lado de quem escreveu: contratante relata sobre o profissional e vice-versa. */
+  side: text().$type<ShiftReportSide>().notNull(),
+  attendance: text().$type<"compareceu" | "avisou" | "faltou">(),
+  punctuality: text().$type<"sim" | "atrasou_pouco" | "atrasou_muito">(),
+  asAgreed: text("as_agreed").$type<"sim" | "em_parte" | "nao">(),
+  payment: text().$type<"sim" | "ainda_nao_venceu" | "nao">(),
+  paymentDueDate: date("payment_due_date", { mode: "string" }),
+  paymentAnsweredAt: timestamp("payment_answered_at", { withTimezone: true, mode: "date" }),
+  functionAsAnnounced: text("function_as_announced").$type<"sim" | "nao">(),
+  conditionsRespected: text("conditions_respected").$type<"sim" | "nao">(),
+  /** Só a moderação vê, e só se houver denúncia. Nunca aparece para a outra parte. */
+  privateComment: text("private_comment"),
+  /** Peso do avaliador congelado no envio, a partir do histórico anterior ao aceite do compromisso. */
+  raterWeight: doublePrecision("rater_weight").notNull(),
+  formulaVersion: text("formula_version").notNull(),
+  submittedAt: timestamp("submitted_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
+}, (table) => [
+  unique("shift_reports_commitment_author_unique").on(table.commitmentId, table.authorUserId),
+  check("shift_reports_side_check", sql`${table.side} in ('contratante', 'trabalhador')`),
+  check("shift_reports_people_check", sql`${table.authorUserId} <> ${table.subjectUserId}`),
+  check("shift_reports_attendance_check", sql`${table.attendance} is null or ${table.attendance} in ('compareceu', 'avisou', 'faltou')`),
+  check("shift_reports_punctuality_check", sql`${table.punctuality} is null or ${table.punctuality} in ('sim', 'atrasou_pouco', 'atrasou_muito')`),
+  check("shift_reports_as_agreed_check", sql`${table.asAgreed} is null or ${table.asAgreed} in ('sim', 'em_parte', 'nao')`),
+  check("shift_reports_payment_check", sql`${table.payment} is null or ${table.payment} in ('sim', 'ainda_nao_venceu', 'nao')`),
+  check("shift_reports_yes_no_check", sql`(${table.functionAsAnnounced} is null or ${table.functionAsAnnounced} in ('sim', 'nao')) and (${table.conditionsRespected} is null or ${table.conditionsRespected} in ('sim', 'nao'))`),
+  check("shift_reports_shape_check", sql`(${table.side} = 'contratante' and ${table.attendance} is not null and ${table.payment} is null and ${table.functionAsAnnounced} is null and ${table.conditionsRespected} is null and ((${table.attendance} = 'compareceu') = (${table.punctuality} is not null and ${table.asAgreed} is not null))) or (${table.side} = 'trabalhador' and ${table.attendance} is null and ${table.punctuality} is null and ${table.asAgreed} is null and ${table.payment} is not null and ${table.functionAsAnnounced} is not null and ${table.conditionsRespected} is not null)`),
+  check("shift_reports_due_date_check", sql`(coalesce(${table.payment}, '') = 'ainda_nao_venceu') = (${table.paymentDueDate} is not null and ${table.paymentAnsweredAt} is null) or (${table.payment} in ('sim', 'nao') and ${table.paymentDueDate} is not null and ${table.paymentAnsweredAt} is not null)`),
+  check("shift_reports_comment_length", sql`${table.privateComment} is null or char_length(${table.privateComment}) <= 500`),
+  check("shift_reports_weight_check", sql`${table.raterWeight} in (0.5, 1)`),
+  index("shift_reports_subject_idx").on(table.subjectUserId, table.side, table.submittedAt),
+]);
+
+export type ShiftReportContestStatus = "aberta" | "mantido" | "removido";
+export const shiftReportContests = pgTable("shift_report_contests", {
+  id: uuid().defaultRandom().primaryKey(),
+  reportId: uuid("report_id").notNull().references(() => shiftReports.id, { onDelete: "restrict" }),
+  contesterUserId: text("contester_user_id").notNull().references(() => users.id, { onDelete: "restrict" }),
+  reason: text().notNull(),
+  status: text().$type<ShiftReportContestStatus>().notNull().default("aberta"),
+  createdAt: timestamp("created_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
+  decidedAt: timestamp("decided_at", { withTimezone: true, mode: "date" }),
+  decidedByUserId: text("decided_by_user_id").references(() => users.id, { onDelete: "restrict" }),
+  decisionReason: text("decision_reason"),
+}, (table) => [
+  unique("shift_report_contests_report_unique").on(table.reportId),
+  check("shift_report_contests_status_check", sql`${table.status} in ('aberta', 'mantido', 'removido')`),
+  check("shift_report_contests_reason_length", sql`char_length(${table.reason}) between 10 and 500`),
+  check("shift_report_contests_decision_check", sql`(${table.status} = 'aberta' and ${table.decidedAt} is null and ${table.decidedByUserId} is null) or (${table.status} <> 'aberta' and ${table.decidedAt} is not null and ${table.decidedByUserId} is not null and ${table.decisionReason} is not null)`),
+  index("shift_report_contests_status_idx").on(table.status, table.createdAt),
+]);
+
 export type InternalNotificationKind =
   | "candidatura_recebida"
   | "conversa_solicitada"

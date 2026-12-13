@@ -14,6 +14,7 @@ import {
 import { commitmentAcceptanceBlockReason, commitmentCancellationBlockReason, selectionBlockReason, snapshotCommitmentTerms } from "@/domain/commitment-rules";
 import { profileAccountAllowed } from "@/server/profile";
 import { insertNotificationWithPush } from "@/server/push-outbox";
+import { trustSummaries } from "@/server/trust";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
@@ -107,7 +108,9 @@ export async function listActiveCandidatesForOwner(userId: string, vacancyId: st
     .leftJoin(conversations, eq(conversations.interestId, vacancyInterests.id))
     .where(and(...candidateClauses))
     .orderBy(asc(vacancyInterests.createdAt), asc(profiles.displayName));
-  return { vacancy, candidates: candidates.filter((candidate) => profileAccountAllowed(candidate.demo)) };
+  const visible = candidates.filter((candidate) => profileAccountAllowed(candidate.demo));
+  const trust = await trustSummaries(visible.map((candidate) => candidate.userId));
+  return { vacancy, candidates: visible.map((candidate) => ({ ...candidate, trustCounts: trust.get(candidate.userId)?.worker ?? null })) };
 }
 
 export async function selectCandidateForOwner(userId: string, vacancyId: string, interestId: string, now = new Date()) {

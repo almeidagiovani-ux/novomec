@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { readProfileForUser } from "@/server/profile";
 import { getWorkerDiscoveryFunctions, getWorkerRecommendations } from "@/server/worker-discovery";
+import { workerCountsLabel } from "@/domain/trust";
 import styles from "./professionals.module.css";
 
 export const metadata = privatePageMetadata;
@@ -88,7 +89,7 @@ export default async function ProfessionalsPage({ searchParams }: { searchParams
           <strong>Sinais desta indicação</strong>
           <ul>{item.reasons.length ? item.reasons.map((reason) => <li key={reason}>{reason}</li>) : <li>Funções e horários foram informados no perfil; ajuste os filtros para comparar uma necessidade específica.</li>}</ul>
         </div>
-        <p className={styles.reputation}>Sem histórico de serviços confirmados na plataforma</p>
+        <p className={styles.reputation}>{item.trustCounts ? workerCountsLabel(item.trustCounts) : "Sem histórico"}</p>
       </article>)}
     </div> : <div className={styles.empty}>
       <h2>{hasFilters ? "Nenhum perfil corresponde a esses filtros" : "Ainda não há perfis compatíveis para mostrar"}</h2>
