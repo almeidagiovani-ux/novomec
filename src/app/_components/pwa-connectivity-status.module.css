@@ -3,16 +3,16 @@
   top: 0;
   z-index: 1000;
   margin: 0;
-  border-bottom: 1px solid #e4c78d;
+  border-bottom: 1px solid #ffd3bd;
   padding: .7rem max(1rem, calc((100vw - 76rem) / 2));
-  background: #fff6df;
-  color: #392b1c;
+  background: #ffeadf;
+  color: #b4410e;
   font-size: .9rem;
   line-height: 1.45;
   text-align: center;
 }
 
-.notice strong { color: #123b2a; }
+.notice strong { color: #1e1b4b; }
 
 @media (max-width: 520px) {
   .notice { padding: .7rem 1rem; text-align: left; }

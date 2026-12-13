@@ -2,6 +2,11 @@ import { publicListingMetadata } from "@/app/_lib/seo-metadata";
 import Link from "next/link";
 import { auth } from "@/auth";
 import { activeFilterChips, normalizeVacancyQuery, panelFilterCount, vacancyListHref } from "@/domain/discovery";
+import { functionIconFor, saoPauloDate, toggleQueryHref } from "@/domain/app-shell";
+import { CategoryIcon } from "@/app/_components/category-icon";
+import { Icon } from "@/app/_components/icons";
+import { ChipLink, SwitchLink } from "@/app/_components/ui/ui";
+import { VacancyCard } from "@/app/_components/vacancy-card";
 import { countOpenVacancies, getActiveVacancyFunctions, listOpenVacancies, type VacancyFilters } from "@/server/vacancies";
 import { readProfileForUser } from "@/server/profile";
 import { closeVacancyAction } from "./actions";
@@ -12,15 +17,6 @@ export const metadata = publicListingMetadata;
 
 type Query = { type?: string; function?: string; q?: string; city?: string; neighborhood?: string; date?: string; page?: string; publicada?: string; cancelada?: string };
 const PAGE_SIZE = 12;
-
-function formatAmount(cents: number) {
-  return new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(cents / 100);
-}
-
-function formatDate(value: string) {
-  return new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo", dateStyle: "full" })
-    .format(new Date(`${value}T12:00:00-03:00`));
-}
 
 export default async function VacanciesPage({ searchParams }: { searchParams: Promise<Query> }) {
   const query = await searchParams;
@@ -55,6 +51,12 @@ export default async function VacanciesPage({ searchParams }: { searchParams: Pr
   const chips = activeFilterChips(query, names);
   const panelCount = panelFilterCount(query);
   const currentHref = vacancyListHref(normalized, loaded?.page ?? requestedPage);
+  const now = new Date();
+  const today = saoPauloDate(now);
+  const quickQuery: Record<string, string | undefined> = {
+    q: normalized.q, type: normalized.type, function: normalized.function, city: normalized.city, neighborhood: normalized.neighborhood, date: normalized.date,
+  };
+  const onlyLimeira = (normalized.city ?? "").toLocaleLowerCase("pt-BR") === "limeira";
 
   return <section className={styles.page}>
     <header className={styles.intro}>
@@ -74,13 +76,34 @@ export default async function VacanciesPage({ searchParams }: { searchParams: Pr
 
     <form className={discovery.search} method="get" action="/vagas" role="search" aria-label="Buscar vagas">
       <div className={discovery.searchRow}>
-        <label className={discovery.searchField}>Função ou palavra-chave
+        <label className={discovery.searchField}><span className="srOnly">Função ou palavra-chave</span>
+          <Icon name="search" size={22} className={discovery.searchIcon} />
           <input type="search" name="q" maxLength={80} defaultValue={normalized.q ?? ""} placeholder="Ex.: auxiliar de cozinha" />
         </label>
+        {normalized.type && <input type="hidden" name="type" value={normalized.type} />}
+        {normalized.function && <input type="hidden" name="function" value={normalized.function} />}
+        {normalized.city && <input type="hidden" name="city" value={normalized.city} />}
+        {normalized.date && <input type="hidden" name="date" value={normalized.date} />}
         <button className={discovery.searchButton} type="submit">Buscar</button>
       </div>
+    </form>
+
+    <div className={discovery.quick}>
+      <nav className={discovery.quickChips} aria-label="Filtros rápidos">
+        <ChipLink href={toggleQueryHref("/vagas", quickQuery, "date", today)} icon="calendar" pressed={normalized.date === today}>Hoje</ChipLink>
+        <ChipLink href={toggleQueryHref("/vagas", quickQuery, "type", "diaria")} icon="clock" pressed={normalized.type === "diaria"}>Diária</ChipLink>
+        <ChipLink href={toggleQueryHref("/vagas", quickQuery, "type", "fixa")} icon="work" pressed={normalized.type === "fixa"}>Vaga fixa</ChipLink>
+        {functions.slice(0, 8).map((item) => <ChipLink key={item.slug} href={toggleQueryHref("/vagas", quickQuery, "function", item.slug)} pressed={normalized.function === item.slug}>
+          <span className={discovery.chipIcon} aria-hidden="true"><CategoryIcon name={functionIconFor(item.slug)} /></span>{item.name}
+        </ChipLink>)}
+      </nav>
+      <SwitchLink href={toggleQueryHref("/vagas", quickQuery, "city", "Limeira")} checked={onlyLimeira} label="Só em Limeira" icon="pin" />
+    </div>
+
+    <form className={discovery.filters} method="get" action="/vagas" aria-label="Mais filtros">
+      {normalized.q && <input type="hidden" name="q" value={normalized.q} />}
       <details className={discovery.panel} open={panelCount > 0 || undefined}>
-        <summary>Filtros{panelCount > 0 ? ` (${panelCount})` : ""}</summary>
+        <summary><Icon name="sliders" size={18} />Mais filtros{panelCount > 0 ? ` (${panelCount})` : ""}</summary>
         <div className={discovery.panelGrid}>
           <label>Função<select name="function" defaultValue={normalized.function ?? ""}><option value="">Todas as funções</option>{functions.map((item) => <option value={item.slug} key={item.slug}>{item.name}</option>)}</select></label>
           <label>Tipo<select name="type" defaultValue={normalized.type ?? ""}><option value="">Diária ou fixa</option><option value="diaria">Diária</option><option value="fixa">Vaga fixa</option></select></label>
@@ -106,21 +129,8 @@ export default async function VacanciesPage({ searchParams }: { searchParams: Pr
     </div> : <>
       <div className={styles.toolbar}><h2>{loaded.total} {loaded.total === 1 ? "vaga aberta" : "vagas abertas"}</h2>{loaded.pages > 1 && <span>Página {loaded.page} de {loaded.pages}</span>}</div>
       {loaded.items.length ? <div className={styles.grid}>
-        {loaded.items.map((item) => <article className={styles.card} key={item.id}>
-          <div className={styles.cardTop}><span className={styles.badge}>{item.type === "diaria" ? "Diária" : "Vaga fixa"}</span><span>{names.get(item.functionSlug) ?? item.functionName}</span>{item.demo && <span className={styles.demoBadge}>Demonstração fictícia</span>}</div>
-          <h2><Link className={styles.detailLink} href={`/vagas/${item.id}`}>{item.title}</Link></h2>
-          <p className={styles.business}>{item.establishmentName}</p>
-          <dl className={discovery.facts}>
-            <div><dt>Dia</dt><dd>{formatDate(item.workDate)}</dd></div>
-            <div><dt>Horário</dt><dd>{item.startsAt.slice(0, 5)}–{item.endsAt.slice(0, 5)}{item.endsNextDay ? " (+1 dia)" : ""}</dd></div>
-            <div><dt>Local</dt><dd>{item.neighborhood} · {item.city}</dd></div>
-          </dl>
-          <footer className={styles.cardFooter}>
-            <span className={styles.payment}>{formatAmount(item.amountCents)}{item.type === "diaria" ? " por diária" : " por período"}</span>
-            {item.ownerUserId === session?.user?.id && <form action={closeVacancyAction}><input type="hidden" name="vacancyId" value={item.id} /><button className={styles.close} type="submit">Encerrar vaga</button></form>}
-            <Link className={styles.secondary} href={`/vagas/${item.id}`} aria-label={`Ver detalhes: ${item.title}`}>Ver detalhes</Link>
-          </footer>
-        </article>)}
+        {loaded.items.map((item) => <VacancyCard key={item.id} item={{ ...item, functionName: names.get(item.functionSlug) ?? item.functionName }} now={now}
+          footer={item.ownerUserId === session?.user?.id ? <form action={closeVacancyAction}><input type="hidden" name="vacancyId" value={item.id} /><button className={styles.close} type="submit">Encerrar vaga</button></form> : undefined} />)}
       </div> : <div className={styles.empty}>
         <h2>{chips.length ? "Ainda não há vagas abertas com essa combinação." : "Ainda não há vagas abertas."}</h2>
         <p>{chips.length ? "Remova um filtro acima ou limpe todos para ver outras vagas." : "As vagas publicadas aparecem aqui enquanto o prazo estiver ativo. Não mostramos exemplos fictícios como oportunidades reais."}</p>

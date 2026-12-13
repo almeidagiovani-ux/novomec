@@ -43,7 +43,7 @@ test("rota de avisos distingue vazio, não lido, lido e mantém ações nativas 
   assert.match(actions, /onSubmit=\{markOwnAction\}/);
   assert.doesNotMatch(actions, /autoFocus/);
   assert.match(page, /id="notification-list-heading" tabIndex=\{-1\}/);
-  assert.match(account, /href="\/avisos">Avisos/);
+  assert.match(account, /href="\/avisos" aria-label=\{unreadText \? `Avisos: /);
   assert.match(service, /eq\(internalNotifications\.recipientUserId, userId\)/);
   assert.match(service, /eq\(internalNotifications\.id, notificationId\)/);
   assert.doesNotMatch(service, /phoneShareConsents|privatePhoneContacts|encryptedPhone|conversationMessages\.body/);

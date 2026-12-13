@@ -60,14 +60,14 @@ test("o cabeçalho mantém faixa sticky com marca e acesso", () => {
   assert.match(globalStyles, /\.siteHeader\s*\{[^}]*position:\s*sticky[^}]*top:\s*0[^}]*width:\s*100%/s);
 });
 
-test("tokens em camadas preservam a identidade do SSD", () => {
-  assert.match(layout, /Inter\(/);
-  assert.match(layout, /Sora\(/);
+test("tokens em camadas seguem a paleta Índigo + coral", () => {
+  // Paleta Índigo + coral e Plus Jakarta Sans, escolhidas em 13/12/2026 (docs/APP_SHELL.md).
+  assert.match(layout, /Plus_Jakarta_Sans\(/);
   assert.match(layout, /title: "Freela Limeira \| Diárias e vagas em Limeira e região"/);
-  assert.match(globalStyles, /--brand-bg:\s*#faf7f0/);
-  assert.match(globalStyles, /--brand-green:\s*#123b2a/);
-  assert.match(globalStyles, /--color-action-primary:\s*var\(--green-600\)/);
-  assert.match(globalStyles, /--green-600:\s*#176b4a/);
+  assert.match(globalStyles, /--mist-50:\s*#f3f4fa/);
+  assert.match(globalStyles, /--color-action-primary:\s*var\(--indigo-700\)/);
+  assert.match(globalStyles, /--indigo-700:\s*#4338ca/);
+  assert.match(globalStyles, /--color-accent-warm:\s*var\(--coral-700\)/);
   assert.match(globalStyles, /--radius-card:\s*16px/);
   assert.doesNotMatch(styles, /#[0-9a-f]{3,6}\b/i);
 });

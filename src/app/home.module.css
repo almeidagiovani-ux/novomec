@@ -147,7 +147,7 @@
 
 .exampleRole {
   color: var(--color-brand-ink);
-  font-family: var(--font-heading), Sora, sans-serif;
+  font-family: var(--font-interface), sans-serif;
   font-size: 1.125rem;
 }
 
@@ -233,7 +233,7 @@
 
 .stepNumber {
   color: var(--color-accent-text);
-  font-family: var(--font-heading), Sora, sans-serif;
+  font-family: var(--font-interface), sans-serif;
   font-size: 1.75rem;
   font-weight: 700;
   line-height: 1;

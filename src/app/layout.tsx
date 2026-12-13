@@ -1,19 +1,19 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
-import { Inter, Sora } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import { auth } from "@/auth";
 import { Icon } from "./_components/icons";
 import { HeaderAccessLink } from "./_components/header-access-link";
 import { PwaConnectivityStatus } from "./_components/pwa-connectivity-status";
 import { PwaRegistration } from "./_components/pwa-registration";
 import { AppNav } from "./_components/app-nav";
-import { readAccountMode } from "@/server/home-summary";
+import { readShellIdentity } from "@/server/home-summary";
 import { countUnreadNotifications } from "@/server/internal-notifications";
 import { getPublicSiteOrigin } from "@/domain/seo-policy";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-interface", display: "swap" });
-const sora = Sora({ subsets: ["latin"], variable: "--font-heading", display: "swap" });
+// Uma família só, pesos 400–800, para interface e títulos (docs/APP_SHELL.md).
+const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700", "800"], variable: "--font-interface", display: "swap" });
 
 const publicSiteOrigin = getPublicSiteOrigin(process.env.PUBLIC_SITE_URL, process.env.NODE_ENV);
 
@@ -42,16 +42,16 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#123B2A",
+  themeColor: "#1e1b4b",
   colorScheme: "light",
 };
 
 export default async function Layout({ children }: { children: React.ReactNode }) {
   const session = await auth();
   const userId = session?.user?.id;
-  const mode = userId ? await readAccountMode(userId) : null;
-  const unread = userId && mode ? await countUnreadNotifications(userId) : 0;
-  return <html lang="pt-BR" className={`${inter.variable} ${sora.variable}`} data-scroll-behavior="smooth"><body>
+  const identity = userId ? await readShellIdentity(userId) : null;
+  const unread = userId && identity ? await countUnreadNotifications(userId) : 0;
+  return <html lang="pt-BR" className={jakarta.variable} data-scroll-behavior="smooth"><body>
     <PwaRegistration />
     <PwaConnectivityStatus />
     <header className="siteHeader">
@@ -63,8 +63,8 @@ export default async function Layout({ children }: { children: React.ReactNode }
         <HeaderAccessLink authenticated={Boolean(session?.user)} unread={unread} />
       </div>
     </header>
-    <div className={mode ? "appShell" : undefined}>
-      {mode && <AppNav mode={mode} />}
+    <div className={identity ? "appShell" : undefined}>
+      {identity && <AppNav identity={identity} unread={unread} />}
       <main className="shell">{children}</main>
     </div>
   </body></html>;

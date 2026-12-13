@@ -67,9 +67,6 @@ export async function readProfileForUser(userId: string) {
     availabilityWindows: windows,
     establishment,
   });
-  if (!user.demo && (!profile?.postalCode || !profile.street || !profile.streetNumber || !profile.state)) {
-    missing.push("Informar endereço completo");
-  }
   if (!user.demo && user.hirer && (!establishment?.postalCode || !establishment.street || !establishment.streetNumber || !establishment.state)) {
     missing.push("Informar endereço do estabelecimento");
   }

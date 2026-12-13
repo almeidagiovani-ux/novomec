@@ -60,6 +60,8 @@ function readAddress(formData: FormData, prefix = ""): AddressDraft {
   };
 }
 
+const emptyAddress: AddressDraft = { postalCode: "", street: "", streetNumber: "", complement: "", neighborhood: "", city: "", state: "" };
+
 function resolveAddress(address: AddressDraft, resolved: BrazilianAddress): AddressDraft {
   return {
     postalCode: resolved.postalCode,
@@ -93,7 +95,9 @@ export async function saveProfileAction(_previousState: ProfileFormState, formDa
     const level = stringValue(formData, `function-${item.slug}`);
     return selected && level ? [{ slug: item.slug, level }] : [];
   });
-  const personalAddress = readAddress(formData);
+  // Endereço pessoal: só cidade e bairro (docs/APP_SHELL.md). CEP, rua e número não são mais pedidos
+  // nem alterados aqui; as colunas antigas ficam intactas até a limpeza do recorte L.
+  const personalAddress = { ...emptyAddress, city: stringValue(formData, "city") || "Limeira", neighborhood: stringValue(formData, "neighborhood") };
   const businessAddress = readAddress(formData, "establishment");
   const draft = {
     worker,
@@ -124,24 +128,7 @@ export async function saveProfileAction(_previousState: ProfileFormState, formDa
 
   const errors: Record<string, string> = {};
   if (!current.demo) {
-    const [personalResult, businessResult] = await Promise.all([
-      lookupBrazilianCep(personalAddress.postalCode),
-      hirer ? lookupBrazilianCep(businessAddress.postalCode) : Promise.resolve(null),
-    ]);
-
-    if (!personalResult.ok) errors.postalCode = personalResult.message;
-    else {
-      Object.assign(personalAddress, resolveAddress(personalAddress, personalResult.address));
-      draft.city = personalAddress.city;
-      draft.neighborhood = personalAddress.neighborhood;
-      draft.postalCode = personalAddress.postalCode;
-      draft.street = personalAddress.street;
-      draft.complement = personalAddress.complement;
-      draft.state = personalAddress.state;
-      if (!personalAddress.street) errors.street = "Informe o nome da rua ou avenida.";
-      if (!personalAddress.streetNumber) errors.streetNumber = "Informe o número do endereço.";
-      if (!personalAddress.neighborhood) errors.neighborhood = "Informe o bairro do endereço.";
-    }
+    const businessResult = hirer ? await lookupBrazilianCep(businessAddress.postalCode) : null;
 
     if (hirer && businessResult) {
       if (!businessResult.ok) errors.establishmentPostalCode = businessResult.message;
@@ -163,6 +150,11 @@ export async function saveProfileAction(_previousState: ProfileFormState, formDa
 
   const input = {
     ...draft,
+    postalCode: undefined,
+    street: undefined,
+    streetNumber: undefined,
+    complement: undefined,
+    state: undefined,
     functions,
     availabilityWindows: draft.availabilityWindows,
     availabilityExceptions: draft.availabilityExceptions,
