@@ -1,6 +1,17 @@
-* text=auto
-*.sh text eol=lf
-*.service text eol=lf
-*.sql text eol=lf
-Dockerfile text eol=lf
+# Texto sempre com LF no checkout, inclusive no Windows: o pacote Linux copia do
+# working tree e o instalador compara arquivos byte a byte (ex.: unidade systemd).
+* text=auto eol=lf
 *.ps1 text eol=crlf
+
+# Binários: sem conversão.
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.webp binary
+*.gif binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.pdf binary
+*.gz binary
+*.zip binary
