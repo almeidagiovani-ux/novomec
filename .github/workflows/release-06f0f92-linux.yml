@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          fetch-depth: 3
+          fetch-depth: 4
       - uses: actions/setup-node@v4
         with:
           node-version: 24.23.0
@@ -37,9 +37,17 @@ jobs:
           test -f .next-release/standalone/server.js
           mkdir -p .next-release/standalone/.next-release/static
           cp -a .next-release/static/. .next-release/standalone/.next-release/static/
-          cp -a public .next-release/standalone/public
-          test -z "$(find .next-release/standalone \( -name '.env*' -o -name 'client_secret*.json' -o -name 'seed.ts' -o -name 'fixture-*.ts' -o -type l \) -print -quit)"
-          tar --hard-dereference -czf "$RUNNER_TEMP/delivery/runtime.tar.gz" -C .next-release standalone
+          mkdir -p .next-release/standalone/public
+          cp -a public/. .next-release/standalone/public/
+          test -z "$(find .next-release/standalone \( -name '.env*' -o -name 'client_secret*.json' -o -name 'seed.ts' -o -name 'fixture-*.ts' \) -print -quit)"
+          python3 - <<'PY'
+          from pathlib import Path
+          root = Path.cwd()
+          for link in Path(".next-release/standalone").rglob("*"):
+              if link.is_symlink():
+                  assert link.resolve(strict=True).is_relative_to(root) and link.resolve().is_file(), link
+          PY
+          tar --dereference --hard-dereference -czf "$RUNNER_TEMP/delivery/runtime.tar.gz" -C .next-release standalone
           cd "$RUNNER_TEMP/delivery"
           printf '%s\n' 06f0f922d465662ae8cebbe1d702b4240584b792 > SOURCE-COMMIT
           sha256sum SOURCE-COMMIT source.tar.gz runtime.tar.gz > SHA256SUMS
