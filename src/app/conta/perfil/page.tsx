@@ -3,6 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { auth, signOut } from "@/auth";
 import { accountModeOf } from "@/domain/login-modes";
+import { readPixConfig } from "@/domain/pix";
 import { readProfileForUser } from "@/server/profile";
 import { canModerate } from "@/server/moderation";
 import { Icon } from "@/app/_components/icons";
@@ -69,6 +70,7 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
 
     <section className={styles.card} aria-labelledby="account-title">
       <SectionTitle id="account-title" icon="user">Conta</SectionTitle>
+      {readPixConfig(process.env) && <ListRow icon="heart" title="Apoiar via Pix" subtitle="Contribuição voluntária para a Freela Limeira" href="/apoie?voltar=perfil" />}
       {admin && <ListRow icon="shield" title="Moderação" subtitle="Analisar contestações" href="/admin" />}
       <form action={async () => {
         "use server";

@@ -17,6 +17,7 @@
 
 .columns { display: grid; gap: 1.25rem; }
 .main, .side { display: grid; gap: 1.25rem; align-content: start; min-width: 0; }
+.support { padding: .25rem .85rem; border: 1px solid var(--color-border-decorative); border-radius: 16px; background: var(--color-surface-default); }
 
 /* Cartão escuro da próxima ação. */
 .next { display: grid; gap: .7rem; border-radius: 20px; padding: clamp(1.15rem, 4vw, 1.6rem); background: var(--color-highlight); color: var(--color-on-highlight); box-shadow: var(--shadow-raised); }
