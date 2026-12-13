@@ -1,0 +1,73 @@
+name: Build Linux release 5076f3f
+
+on:
+  push:
+    branches: [codex/release-5076f3f-linux]
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.23.0
+      - name: Verify source and build sanitized release
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+        run: |
+          set -euo pipefail
+          test "$(git merge-base HEAD 5076f3f894e1c0746a1f964cf068a87e9eda3b1c)" = 5076f3f894e1c0746a1f964cf068a87e9eda3b1c
+          test "$(git diff --name-only 5076f3f894e1c0746a1f964cf068a87e9eda3b1c HEAD)" = .github/workflows/release-5076f3f-linux.yml
+          mkdir "$RUNNER_TEMP/delivery" "$RUNNER_TEMP/source"
+          node scripts/package-linux.mjs --out "$RUNNER_TEMP/delivery/source.tar.gz"
+          python3 -B deploy/linux/archive-check.py verified-release "$RUNNER_TEMP/delivery/source.tar.gz"
+          tar -xzf "$RUNNER_TEMP/delivery/source.tar.gz" -C "$RUNNER_TEMP/source"
+          cd "$RUNNER_TEMP/source"
+          npm ci --include=dev --include=optional --no-audit --no-fund
+          node -e 'require("sharp"); require("postgres"); require("next/package.json")'
+          npm run build:release
+          test -f .next-release/standalone/server.js
+          mkdir -p .next-release/standalone/.next-release/static
+          cp -a .next-release/static/. .next-release/standalone/.next-release/static/
+          mkdir -p .next-release/standalone/public
+          cp -a public/. .next-release/standalone/public/
+          test -z "$(find .next-release/standalone \( -name '.env*' -o -name 'client_secret*.json' -o -name 'seed.ts' -o -name 'fixture-*.ts' \) -print -quit)"
+          python3 - <<'PY'
+          from pathlib import Path
+          root = Path.cwd()
+          forbidden = {".env", ".git", "src", "deploy"}
+          runtime = Path(".next-release/standalone").resolve()
+          for link in runtime.rglob("*"):
+              if link.is_symlink():
+                  destination = link.resolve(strict=True)
+                  assert destination.is_relative_to(root), link
+                  assert not any(component in forbidden or component.startswith((".env.", "client_secret")) for component in destination.relative_to(root).parts), link
+                  assert not link.is_relative_to(destination), link
+          PY
+          tar --dereference --hard-dereference -czf "$RUNNER_TEMP/delivery/runtime.tar.gz" -C .next-release standalone
+          python3 - "$RUNNER_TEMP/delivery/runtime.tar.gz" <<'PY'
+          import sys, tarfile
+          with tarfile.open(sys.argv[1], "r:gz") as archive:
+              for member in archive:
+                  parts = member.name.split("/")
+                  assert member.isfile() or member.isdir(), member.name
+                  assert not any(p.startswith((".env", "client_secret")) or p in {"fixtures", "__fixtures__", ".git"} for p in parts), member.name
+          PY
+          cd "$RUNNER_TEMP/delivery"
+          printf '%s\n' 5076f3f894e1c0746a1f964cf068a87e9eda3b1c > SOURCE-COMMIT
+          sha256sum SOURCE-COMMIT source.tar.gz runtime.tar.gz > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: novomec-5076f3f-linux
+          path: ${{ runner.temp }}/delivery/
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
