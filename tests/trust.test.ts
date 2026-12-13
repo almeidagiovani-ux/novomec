@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
-  canAnswerPendingPayment, canContest, contestDeadline, d4Score, getWorkEnd, hirerCountsLabel, hirerOutcome, isLateCancellation,
+  canAnswerPendingPayment, canContest, contestAnchor, contestDeadline, d4Score, getWorkEnd, hirerCountsLabel, hirerOutcome, isLateCancellation,
   isRevealed, raterWeight, rankingScore, reportPhase, reportStatusView, reportWindow, revealedAt, validateHirerReport,
   validateWorkerReport, workerCountsLabel, workerOutcome, type TrustEvidence,
 } from "../src/domain/trust.ts";
@@ -162,4 +162,16 @@ test("migração 0019 é aditiva: só cria tabelas, chaves e índices novos", as
   assert.doesNotMatch(sql.replace(/ON (DELETE|UPDATE) (restrict|no action|cascade)/gi, ""), /\b(DROP|RENAME|ALTER COLUMN|DELETE|UPDATE|TRUNCATE)\b/i);
   assert.match(sql, /UNIQUE\("commitment_id","author_user_id"\)/);
   assert.match(sql, /shift_report_contests_report_unique" UNIQUE\("report_id"\)/);
+});
+
+test("R4: \"Não pagou\" respondido depois da revelação reabre a janela de contestação a partir da resposta", () => {
+  const revealed = new Date("2026-12-20T10:00:00Z");
+  const answeredAt = new Date("2027-01-10T12:00:00Z");
+  const unpaid = { side: "trabalhador" as const, attendance: null, payment: "nao" as const, subjectUserId: "h", paymentAnsweredAt: answeredAt };
+  const anchor = contestAnchor(revealed, unpaid);
+  assert.equal(anchor.toISOString(), answeredAt.toISOString());
+  assert.equal(canContest({ report: unpaid, userId: "h", revealed: anchor, now: new Date("2027-01-12T00:00:00Z"), alreadyContested: false }), true);
+  assert.equal(canContest({ report: unpaid, userId: "h", revealed: anchor, now: contestDeadline(answeredAt), alreadyContested: false }), false);
+  assert.equal(contestAnchor(revealed, { payment: "sim", paymentAnsweredAt: answeredAt }).toISOString(), revealed.toISOString());
+  assert.equal(contestAnchor(revealed, { payment: "nao", paymentAnsweredAt: null }).toISOString(), revealed.toISOString());
 });

@@ -163,6 +163,17 @@ export function contestDeadline(revealed: Date) {
   return new Date(revealed.getTime() + CONTEST_WINDOW_MS);
 }
 
+/**
+ * Momento a partir do qual a contestação conta. Normalmente é a revelação; se o
+ * "Não pagou" só foi respondido depois (pagamento que ainda não tinha vencido),
+ * a janela de 7 dias começa quando essa resposta fica visível.
+ */
+export function contestAnchor(revealed: Date, report: { payment: Payment | null; paymentAnsweredAt?: Date | null }): Date {
+  const answered = report.paymentAnsweredAt ?? null;
+  if (report.payment === "nao" && answered && answered > revealed) return answered;
+  return revealed;
+}
+
 export function canContest(input: {
   report: { side: ReportSide; attendance: Attendance | null; payment: Payment | null; subjectUserId: string };
   userId: string; revealed: Date; now: Date; alreadyContested: boolean;
