@@ -83,6 +83,7 @@ export default async function VacanciesPage({ searchParams }: { searchParams: Pr
         {normalized.type && <input type="hidden" name="type" value={normalized.type} />}
         {normalized.function && <input type="hidden" name="function" value={normalized.function} />}
         {normalized.city && <input type="hidden" name="city" value={normalized.city} />}
+        {normalized.neighborhood && <input type="hidden" name="neighborhood" value={normalized.neighborhood} />}
         {normalized.date && <input type="hidden" name="date" value={normalized.date} />}
         <button className={discovery.searchButton} type="submit">Buscar</button>
       </div>

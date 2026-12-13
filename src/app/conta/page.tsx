@@ -70,7 +70,8 @@ export default async function Account({ searchParams }: { searchParams: Promise<
     })),
     neighborhood: data.profile?.neighborhood ?? "",
   }) : null;
-  const pending = summary.pending;
+  // Só detalha o turno quando a próxima ação escolhida é sobre ele (aceite pendente).
+  const pending = next.kind === "worker-selected" || next.kind === "hirer-waiting" ? summary.pending : null;
   const pendingChip = pending ? dateChip(pending.workDate, now) : null;
   const shortcuts = mode === "trabalhar" ? workerShortcuts : hirerShortcuts;
 
