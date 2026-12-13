@@ -7,7 +7,7 @@ import { setTimeout as delay } from "node:timers/promises";
 import { connect } from "../src/db/client";
 import {
   commitments, conversationMessages, conversations, moderationActions, moderationNotices,
-  profiles, sessions, shiftReportContests, shiftReports, users, vacancies, vacancyInterests,
+  availabilityWindows, establishments, profiles, sessions, shiftReportContests, shiftReports, users, vacancies, vacancyInterests, workerFunctions,
 } from "../src/db/schema";
 import { contestReport, getReportContext, submitReport, trustSummaries } from "../src/server/trust";
 import { staticPixPayload, readPixConfig } from "../src/domain/pix";
@@ -61,6 +61,12 @@ try {
   await db.insert(profiles).values(Object.keys(tokens).map((role) => ({
     userId: ids[role]!, displayName: names[role], city: "Limeira", neighborhood: "Centro",
   })));
+  await db.insert(workerFunctions).values({ userId: ids.worker!, functionSlug: "garcom", level: "experiente", active: true });
+  await db.insert(availabilityWindows).values({ userId: ids.worker!, weekday: 5, startsAt: "18:00", endsAt: "23:00" });
+  await db.insert(establishments).values({
+    userId: ids.hirer!, name: "Bistrô fictício", city: "Limeira", neighborhood: "Centro",
+    postalCode: "00000000", street: "Rua fictícia", streetNumber: "10", state: "SP",
+  });
   await db.insert(sessions).values(Object.keys(tokens).map((role) => ({
     userId: ids[role]!, sessionToken: tokens[role]!, expires: new Date(now.getTime() + 3_600_000),
   })));
@@ -165,6 +171,21 @@ try {
   const pixHtml = await pix.text();
   assert.match(pixHtml, /QR Code do Pix de apoio/);
   assert.ok(pixHtml.includes(staticPixPayload(readPixConfig({ PIX_KEY: pixFixture })!)));
+  for (const role of ["worker", "hirer"]) {
+    for (const [accountPath, source, backLabel] of [["/conta", "inicio", "Voltar à minha conta"], ["/conta/perfil", "perfil", "Voltar ao perfil"]]) {
+      const account = await request(accountPath!, role);
+      assert.equal(account.status, 200, serverError);
+      const html = await account.text();
+      assert.match(html, /Apoiar via Pix/);
+      const href = `/apoie?voltar=${source}`;
+      assert.ok(html.includes(`href="${href}"`));
+      const support = await request(href, role);
+      assert.equal(support.status, 200);
+      const supportHtml = await support.text();
+      assert.ok(supportHtml.includes(`href="${accountPath}">${backLabel}</a>`));
+      assert.match(supportHtml, /QR Code do Pix de apoio/);
+    }
+  }
   for (const [path, title] of [["/privacidade", "Política de privacidade"], ["/termos", "Termos de uso"]]) {
     const draft = await request(path!);
     assert.equal(draft.status, 200);

@@ -5,12 +5,13 @@ import { accountModeOf } from "@/domain/app-nav";
 import { badgeText, dateChip, shiftLabel } from "@/domain/app-shell";
 import { decideNextAction } from "@/domain/next-action";
 import { buildWorkerHeadline } from "@/domain/profile-rules";
+import { readPixConfig } from "@/domain/pix";
 import { readHomeSummary } from "@/server/home-summary";
 import { countUnreadNotifications } from "@/server/internal-notifications";
 import { readProfileForUser } from "@/server/profile";
 import { listOpenVacancies } from "@/server/vacancies";
 import { Icon, type IconName } from "../_components/icons";
-import { Avatar, Chip, SectionTitle } from "../_components/ui/ui";
+import { Avatar, Chip, ListRow, SectionTitle } from "../_components/ui/ui";
 import { VacancyCard } from "../_components/vacancy-card";
 import styles from "./home.module.css";
 
@@ -162,5 +163,8 @@ export default async function Account({ searchParams }: { searchParams: Promise<
         </section>}
       </div>
     </div>
+    {readPixConfig(process.env) && <div className={styles.support}>
+      <ListRow icon="heart" title="Apoiar via Pix" subtitle="Contribuição voluntária para a Freela Limeira" href="/apoie?voltar=inicio" />
+    </div>}
   </div>;
 }

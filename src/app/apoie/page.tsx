@@ -9,14 +9,18 @@ import styles from "./support.module.css";
 
 export const metadata = { ...privatePageMetadata, title: "Apoie a Freela Limeira" };
 
-export default async function SupportPage() {
+export default async function SupportPage({ searchParams }: { searchParams: Promise<{ voltar?: string }> }) {
   await connection();
+  const { voltar } = await searchParams;
+  const back = voltar === "perfil" ? { href: "/conta/perfil", label: "Voltar ao perfil" }
+    : voltar === "inicio" ? { href: "/conta", label: "Voltar à minha conta" }
+      : { href: "/", label: "Voltar para o início" };
   const config = readPixConfig(process.env);
   const payload = config ? staticPixPayload(config) : null;
   const qr = payload ? qrSvgPath(encodeQr(payload)) : null;
 
   return <article className={styles.page}>
-    <Link className={styles.back} href="/">Voltar para o início</Link>
+    <Link className={styles.back} href={back.href}>{back.label}</Link>
     <header>
       <span className={styles.mark}><Icon name="heart" size={24} /></span>
       <h1>Apoie a Freela Limeira</h1>
