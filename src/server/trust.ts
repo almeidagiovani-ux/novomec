@@ -74,6 +74,7 @@ export async function getReportContext(userId: string, commitmentId: string, now
       counterpartName: side === "contratante" ? commitment.workerDisplayName : commitment.establishmentName,
     },
     side,
+    counterpartId: side === "contratante" ? commitment.workerUserId : commitment.hirerUserId,
     phase,
     window: info?.window ?? null,
     revealed,
@@ -81,11 +82,12 @@ export async function getReportContext(userId: string, commitmentId: string, now
     /** O meu relato, inteiro (inclusive o meu comentário privado). */
     mine: mine ? { ...publicReport(mine), privateComment: mine.privateComment } : null,
     /** O relato do outro lado só depois da revelação, sem comentário privado. */
-    theirs: revealed && theirs ? publicReport(theirs) : null,
+    theirs: revealed && theirs && !theirs.invalidatedAt ? publicReport(theirs) : null,
+    theirsRemoved: Boolean(revealed && theirs?.invalidatedAt),
     theirsSubmitted: Boolean(theirs),
     contestAboutMe: contestAboutMe ? { status: contestAboutMe.status, createdAt: contestAboutMe.createdAt } : null,
     contestOnMine: contestOnMine ? { status: contestOnMine.status, createdAt: contestOnMine.createdAt } : null,
-    canContest: Boolean(revealed && aboutMe && info && canContest({
+    canContest: Boolean(revealed && aboutMe && !aboutMe.invalidatedAt && info && canContest({
       report: { side: aboutMe.side, attendance: aboutMe.attendance, payment: aboutMe.payment, subjectUserId: aboutMe.subjectUserId },
       userId, revealed: info.revealedAt, now, alreadyContested: Boolean(contestAboutMe),
     })),
@@ -269,7 +271,7 @@ export async function trustSummaries(userIds: readonly string[], now = new Date(
     const info = revealInfo(commitment, own, now);
     if (!info?.revealed) continue;
     for (const report of own) {
-      if (excluded.has(report.id)) continue;
+      if (report.invalidatedAt || excluded.has(report.id)) continue;
       if (report.side === "contratante" && worker) {
         if (report.attendance === "compareceu") worker.worker.present += 1;
         if (report.attendance === "avisou") worker.worker.notices += 1;

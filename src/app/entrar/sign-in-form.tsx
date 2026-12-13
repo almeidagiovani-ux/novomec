@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Icon } from "../_components/icons";
 import type { AccountMode } from "@/domain/login-modes";
 import { startGoogleSignIn } from "./actions";
@@ -17,7 +18,7 @@ function GoogleMark() {
   );
 }
 
-export function GoogleSignInForm({ available }: { available: boolean }) {
+export function GoogleSignInForm({ available, termsVersion }: { available: boolean; termsVersion?: string }) {
   const [mode, setMode] = useState<AccountMode | null>(null);
 
   return (
@@ -54,6 +55,10 @@ export function GoogleSignInForm({ available }: { available: boolean }) {
         </p>
       </fieldset>
 
+      {available && termsVersion && <div>
+        <label className={styles.termsChoice}><input type="checkbox" name="acceptTerms" value={termsVersion} required />Aceito os termos de uso</label>
+        <p className={styles.modeHelp}>Leia os <Link href="/termos">termos de uso</Link> e a <Link href="/privacidade">política de privacidade</Link>.</p>
+      </div>}
       {available ? (
         <button className={styles.googleButton} type="submit" disabled={!mode}>
           <span className={styles.googleIcon}><GoogleMark /></span>

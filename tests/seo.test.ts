@@ -58,6 +58,7 @@ test("landing metadata describes the current preview without inventing a canonic
   assert.match(layout, /metadataBase: publicSiteOrigin \? new URL\(publicSiteOrigin\) : undefined/);
   assert.match(layout, /openGraph:/);
   assert.match(layout, /twitter:/);
-  assert.match(layout, /Pagamentos e avaliações ainda não estão disponíveis/);
+  assert.match(layout, /avaliações após o turno/);
+  assert.doesNotMatch(layout, /garanti[ar].*pagamento|processa pagamentos/i);
   assert.doesNotMatch(layout, /metadataBase:\s*new URL\("https?:/);
 });

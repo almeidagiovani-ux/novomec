@@ -155,7 +155,7 @@ export async function getConversationForParticipant(userId: string, conversation
     .innerJoin(vacancyInterests, eq(vacancyInterests.id, conversations.interestId))
     .innerJoin(vacancies, eq(vacancies.id, vacancyInterests.vacancyId))
     .innerJoin(functionCatalog, eq(functionCatalog.slug, vacancies.functionSlug))
-    .innerJoin(profiles, eq(profiles.userId, conversations.workerUserId))
+    .leftJoin(profiles, eq(profiles.userId, conversations.workerUserId))
     .where(and(
       eq(conversations.id, conversationId),
       eq(vacancyInterests.workerUserId, conversations.workerUserId),
@@ -181,6 +181,7 @@ export async function getConversationForParticipant(userId: string, conversation
 
   return {
     ...conversation,
+    workerDisplayName: conversation.workerDisplayName ?? "Conta excluída",
     side: conversation.hirerUserId === userId ? "contratante" as const : "trabalhador" as const,
     requesterSide: conversation.requestedByUserId === conversation.hirerUserId ? "contratante" as const : "trabalhador" as const,
     isBlocked: Boolean(block),
@@ -348,7 +349,7 @@ export async function listConversationsForParticipant(userId: string) {
     .innerJoin(vacancyInterests, eq(vacancyInterests.id, conversations.interestId))
     .innerJoin(vacancies, eq(vacancies.id, vacancyInterests.vacancyId))
     .innerJoin(functionCatalog, eq(functionCatalog.slug, vacancies.functionSlug))
-    .innerJoin(profiles, eq(profiles.userId, conversations.workerUserId))
+    .leftJoin(profiles, eq(profiles.userId, conversations.workerUserId))
     .where(or(eq(conversations.hirerUserId, userId), eq(conversations.workerUserId, userId)))
     .orderBy(desc(conversations.updatedAt), desc(conversations.id)).limit(50);
   const [actor] = await db.select({ demo: users.demo, worker: users.worker, hirer: users.hirer }).from(users).where(eq(users.id, userId)).limit(1);
@@ -362,7 +363,7 @@ export async function listConversationsForParticipant(userId: string) {
     establishmentName: row.establishmentName,
     side: row.hirerUserId === userId ? "contratante" as const : "trabalhador" as const,
     requesterSide: row.requestedByUserId === row.hirerUserId ? "contratante" as const : "trabalhador" as const,
-    counterpart: row.hirerUserId === userId ? row.workerDisplayName : row.establishmentName,
+    counterpart: row.hirerUserId === userId ? row.workerDisplayName ?? "Conta excluída" : row.establishmentName,
   }));
 }
 

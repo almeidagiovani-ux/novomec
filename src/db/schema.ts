@@ -13,6 +13,12 @@ export const users = pgTable("users", {
   worker: boolean().notNull().default(false),
   hirer: boolean().notNull().default(false),
   demo: boolean().notNull().default(false),
+  /** Recorte L: só vale junto com ADMIN_EMAILS na configuração do servidor. */
+  admin: boolean().notNull().default(false),
+  /** Suspensão pela moderação; a conta não entra e some das buscas. */
+  suspendedAt: timestamp("suspended_at", { withTimezone: true, mode: "date" }),
+  /** Exclusão pedida pela pessoa: dados pessoais apagados, histórico anonimizado. */
+  deletedAt: timestamp("deleted_at", { withTimezone: true, mode: "date" }),
 }, (table) => [
   check("users_at_most_one_mode", sql`not (${table.worker} and ${table.hirer})`),
 ]);
@@ -141,6 +147,8 @@ export const vacancies = pgTable("vacancies", {
   city: text().notNull(),
   neighborhood: text().notNull(),
   workplaceAddress: text("workplace_address"),
+  /** Recorte L: vaga ocultada pela moderação. */
+  hiddenAt: timestamp("hidden_at", { withTimezone: true, mode: "date" }),
   latitude: doublePrecision(),
   longitude: doublePrecision(),
   workDate: date("work_date", { mode: "string" }).notNull(),
@@ -318,6 +326,8 @@ export const shiftReports = pgTable("shift_reports", {
   raterWeight: doublePrecision("rater_weight").notNull(),
   formulaVersion: text("formula_version").notNull(),
   submittedAt: timestamp("submitted_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
+  /** Recorte L: relato invalidado pela moderação a partir de denúncia (sem contestação). */
+  invalidatedAt: timestamp("invalidated_at", { withTimezone: true, mode: "date" }),
 }, (table) => [
   unique("shift_reports_commitment_author_unique").on(table.commitmentId, table.authorUserId),
   check("shift_reports_side_check", sql`${table.side} in ('contratante', 'trabalhador')`),
@@ -351,6 +361,77 @@ export const shiftReportContests = pgTable("shift_report_contests", {
   check("shift_report_contests_reason_length", sql`char_length(${table.reason}) between 10 and 500`),
   check("shift_report_contests_decision_check", sql`(${table.status} = 'aberta' and ${table.decidedAt} is null and ${table.decidedByUserId} is null) or (${table.status} <> 'aberta' and ${table.decidedAt} is not null and ${table.decidedByUserId} is not null and ${table.decisionReason} is not null)`),
   index("shift_report_contests_status_idx").on(table.status, table.createdAt),
+]);
+
+// Recorte L (RENOVACAO_REV2 §6.5): aceite versionado, denúncias e trilha de moderação.
+export const termsAcceptances = pgTable("terms_acceptances", {
+  id: uuid().defaultRandom().primaryKey(),
+  userId: text("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  version: text().notNull(),
+  acceptedAt: timestamp("accepted_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
+}, (table) => [
+  unique("terms_acceptances_user_version_unique").on(table.userId, table.version),
+]);
+
+export type AbuseTargetKind = "vaga" | "perfil" | "conversa" | "relato";
+export type AbuseReason = "golpe" | "assedio" | "informacao_falsa" | "discriminacao" | "outro";
+export type AbuseReportStatus = "aberta" | "resolvida" | "descartada";
+export const abuseReports = pgTable("abuse_reports", {
+  id: uuid().defaultRandom().primaryKey(),
+  reporterUserId: text("reporter_user_id").notNull().references(() => users.id, { onDelete: "restrict" }),
+  targetKind: text("target_kind").$type<AbuseTargetKind>().notNull(),
+  targetId: text("target_id").notNull(),
+  /** Dono do conteúdo denunciado, resolvido no servidor no momento da denúncia. */
+  targetUserId: text("target_user_id").references(() => users.id, { onDelete: "restrict" }),
+  reason: text().$type<AbuseReason>().notNull(),
+  details: text(),
+  /** Só para conversa: trecho anexado no envio (últimas mensagens). É o único texto da conversa que a moderação vê. */
+  excerpt: text(),
+  status: text().$type<AbuseReportStatus>().notNull().default("aberta"),
+  createdAt: timestamp("created_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
+  resolvedAt: timestamp("resolved_at", { withTimezone: true, mode: "date" }),
+}, (table) => [
+  check("abuse_reports_kind_check", sql`${table.targetKind} in ('vaga', 'perfil', 'conversa', 'relato')`),
+  check("abuse_reports_reason_check", sql`${table.reason} in ('golpe', 'assedio', 'informacao_falsa', 'discriminacao', 'outro')`),
+  check("abuse_reports_status_check", sql`${table.status} in ('aberta', 'resolvida', 'descartada')`),
+  check("abuse_reports_details_length", sql`${table.details} is null or char_length(${table.details}) <= 500`),
+  check("abuse_reports_excerpt_kind", sql`${table.excerpt} is null or ${table.targetKind} = 'conversa'`),
+  check("abuse_reports_resolution_check", sql`(${table.status} = 'aberta') = (${table.resolvedAt} is null)`),
+  uniqueIndex("abuse_reports_open_once_idx").on(table.reporterUserId, table.targetKind, table.targetId).where(sql`${table.status} = 'aberta'`),
+  index("abuse_reports_status_created_idx").on(table.status, table.createdAt),
+]);
+
+export type ModerationActionType = "ocultar_vaga" | "suspender_conta" | "reativar_conta" | "invalidar_relato" | "manter_relato" | "encerrar_conversa" | "descartar_denuncia";
+/** Trilha imutável: o banco recusa UPDATE, e DELETE só depois de 6 meses (R10). */
+export const moderationActions = pgTable("moderation_actions", {
+  id: uuid().defaultRandom().primaryKey(),
+  adminUserId: text("admin_user_id").notNull().references(() => users.id, { onDelete: "restrict" }),
+  action: text().$type<ModerationActionType>().notNull(),
+  targetKind: text("target_kind").$type<AbuseTargetKind | "contestacao">().notNull(),
+  targetId: text("target_id").notNull(),
+  affectedUserId: text("affected_user_id").references(() => users.id, { onDelete: "restrict" }),
+  abuseReportId: uuid("abuse_report_id").references(() => abuseReports.id, { onDelete: "restrict" }),
+  contestId: uuid("contest_id").references(() => shiftReportContests.id, { onDelete: "restrict" }),
+  reason: text().notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
+}, (table) => [
+  check("moderation_actions_action_check", sql`${table.action} in ('ocultar_vaga', 'suspender_conta', 'reativar_conta', 'invalidar_relato', 'manter_relato', 'encerrar_conversa', 'descartar_denuncia')`),
+  check("moderation_actions_target_check", sql`${table.targetKind} in ('vaga', 'perfil', 'conversa', 'relato', 'contestacao')`),
+  check("moderation_actions_reason_length", sql`char_length(${table.reason}) between 10 and 500`),
+  index("moderation_actions_created_idx").on(table.createdAt),
+]);
+
+/** Aviso à pessoa afetada por uma ação de moderação (separado das notificações de domínio). */
+export const moderationNotices = pgTable("moderation_notices", {
+  id: uuid().defaultRandom().primaryKey(),
+  recipientUserId: text("recipient_user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  moderationActionId: uuid("moderation_action_id").notNull().references(() => moderationActions.id, { onDelete: "cascade" }),
+  message: text().notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
+  readAt: timestamp("read_at", { withTimezone: true, mode: "date" }),
+}, (table) => [
+  unique("moderation_notices_once").on(table.recipientUserId, table.moderationActionId),
+  index("moderation_notices_recipient_idx").on(table.recipientUserId, table.createdAt),
 ]);
 
 export type InternalNotificationKind =

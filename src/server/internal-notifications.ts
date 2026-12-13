@@ -5,6 +5,10 @@ import {
   conversationEvents,
   conversationMessages,
   internalNotifications,
+  moderationActions,
+  moderationNotices,
+  shiftReportContests,
+  shiftReports,
   vacancyInterests,
 } from "@/db/schema";
 import { presentInternalNotification } from "@/domain/internal-notification";
@@ -45,7 +49,7 @@ export async function listInternalNotifications(userId: string) {
   const targetMaps = [interestTargets, conversationTargets, messageTargets, commitmentTargets]
     .map((targets) => new Map(targets.map((target) => [target.sourceId, target.targetId])));
 
-  return rows.flatMap((row) => {
+  const notices = rows.flatMap((row) => {
     const sourceIndex = row.vacancyInterestId ? 0 : row.conversationEventId ? 1 : row.conversationMessageId ? 2 : 3;
     const sourceId = row.vacancyInterestId ?? row.conversationEventId ?? row.conversationMessageId ?? row.commitmentEventId;
     if (!sourceId) return [];
@@ -64,12 +68,43 @@ export async function listInternalNotifications(userId: string) {
       isRead: row.readAt !== null,
     }];
   });
+  const moderation = await db.select({
+    id: moderationNotices.id,
+    message: moderationNotices.message,
+    createdAt: moderationNotices.createdAt,
+    readAt: moderationNotices.readAt,
+    commitmentId: shiftReports.commitmentId,
+  }).from(moderationNotices)
+    .innerJoin(moderationActions, eq(moderationActions.id, moderationNotices.moderationActionId))
+    .leftJoin(shiftReportContests, eq(shiftReportContests.id, moderationActions.contestId))
+    .leftJoin(shiftReports, eq(shiftReports.id, shiftReportContests.reportId))
+    .where(eq(moderationNotices.recipientUserId, userId))
+    .orderBy(desc(moderationNotices.createdAt), desc(moderationNotices.id))
+    .limit(INTERNAL_NOTIFICATIONS_PAGE_SIZE);
+
+  return [...notices, ...moderation.map((row) => ({
+    id: row.id,
+    title: row.commitmentId ? "Decisão sobre a contestação" : "Decisão da moderação",
+    message: row.message,
+    action: row.commitmentId ? "Ver relato do turno" : "Minha conta",
+    href: row.commitmentId ? `/compromissos/${row.commitmentId}/relato` : "/conta",
+    createdAt: row.createdAt,
+    readAt: row.readAt,
+    isRead: row.readAt !== null,
+  }))]
+    .sort((left, right) => right.createdAt.getTime() - left.createdAt.getTime() || right.id.localeCompare(left.id))
+    .slice(0, INTERNAL_NOTIFICATIONS_PAGE_SIZE);
 }
 
 export async function countUnreadNotifications(userId: string) {
-  const [result] = await database().select({ value: count() }).from(internalNotifications)
-    .where(and(eq(internalNotifications.recipientUserId, userId), isNull(internalNotifications.readAt)));
-  return result?.value ?? 0;
+  const db = database();
+  const [[internal], [moderation]] = await Promise.all([
+    db.select({ value: count() }).from(internalNotifications)
+      .where(and(eq(internalNotifications.recipientUserId, userId), isNull(internalNotifications.readAt))),
+    db.select({ value: count() }).from(moderationNotices)
+      .where(and(eq(moderationNotices.recipientUserId, userId), isNull(moderationNotices.readAt))),
+  ]);
+  return (internal?.value ?? 0) + (moderation?.value ?? 0);
 }
 
 export async function markNotificationReadForUser(userId: string, notificationId: string, now = new Date()) {
@@ -81,12 +116,25 @@ export async function markNotificationReadForUser(userId: string, notificationId
       isNull(internalNotifications.readAt),
     ))
     .returning({ id: internalNotifications.id });
-  return Boolean(updated);
+  if (updated) return true;
+  const [marked] = await database().update(moderationNotices).set({ readAt: now })
+    .where(and(
+      eq(moderationNotices.id, notificationId),
+      eq(moderationNotices.recipientUserId, userId),
+      isNull(moderationNotices.readAt),
+    ))
+    .returning({ id: moderationNotices.id });
+  return Boolean(marked);
 }
 
 export async function markAllNotificationsReadForUser(userId: string, now = new Date()) {
-  const updated = await database().update(internalNotifications).set({ readAt: now })
-    .where(and(eq(internalNotifications.recipientUserId, userId), isNull(internalNotifications.readAt)))
-    .returning({ id: internalNotifications.id });
-  return updated.length;
+  return database().transaction(async (tx) => {
+    const internal = await tx.update(internalNotifications).set({ readAt: now })
+      .where(and(eq(internalNotifications.recipientUserId, userId), isNull(internalNotifications.readAt)))
+      .returning({ id: internalNotifications.id });
+    const moderation = await tx.update(moderationNotices).set({ readAt: now })
+      .where(and(eq(moderationNotices.recipientUserId, userId), isNull(moderationNotices.readAt)))
+      .returning({ id: moderationNotices.id });
+    return internal.length + moderation.length;
+  });
 }

@@ -1,0 +1,62 @@
+.page {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: clamp(1rem, 4vw, 3rem) 0;
+  display: grid;
+  gap: 1.5rem;
+}
+.page h1 { margin: .75rem 0 .5rem; font-size: clamp(1.85rem, 5vw, 2.75rem); line-height: 1.1; }
+.page h2 { margin: 0; font-size: 1.2rem; }
+.page p { color: var(--color-text-secondary); }
+.page header p { max-width: 56ch; }
+.mark {
+  display: inline-grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 12px;
+  background: var(--color-accent-soft);
+  color: var(--color-accent-text);
+}
+.back { justify-self: start; align-content: center; min-height: var(--touch); color: var(--color-action-ink); }
+.card, .unavailable {
+  padding: clamp(1rem, 3vw, 1.75rem);
+  border: 1px solid var(--color-border-decorative);
+  border-radius: 16px;
+  background: var(--color-surface-default);
+}
+.card { display: grid; grid-template-columns: minmax(0, 14rem) minmax(0, 1fr); align-items: start; gap: 1.5rem; }
+.card p { margin: .5rem 0; }
+.qr { width: 100%; max-width: 14rem; height: auto; justify-self: center; }
+.copy { display: grid; gap: .5rem; }
+.copy label { font-size: .875rem; font-weight: 700; }
+.copy textarea {
+  width: 100%;
+  min-width: 0;
+  padding: .65rem;
+  resize: vertical;
+  border: 1px solid var(--color-border-control);
+  border-radius: 12px;
+  background: var(--color-surface-subtle);
+  color: var(--color-text-primary);
+  overflow-wrap: anywhere;
+  font-size: .85rem;
+}
+.copy button {
+  justify-self: start;
+  min-height: var(--touch);
+  padding: .65rem 1rem;
+  border: 0;
+  border-radius: 12px;
+  background: var(--color-action-primary);
+  color: var(--color-on-action);
+  font-weight: 700;
+  cursor: pointer;
+}
+.copy button:hover { background: var(--color-action-primary-hover); }
+.copy p { min-height: 1.5rem; margin: 0; font-size: .875rem; }
+.copy :focus-visible, .back:focus-visible { outline: 3px solid var(--color-action-focus); outline-offset: 3px; }
+
+@media (max-width: 600px) {
+  .card { grid-template-columns: minmax(0, 1fr); }
+}

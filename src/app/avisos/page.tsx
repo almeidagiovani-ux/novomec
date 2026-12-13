@@ -35,7 +35,7 @@ export default async function NoticesPage() {
     <header className={styles.header}>
       <p className={styles.eyebrow}>Atualizações da sua conta</p>
       <h1>Avisos</h1>
-      <p>Receba aqui atualizações sobre candidaturas, conversas e compromissos. O conteúdo das mensagens e seus dados de contato não aparecem nos avisos.</p>
+      <p>Receba aqui atualizações sobre candidaturas, conversas, compromissos e contestações. O conteúdo das mensagens e seus dados de contato não aparecem nos avisos.</p>
     </header>
 
     <PushPreference enabled={pushSettings.enabled} publicKey={pushSettings.publicKey} />
@@ -65,7 +65,7 @@ export default async function NoticesPage() {
       </li>)}
     </ol> : <div className={styles.empty}>
       <h2>Nenhum aviso por enquanto</h2>
-      <p>Quando houver uma atualização sobre candidatura, conversa ou compromisso, ela aparecerá aqui.</p>
+      <p>As atualizações da sua conta aparecerão aqui.</p>
       <Link className={styles.primary} href="/conta">Voltar à minha conta</Link>
     </div>}
   </section>;

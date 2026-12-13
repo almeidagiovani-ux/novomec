@@ -20,14 +20,14 @@ const publicSiteOrigin = getPublicSiteOrigin(process.env.PUBLIC_SITE_URL, proces
 export const metadata: Metadata = {
   metadataBase: publicSiteOrigin ? new URL(publicSiteOrigin) : undefined,
   title: "Freela Limeira | Diárias e vagas em Limeira e região",
-  description: "Prévia da Freela Limeira: perfis e vagas locais, conversas por aceite e compromissos bilaterais. Pagamentos e avaliações ainda não estão disponíveis.",
+  description: "Freela Limeira: vagas locais, conversas por aceite, compromissos bilaterais e avaliações após o turno.",
   robots: publicSiteOrigin ? { index: true, follow: true } : { index: false, follow: false },
   openGraph: {
     type: "website",
     locale: "pt_BR",
     siteName: "Freela Limeira",
     title: "Freela Limeira | Diárias e vagas em Limeira e região",
-    description: "Perfis e vagas locais, conversas por aceite e compromissos bilaterais. Prévia sem pagamentos ou avaliações.",
+    description: "Perfis e vagas locais, compromissos bilaterais e avaliações após o turno.",
   },
   twitter: {
     card: "summary",

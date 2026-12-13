@@ -90,6 +90,7 @@ export default async function ProfessionalsPage({ searchParams }: { searchParams
           <ul>{item.reasons.length ? item.reasons.map((reason) => <li key={reason}>{reason}</li>) : <li>Funções e horários foram informados no perfil; ajuste os filtros para comparar uma necessidade específica.</li>}</ul>
         </div>
         <p className={styles.reputation}>{item.trustCounts ? workerCountsLabel(item.trustCounts) : "Sem histórico"}</p>
+        {!item.demo && <Link className={styles.pageLink} href={`/denunciar?tipo=perfil&id=${encodeURIComponent(item.userId)}`}>Denunciar perfil</Link>}
       </article>)}
     </div> : <div className={styles.empty}>
       <h2>{hasFilters ? "Nenhum perfil corresponde a esses filtros" : "Ainda não há perfis compatíveis para mostrar"}</h2>

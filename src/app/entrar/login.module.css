@@ -281,3 +281,5 @@
   .googleButton:hover:not(:disabled),
   .googleButton:hover:not(:disabled) .buttonArrow { transform: none; }
 }
+.termsChoice { display: flex; align-items: center; gap: .65rem; min-height: 44px; font-weight: 700; }
+.termsChoice input { width: 1.2rem; height: 1.2rem; }

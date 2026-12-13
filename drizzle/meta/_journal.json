@@ -141,6 +141,13 @@
       "when": 1797124239084,
       "tag": "0019_shift_reports",
       "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1797125709126,
+      "tag": "0020_account_privacy_moderation",
+      "breakpoints": true
     }
   ]
 }

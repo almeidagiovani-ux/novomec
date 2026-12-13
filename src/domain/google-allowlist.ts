@@ -25,7 +25,14 @@ export function isGoogleProfileAllowed(
   providerAccountId: string,
   allowedEmails: ReadonlySet<string>,
 ): boolean {
-  if (!providerAccountId || profile?.sub !== providerAccountId || profile.email_verified !== true) return false;
-  const email = normalizeEmail(profile.email);
+  if (!isVerifiedGoogleProfile(profile, providerAccountId)) return false;
+  const email = normalizeEmail(profile?.email);
   return email !== null && allowedEmails.has(email);
+}
+
+export function isVerifiedGoogleProfile(
+  profile: { sub?: unknown; email?: unknown; email_verified?: unknown } | undefined,
+  providerAccountId: string,
+) {
+  return Boolean(providerAccountId && profile?.sub === providerAccountId && profile.email_verified === true && normalizeEmail(profile.email));
 }
