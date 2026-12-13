@@ -6,6 +6,8 @@ import { getWorkStart } from "@/domain/commitment-rules";
 import { commitmentNextStep, groupCommitments } from "@/domain/discovery";
 import { listCommitmentsForParticipant } from "@/server/commitments";
 import { readProfileForUser } from "@/server/profile";
+import { reportStatusesFor } from "@/server/trust";
+import { isLateCancellation, reportStatusLabel } from "@/domain/trust";
 import { acceptCommitmentAction, cancelCommitmentAction } from "./actions";
 import { requestConversationAction } from "@/app/conversas/actions";
 import { PhoneConsentPanel } from "@/app/contact-phone/phone-consent-panel";
@@ -34,7 +36,15 @@ export default async function CommitmentsPage({ searchParams }: { searchParams: 
   if (!profile || (!profile.worker && !profile.hirer)) redirect("/conta/perfil");
   const items = await listCommitmentsForParticipant(viewerId);
   const now = new Date();
+  const reportStatuses = await reportStatusesFor(viewerId, items, now);
   const groups = groupCommitments(items, now);
+  // Relato pendente é uma ação: sobe para o primeiro grupo.
+  for (const key of ["confirmados", "historico"] as const) {
+    const pending = groups[key].filter((item) => reportStatuses.get(item.id) === "pendente");
+    if (!pending.length) continue;
+    groups[key] = groups[key].filter((item) => !pending.includes(item));
+    groups.acao.push(...pending);
+  }
   const renderCard = (item: (typeof items)[number]) => {
     const starts = getWorkStart(item);
     const canAccept = item.side === "trabalhador" && item.status === "aguardando_aceite" && starts !== null && starts > now;
@@ -50,6 +60,8 @@ export default async function CommitmentsPage({ searchParams }: { searchParams: 
       return "Profissional cancelou antes do início";
     };
     const nextStep = commitmentNextStep(item, now);
+    const reportStatus = reportStatuses.get(item.id) ?? null;
+    const lateCancel = cancelledEvent ? isLateCancellation(item, cancelledEvent.createdAt) : false;
     return <article className={styles.card} key={item.id}>
       <div className={styles.cardTop}>
         <span className={styles.badge}>{status}</span>
@@ -57,6 +69,9 @@ export default async function CommitmentsPage({ searchParams }: { searchParams: 
       </div>
       <h2>{item.functionName}</h2>
       {nextStep && <p className={styles.nextStep}>{nextStep}</p>}
+      {reportStatus && reportStatus !== "aguardando_turno" && <p className={styles.nextStep}>
+        <Link href={`/compromissos/${item.id}/relato`}>{reportStatus === "pendente" ? "Como foi o turno? Relatar agora" : `${reportStatusLabel[reportStatus]} · ver relato`}</Link>
+      </p>}
       <p className={styles.business}>{item.side === "trabalhador" ? item.establishmentName : item.workerDisplayName}</p>
       <div className={styles.details}>
         <span>{formatDate(item.workDate)}</span>
@@ -105,12 +120,12 @@ export default async function CommitmentsPage({ searchParams }: { searchParams: 
         </form>}
         {canCancel && <form action={cancelCommitmentAction}>
           <input type="hidden" name="commitmentId" value={item.id} />
-          <p className={styles.mutedNote}>O cancelamento fica registrado, não reabre a vaga e não entra em reputação.</p>
+          <p className={styles.mutedNote}>O cancelamento fica registrado e não reabre a vaga. A menos de 12 horas do início, conta como “avisou que não iria” no histórico de quem cancelou.</p>
           <button className={styles.cancelAction} type="submit">Cancelar antes do início</button>
         </form>}
         {acceptanceExpired && <p className={styles.status} role="status">O horário de início passou sem confirmação bilateral. Esta proposta não pode mais ser aceita.</p>}
-        {item.status === "cancelado_antes_inicio" && <p className={styles.status} role="status">{cancelledEvent ? `${cancelledEvent.actor === "contratante" ? "O contratante" : "O profissional"} registrou o cancelamento antes do início.` : "Cancelamento antes do início registrado."} Não gera reputação nesta etapa.</p>}
-        {startedWithoutCancellation && <p className={styles.status} role="status">O período já começou; não é possível registrar um cancelamento pré-início. O fluxo para ocorrências após o início ainda não está disponível.</p>}
+        {item.status === "cancelado_antes_inicio" && <p className={styles.status} role="status">{cancelledEvent ? `${cancelledEvent.actor === "contratante" ? "O contratante" : "O profissional"} registrou o cancelamento antes do início.` : "Cancelamento antes do início registrado."} {lateCancel ? "Foi a menos de 12 horas do início: conta como aviso de ausência para quem cancelou." : "Com 12 horas ou mais de antecedência, não entra no histórico."}</p>}
+        {startedWithoutCancellation && <p className={styles.status} role="status">O período já começou; não é possível cancelar. Duas horas depois do fim, os dois lados relatam como foi o turno.</p>}
       </footer>
     </article>;
   };
@@ -124,7 +139,7 @@ export default async function CommitmentsPage({ searchParams }: { searchParams: 
     </header>
     {query.selecionado === "1" && <p className={styles.status} role="status">A vaga foi fechada e a proposta enviada à pessoa selecionada. O compromisso só fica confirmado após o aceite dela.</p>}
     {query.aceito === "1" && <p className={styles.status} role="status">Aceite registrado. O compromisso está confirmado pelos dois lados.</p>}
-    {query.cancelado === "1" && <p className={styles.status} role="status">Cancelamento antes do início registrado. A outra pessoa verá o estado e o histórico atualizados. A vaga não foi reaberta e este registro não entra em reputação.</p>}
+    {query.cancelado === "1" && <p className={styles.status} role="status">Cancelamento antes do início registrado. A outra pessoa verá o estado e o histórico atualizados. A vaga não foi reaberta. A menos de 12 horas do início, conta como aviso de ausência para quem cancelou.</p>}
     {query.conversa === "1" && <p className={styles.status} role="status">Solicitação de conversa registrada. A outra parte precisa aceitar antes que ela fique ativa.</p>}
     {query.erro === "conversa" && <p className={styles.formError} role="alert">Não foi possível solicitar ou alterar a conversa. Confira se você participa desta candidatura e atualize a página.</p>}
     {query.erro === "aceite" && <p className={styles.formError} role="alert">Não foi possível confirmar. A proposta pode ter mudado ou o horário do trabalho pode ter começado. Atualize a página e confira o estado atual.</p>}

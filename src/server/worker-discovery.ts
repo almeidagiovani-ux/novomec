@@ -3,6 +3,7 @@ import { database } from "@/db/client";
 import { availabilityExceptions, availabilityWindows, functionCatalog, profiles, users, workerFunctions } from "@/db/schema";
 import { isAvailableForShift, parseRequestedShift, reserveRecentProfileExposure, type DatedAvailabilityException, type WeeklyAvailability } from "@/domain/worker-discovery";
 import { profileAccountAllowed } from "@/server/profile";
+import { trustSummaries, workerRanking } from "@/server/trust";
 
 export type WorkerDiscoveryFilters = { functionSlug?: string; city?: string; neighborhood?: string; date?: string; startsAt?: string; endsAt?: string };
 export const WORKER_DISCOVERY_PAGE_SIZE = 12;
@@ -105,9 +106,15 @@ export async function getWorkerRecommendations(
       ...(parsedShift.requested ? ["Disponibilidade cobre o horário informado"] : []),
     ];
     return [{ ...candidate, windows, reasons }];
-  }).sort((a, b) => a.displayName.localeCompare(b.displayName, "pt-BR"));
+  });
+  // D4 (R6): a nota só pesa com 3 contrapartes diferentes; sem isso, base neutra. Empate por nome.
+  const trust = await trustSummaries(candidates.map((candidate) => candidate.userId));
+  const ranked = candidates.map((candidate) => {
+    const summary = trust.get(candidate.userId);
+    return { ...candidate, trustCounts: summary?.worker ?? null, ranking: workerRanking(summary, filters.functionSlug) };
+  }).sort((a, b) => b.ranking.score - a.ranking.score || a.displayName.localeCompare(b.displayName, "pt-BR"));
 
-  const ordered = reserveRecentProfileExposure(candidates, 5);
+  const ordered = reserveRecentProfileExposure(ranked, 5);
   const total = ordered.length;
   const requestedPage = Math.max(1, Math.floor(page));
   const safePage = Math.min(requestedPage, Math.max(1, Math.ceil(total / WORKER_DISCOVERY_PAGE_SIZE)));

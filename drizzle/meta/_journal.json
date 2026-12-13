@@ -134,6 +134,13 @@
       "when": 1797016242059,
       "tag": "0018_exclusive_account_mode",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1797124239084,
+      "tag": "0019_shift_reports",
+      "breakpoints": true
     }
   ]
 }

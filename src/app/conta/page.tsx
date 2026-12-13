@@ -25,6 +25,7 @@ const kindLabel: Record<string, string> = {
   "hirer-waiting": "Aguardando aceite",
   "hirer-start": "Comece por aqui",
   "hirer-idle": "Tudo em dia",
+  "report-pending": "Relato do turno",
 };
 
 type Shortcut = { href: string; label: string; icon: IconName };

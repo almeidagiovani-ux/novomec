@@ -91,3 +91,13 @@ A Fase 0 pode ser revisada com as propostas abaixo. A escrita de código depende
 - A futura execução depende de infraestrutura e configuração pelo proprietário: host, proteção de ingressos, hostname privado HTTPS, OAuth, segredos, digest das imagens e cópia de backup independente. Esta rodada não acessou AWS, DNS, credenciais, serviços pagos ou provedores externos.
 - Para a prévia privada, demo/seeds, Maps, Web Push e indexação pública permanecem desligados; app só escuta no loopback do host, Postgres não publica porta, fotos e banco usam armazenamento persistente e a migração roda em serviço one-shot separado.
 - O histórico Git local não tem commit-base confiável. O pacote é rastreado por hash de conteúdo, não por commit assinado; não criar commits automaticamente para suprir essa lacuna.
+
+## Recorte T: confiança pós-turno (RENOVACAO_REV2 §13) — 13/12/2026
+
+Fonte do aceite: o coordenador do projeto informou que Giovani aceitou as recomendações R1–R13 em 11/12/2026, às 20:09 UTC, quando respondeu “Siga com o plano” depois de receber a Rev. 2. Esta sessão registrou o aceite em 13/12/2026, sem ver a mensagem original. Valem para o recorte T:
+
+- **R2.** A confiança pós-turno entra antes do piloto, com o fluxo do §6.4.
+- **R3.** O relato abre 2 h depois do término congelado do compromisso confirmado e fica aberto por 7 dias.
+- **R4.** Quem recebe “Faltou sem avisar” ou “Não pagou” pode contestar em até 7 dias após a revelação. O relato contestado sai do cálculo até uma decisão humana registrada.
+- **R5 (altera a D2).** Cancelamento a menos de 12 h do início conta como “Avisou que não iria” para quem cancelou, nos dois lados. Com 12 h ou mais, segue sem efeito.
+- **R6.** A nota D4 só entra na ordenação com pelo menos 3 relatos elegíveis de contrapartes diferentes. As contagens aparecem desde o primeiro relato.

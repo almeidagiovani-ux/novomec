@@ -44,3 +44,13 @@ test("posições reservadas intercalam os cadastros mais recentes sem duplicar p
   assert.equal(new Set(result.map((entry) => entry.candidate.userId)).size, 12);
   assert.equal(result[0]?.reservedExposure, false);
 });
+
+test("recorte T: a ordem recebida (nota D4) é mantida fora das posições reservadas", () => {
+  const at = (day: number) => new Date(`2026-12-${String(day).padStart(2, "0")}T12:00:00Z`);
+  const byScore = [
+    { userId: "melhor", createdAt: at(1) }, { userId: "segundo", createdAt: at(2) }, { userId: "terceiro", createdAt: at(3) },
+    { userId: "quarto", createdAt: at(4) }, { userId: "quinto", createdAt: at(5) }, { userId: "novato", createdAt: at(9) },
+  ];
+  const result = reserveRecentProfileExposure(byScore, 5).map((entry) => `${entry.candidate.userId}${entry.reservedExposure ? "*" : ""}`);
+  assert.deepEqual(result, ["melhor", "segundo", "terceiro", "quarto", "novato*", "quinto"]);
+});
