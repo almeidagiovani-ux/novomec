@@ -4,28 +4,28 @@
 .inboxLink { display: inline-flex; min-height: 2.75rem; align-items: center; margin-bottom: 1rem; color: var(--brand-green); font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
 .card { min-width: 0; border: 1px solid var(--brand-border); border-radius: 1rem; padding: clamp(1.1rem, 4vw, 2rem); background: var(--brand-surface); box-shadow: 0 12px 28px rgb(42 38 31 / 7%); }
 .header { display: grid; justify-items: start; gap: .5rem; border-bottom: 1px solid var(--brand-border); padding-bottom: 1.2rem; }
-.eyebrow { margin: 0; color: #815817; font-size: .78rem; font-weight: 760; letter-spacing: .08em; text-transform: uppercase; }
-.status { display: inline-flex; min-height: 1.8rem; align-items: center; border: 1px solid #d9c28f; border-radius: 99px; padding: .2rem .65rem; background: #fff7e5; color: #684b16; font-size: .82rem; font-weight: 720; }
+.eyebrow { margin: 0; color: #b4410e; font-size: .78rem; font-weight: 760; letter-spacing: .08em; text-transform: uppercase; }
+.status { display: inline-flex; min-height: 1.8rem; align-items: center; border: 1px solid #ffd3bd; border-radius: 99px; padding: .2rem .65rem; background: #ffeadf; color: #b4410e; font-size: .82rem; font-weight: 720; }
 .header h1 { margin: .2rem 0 0; color: var(--brand-green); font-size: clamp(1.65rem, 5vw, 2.5rem); line-height: 1.12; letter-spacing: -.035em; overflow-wrap: anywhere; }
 .context, .counterpart { margin: 0; color: var(--brand-muted); line-height: 1.55; }
 .counterpart strong { color: var(--brand-graphite); }
-.notice { margin-top: 1.2rem; border: 1px solid #d8e2d9; border-radius: .85rem; padding: 1rem; background: #f4f8f3; }
+.notice { margin-top: 1.2rem; border: 1px solid #ebeafd; border-radius: .85rem; padding: 1rem; background: #ebeafd; }
 .notice h2, .history h2 { margin: 0 0 .45rem; color: var(--brand-green); font-size: 1.08rem; }
-.notice p { margin: .35rem 0 0; color: #4c5b51; line-height: 1.55; }
+.notice p { margin: .35rem 0 0; color: #545774; line-height: 1.55; }
 .actions { display: grid; gap: .8rem; margin-top: 1.2rem; border-bottom: 1px solid var(--brand-border); padding-bottom: 1.2rem; }
 .actions > p { margin: 0; color: var(--brand-muted); line-height: 1.55; }
 .buttons { display: flex; flex-wrap: wrap; gap: .7rem; }
 .primary, .secondary { display: inline-flex; min-height: 2.8rem; align-items: center; justify-content: center; border: 1px solid transparent; border-radius: .7rem; padding: .65rem 1rem; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
 .primary { background: var(--brand-green); color: #fff; }
 .secondary { border-color: var(--brand-border); background: #fff; color: var(--brand-green); }
-.success, .error { margin: 1rem 0 0; border-left: 3px solid #176b4a; padding: .7rem .85rem; background: #edf5ef; color: #164d35; line-height: 1.5; }
+.success, .error { margin: 1rem 0 0; border-left: 3px solid #4338ca; padding: .7rem .85rem; background: #ebeafd; color: #1e1b4b; line-height: 1.5; }
 .error { border-color: #b42318; background: #fff0ec; color: #84261d; }
 .history { margin-top: 1.2rem; }
 .history ol { display: grid; gap: .8rem; margin: 0; padding-left: 1.3rem; color: var(--brand-muted); }
 .history li { padding-left: .2rem; line-height: 1.5; }
 .history li strong, .history li span { display: block; }
 .history li strong { color: var(--brand-graphite); }
-.messages { margin-top: 1.25rem; border: 1px solid var(--brand-border); border-radius: .9rem; padding: clamp(.9rem, 3vw, 1.25rem); background: #fcfbf7; }
+.messages { margin-top: 1.25rem; border: 1px solid var(--brand-border); border-radius: .9rem; padding: clamp(.9rem, 3vw, 1.25rem); background: #ffeadf; }
 .messagesHeader { display: flex; justify-content: space-between; align-items: start; gap: .75rem; margin-bottom: .85rem; }
 .messagesHeader h2, .inboxHeader h1 { margin: 0; color: var(--brand-green); }
 .messagesHeader p, .inboxHeader > p:last-child { margin: .25rem 0 0; color: var(--brand-muted); line-height: 1.55; }
@@ -35,15 +35,15 @@
 .ownMessage { justify-content: flex-end; }
 .otherMessage { justify-content: flex-start; }
 .bubble { max-width: min(88%, 40rem); min-width: min(12rem, 100%); border: 1px solid var(--brand-border); border-radius: .85rem; padding: .7rem .85rem; background: #fff; overflow-wrap: anywhere; }
-.ownMessage .bubble { border-color: #b8d0bf; background: #edf5ef; }
+.ownMessage .bubble { border-color: #c7c9f5; background: #ebeafd; }
 .bubble strong { color: var(--brand-green); font-size: .84rem; }
 .bubble p { margin: .3rem 0; line-height: 1.55; white-space: pre-wrap; }
 .bubble time { color: var(--brand-muted); font-size: .75rem; }
-.emptyMessages, .readOnlyNotice, .blockedNotice { margin: 0 0 .9rem; border-radius: .75rem; padding: .85rem; background: #f2f0e8; color: var(--brand-muted); line-height: 1.55; }
+.emptyMessages, .readOnlyNotice, .blockedNotice { margin: 0 0 .9rem; border-radius: .75rem; padding: .85rem; background: #e3e5f0; color: var(--brand-muted); line-height: 1.55; }
 .blockedNotice { border: 1px solid #e2c6bd; background: #fff3ef; color: #84261d; }
 .composer { display: grid; gap: .55rem; border-top: 1px solid var(--brand-border); padding-top: 1rem; }
 .composer label { color: var(--brand-graphite); font-weight: 700; }
-.composer textarea { width: 100%; min-height: 6rem; resize: vertical; border: 1px solid #b9bdb5; border-radius: .65rem; padding: .75rem; background: #fff; color: var(--brand-graphite); font: inherit; line-height: 1.5; }
+.composer textarea { width: 100%; min-height: 6rem; resize: vertical; border: 1px solid #b9bcd0; border-radius: .65rem; padding: .75rem; background: #fff; color: var(--brand-graphite); font: inherit; line-height: 1.5; }
 .composer textarea:focus-visible { outline: 3px solid var(--brand-amber); outline-offset: 2px; border-color: var(--brand-green); }
 .composerFooter { display: flex; justify-content: space-between; align-items: center; gap: .8rem; }
 .composerFooter p { margin: 0; color: var(--brand-muted); font-size: .85rem; line-height: 1.45; }
@@ -65,7 +65,7 @@
 .inboxCard > a { justify-self: start; margin-top: .35rem; }
 .inboxCardTop { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .6rem; }
 .inboxCardTop time { color: var(--brand-muted); font-size: .8rem; }
-.emptyInbox { border: 1px dashed #b9bdb5; border-radius: .95rem; padding: clamp(1rem, 4vw, 2rem); background: #fcfbf7; }
+.emptyInbox { border: 1px dashed #b9bcd0; border-radius: .95rem; padding: clamp(1rem, 4vw, 2rem); background: #ffeadf; }
 .emptyInbox h2 { margin: 0; color: var(--brand-green); }
 .emptyInbox p { color: var(--brand-muted); line-height: 1.6; }
 .card :is(a, button):focus-visible { outline: 3px solid var(--brand-amber); outline-offset: 3px; }

@@ -3,9 +3,9 @@ import { test } from "node:test";
 import { accountModeOf, activeNavHref, navItemsFor, showsAppNav } from "../src/domain/app-nav.ts";
 import { decideNextAction, type NextActionInput } from "../src/domain/next-action.ts";
 
-test("cada modo tem quatro destinos fixos, sem misturar trabalho e contratação", () => {
-  assert.deepEqual(navItemsFor("trabalhar").map((item) => item.label), ["Início", "Vagas", "Interesses", "Compromissos"]);
-  assert.deepEqual(navItemsFor("contratar").map((item) => item.label), ["Início", "Minhas vagas", "Conversas", "Compromissos"]);
+test("cada modo tem cinco destinos fixos, sem misturar trabalho e contratação", () => {
+  assert.deepEqual(navItemsFor("trabalhar").map((item) => item.label), ["Início", "Vagas", "Interesses", "Agenda", "Perfil"]);
+  assert.deepEqual(navItemsFor("contratar").map((item) => item.label), ["Início", "Minhas vagas", "Conversas", "Agenda", "Perfil"]);
   assert.equal(accountModeOf({ worker: true, hirer: false }), "trabalhar");
   assert.equal(accountModeOf({ worker: false, hirer: true }), "contratar");
   assert.equal(accountModeOf({ worker: true, hirer: true }), null);
@@ -22,7 +22,8 @@ test("o item ativo é o prefixo mais específico", () => {
   const hirer = navItemsFor("contratar");
   assert.equal(activeNavHref(hirer, "/vagas/minhas/xyz/candidaturas"), "/vagas/minhas");
   assert.equal(activeNavHref(hirer, "/vagas/nova"), null);
-  assert.equal(activeNavHref(hirer, "/conta/perfil"), "/conta");
+  assert.equal(activeNavHref(hirer, "/conta/perfil"), "/conta/perfil");
+  assert.equal(activeNavHref(hirer, "/conta"), "/conta");
 });
 
 test("a navegação do app fica fora da landing e da entrada", () => {
@@ -68,7 +69,7 @@ test("layout liga a navegação só para conta com modo e o Início usa a próxi
   const layout = read("../src/app/layout.tsx");
   const home = read("../src/app/conta/page.tsx");
   const nav = read("../src/app/_components/app-nav.tsx");
-  assert.match(layout, /\{mode && <AppNav mode=\{mode\} \/>\}/);
+  assert.match(layout, /\{identity && <AppNav identity=\{identity\} unread=\{unread\} \/>\}/);
   assert.match(nav, /aria-current=\{active === item\.href \? "page" : undefined\}/);
   assert.match(nav, /if \(!showsAppNav\(pathname\)\) return null/);
   assert.match(home, /decideNextAction\(summary\.input\)/);

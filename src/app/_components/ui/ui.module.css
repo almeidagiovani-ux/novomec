@@ -1,0 +1,51 @@
+/* Componentes da casca do app. Só tokens de globals.css. Toques ≥ 44px. */
+
+.avatar { display: inline-grid; flex: 0 0 auto; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--color-action-soft); color: var(--color-action-ink); font-weight: 800; font-size: .95rem; letter-spacing: .01em; }
+.avatar[data-size="sm"] { width: 2.25rem; height: 2.25rem; font-size: .8rem; }
+.avatar[data-size="lg"] { width: 4rem; height: 4rem; font-size: 1.3rem; }
+
+.chip { display: inline-flex; align-items: center; gap: .3rem; min-height: 1.75rem; border-radius: var(--radius-chip); padding: .2rem .65rem; background: var(--color-surface-segment); color: var(--color-text-primary); font-size: .8rem; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.chip[data-tone="primary"] { background: var(--color-action-soft); color: var(--color-action-ink); }
+.chip[data-tone="accent"] { background: var(--color-accent-soft); color: var(--color-accent-text); }
+.chip[data-tone="success"] { background: var(--color-status-success-soft); color: var(--color-status-success); }
+
+.chipLink { display: inline-flex; flex: 0 0 auto; align-items: center; gap: .4rem; min-height: var(--touch); border: 1px solid var(--color-border-decorative); border-radius: var(--radius-chip); padding: .45rem .95rem; background: var(--color-surface-default); color: var(--color-text-primary); font-size: .9rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.chipLink:hover { border-color: var(--color-action-primary); color: var(--color-action-ink); }
+.chipLink[aria-current="true"] { border-color: var(--color-action-primary); background: var(--color-action-primary); color: var(--color-on-action); }
+.chipLink:focus-visible, .row:focus-visible, .segmented a:focus-visible, .switchRow:focus-visible, .switchButton:focus-visible { outline: 3px solid var(--color-action-focus); outline-offset: 2px; }
+
+.row { display: flex; align-items: center; gap: .85rem; min-height: 3.5rem; padding: .6rem .25rem; color: var(--color-text-primary); text-decoration: none; }
+a.row:hover .rowTitle { color: var(--color-action-ink); }
+.row + .row, .switchField + .switchField, .row + .switchField, .switchField + .row { border-top: 1px solid var(--color-border-decorative); }
+.row[data-tone="danger"] .rowTitle, .row[data-tone="danger"] .rowIcon { color: var(--color-status-danger); }
+.row[data-tone="danger"] .rowIcon { background: #fdecea; }
+.rowIcon { display: inline-grid; flex: 0 0 auto; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 12px; background: var(--color-action-soft); color: var(--color-action-ink); }
+.rowText { display: grid; flex: 1 1 auto; gap: .1rem; min-width: 0; }
+.rowTitle { font-weight: 700; }
+.rowSubtitle { color: var(--color-text-secondary); font-size: .875rem; }
+.rowEnd { display: inline-flex; flex: 0 0 auto; align-items: center; color: var(--color-text-secondary); }
+
+.segmented { display: grid; grid-auto-columns: 1fr; grid-auto-flow: column; gap: .25rem; border-radius: 14px; padding: .25rem; background: var(--color-surface-segment); }
+.segmented a, .segmented label { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: var(--touch); border-radius: 11px; padding: .4rem .75rem; color: var(--color-text-secondary); font-size: .92rem; font-weight: 700; text-decoration: none; cursor: pointer; }
+.segmented a:hover, .segmented label:hover { color: var(--color-text-primary); }
+.segmented a[aria-current], .segmented label:has(input:checked) { background: var(--color-surface-default); color: var(--color-action-ink); box-shadow: 0 1px 3px rgba(20, 21, 46, .12); }
+.segmented input { position: absolute; opacity: 0; pointer-events: none; }
+.segmented label:has(input:focus-visible) { outline: 3px solid var(--color-action-focus); outline-offset: 2px; }
+
+.switchRow, .switchField { display: flex; align-items: center; gap: .75rem; min-height: var(--touch); color: var(--color-text-primary); font-weight: 700; text-decoration: none; }
+.switchRow { width: fit-content; border-radius: var(--radius-chip); padding: .3rem .4rem .3rem .9rem; background: var(--color-surface-default); border: 1px solid var(--color-border-decorative); }
+.switchField { padding: .6rem .25rem; }
+.switchButton { display: inline-flex; flex: 0 0 auto; min-width: var(--touch); min-height: var(--touch); align-items: center; justify-content: center; border: 0; border-radius: var(--radius-chip); background: transparent; cursor: pointer; }
+.track { position: relative; display: inline-block; flex: 0 0 auto; width: 2.75rem; height: 1.6rem; border-radius: var(--radius-chip); background: var(--color-track-off); transition: background-color var(--motion-fast) ease; }
+.thumb { position: absolute; top: .2rem; left: .2rem; width: 1.2rem; height: 1.2rem; border-radius: 50%; background: var(--white); box-shadow: 0 1px 3px rgba(20, 21, 46, .3); transition: transform var(--motion-fast) ease; }
+[aria-checked="true"] .track { background: var(--color-action-primary); }
+[aria-checked="true"] .thumb { transform: translateX(1.15rem); }
+
+.sectionTitle { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .5rem; }
+.sectionTitle h2 { display: inline-flex; align-items: center; gap: .55rem; margin: 0; font-size: 1.05rem; font-weight: 800; letter-spacing: -.01em; }
+.sectionTitle h2 > span { display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 10px; background: var(--color-action-soft); color: var(--color-action-ink); }
+.sectionTitle a { display: inline-flex; flex: 0 0 auto; align-items: center; min-height: var(--touch); white-space: nowrap; color: var(--color-action-ink); font-weight: 700; font-size: .9rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .track, .thumb { transition: none; }
+}

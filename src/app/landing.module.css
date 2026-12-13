@@ -1,15 +1,15 @@
 .landing {
   position: relative;
   isolation: isolate;
-  --forest: #123b2a;
-  --forest-deep: #0e3022;
-  --warm: #faf7f0;
+  --forest: #1e1b4b;
+  --forest-deep: #1e1b4b;
+  --warm: #f3f4fa;
   --paper: #ffffff;
-  --graphite: #20241f;
-  --muted: #5c665e;
-  --line: #e4ded2;
-  --amber: #d99a2b;
-  --amber-light: #edbd68;
+  --graphite: #14152e;
+  --muted: #545774;
+  --line: #e3e5f0;
+  --amber: #b4410e;
+  --amber-light: #ffeadf;
   padding-bottom: clamp(3rem, 7vw, 6rem);
   color: var(--graphite);
 }
@@ -76,7 +76,7 @@
 .heroIntro {
   max-width: 47ch;
   margin: 1.1rem 0 0;
-  color: #f2f3ed;
+  color: #f3f4fa;
   font-size: clamp(1rem, 1.4vw, 1.15rem);
   line-height: 1.6;
   text-wrap: pretty;
@@ -87,7 +87,7 @@
   margin: 1rem 0 0;
   border-left: 2px solid var(--amber);
   padding-left: .75rem;
-  color: #f5dfb4;
+  color: #ffd3bd;
   font-size: .87rem;
   line-height: 1.5;
 }
@@ -121,14 +121,14 @@
 .primaryCta:hover,
 .closingCta:hover {
   transform: translateY(-1px);
-  border-color: #f1ca7d;
-  background: #f1ca7d;
-  box-shadow: 0 8px 22px rgba(8, 32, 21, .22);
+  border-color: #ffd3bd;
+  background: #ffd3bd;
+  box-shadow: 0 8px 22px rgba(30, 27, 75, .22);
 }
 
 .heroFinePrint {
   margin: .8rem 0 0;
-  color: #e4e9e3;
+  color: #ebeafd;
   font-size: .84rem;
   line-height: 1.45;
 }
@@ -162,8 +162,8 @@
   z-index: 1;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(14, 48, 34, .92) 0%, rgba(14, 48, 34, .79) 31%, rgba(14, 48, 34, .52) 56%, rgba(14, 48, 34, .18) 100%),
-    linear-gradient(0deg, rgba(14, 48, 34, .42), transparent 44%, rgba(14, 48, 34, .14));
+    linear-gradient(90deg, rgba(30, 27, 75, .92) 0%, rgba(30, 27, 75, .79) 31%, rgba(30, 27, 75, .52) 56%, rgba(30, 27, 75, .18) 100%),
+    linear-gradient(0deg, rgba(30, 27, 75, .42), transparent 44%, rgba(30, 27, 75, .14));
   content: "";
   pointer-events: none;
 }
@@ -206,7 +206,7 @@
   border: 1px solid rgba(255, 255, 255, .66);
   border-radius: 999px;
   padding: .55rem .82rem;
-  background: rgba(14, 48, 34, .68);
+  background: rgba(30, 27, 75, .68);
   color: var(--paper);
   font: inherit;
   font-size: .76rem;
@@ -226,7 +226,7 @@
 }
 
 .sectionHeader { max-width: 43rem; margin: 0 auto 2rem; text-align: center; }
-.sectionHeader .sectionEyebrow { justify-content: center; color: #8d641c; }
+.sectionHeader .sectionEyebrow { justify-content: center; color: #b4410e; }
 
 .sectionHeader h2,
 .methodInner h2,
@@ -253,7 +253,7 @@
 
 .stepCard {
   min-width: 0;
-  border-top: 1px solid #d7d5ca;
+  border-top: 1px solid #e3e5f0;
   padding: 1.15rem .25rem .25rem;
 }
 
@@ -263,9 +263,9 @@
   min-height: 1.85rem;
   align-items: center;
   justify-content: center;
-  border: 1px solid #dfc78d;
+  border: 1px solid #ffd3bd;
   border-radius: 999px;
-  color: #805b18;
+  color: #b4410e;
   font-size: .75rem;
   font-weight: 750;
   letter-spacing: .05em;
@@ -286,7 +286,7 @@
 .methodInner .sectionEyebrow { color: var(--amber-light); }
 .methodInner h2 { max-width: 25ch; color: var(--paper); font-size: clamp(2.2rem, 5.3vw, 4rem); }
 .methodInner h2 span { color: var(--amber-light); }
-.methodCopy { max-width: 68ch; margin: 1rem 0 0; color: #e6eee7; font-size: 1rem; line-height: 1.65; }
+.methodCopy { max-width: 68ch; margin: 1rem 0 0; color: #ebeafd; font-size: 1rem; line-height: 1.65; }
 
 .closing {
   display: grid;
@@ -299,14 +299,14 @@
   border-radius: 1rem;
   padding: clamp(1.5rem, 4vw, 3rem);
   background: #ffffff;
-  box-shadow: 0 12px 32px rgba(32, 36, 31, .045);
+  box-shadow: 0 12px 32px rgba(20, 21, 46, .045);
 }
 
-.closingCopy .sectionEyebrow { color: #8d641c; }
+.closingCopy .sectionEyebrow { color: #b4410e; }
 .closing h2 { max-width: 17ch; color: var(--forest); }
 .closingCopy > p:last-child { max-width: 50ch; margin: .75rem 0 0; color: var(--muted); line-height: 1.6; }
 .closingCta { background: var(--forest); color: #ffffff; }
-.closingCta:hover { border-color: #338161; background: var(--forest-deep); }
+.closingCta:hover { border-color: #3730a3; background: var(--forest-deep); }
 .closingCta:focus-visible { outline-color: var(--forest); }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
@@ -334,8 +334,8 @@
   .heroFinePrint { max-width: 35ch; font-size: .79rem; }
   .heroMedia::after {
     background:
-      linear-gradient(180deg, rgba(14, 48, 34, .88) 0%, rgba(14, 48, 34, .72) 42%, rgba(14, 48, 34, .38) 100%),
-      linear-gradient(90deg, rgba(14, 48, 34, .42), rgba(14, 48, 34, .1));
+      linear-gradient(180deg, rgba(30, 27, 75, .88) 0%, rgba(30, 27, 75, .72) 42%, rgba(30, 27, 75, .38) 100%),
+      linear-gradient(90deg, rgba(30, 27, 75, .42), rgba(30, 27, 75, .1));
   }
   .imageCaption { right: .8rem; bottom: .75rem; left: .8rem; font-size: .7rem; }
   .imageNext { min-height: 2.35rem; gap: .35rem; padding-inline: .65rem; font-size: .68rem; }

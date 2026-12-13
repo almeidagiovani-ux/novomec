@@ -2,21 +2,25 @@
 // A renderização só filtra atalhos: a autorização continua em cada consulta e ação.
 
 export type AccountMode = "trabalhar" | "contratar";
-export type NavIcon = "home" | "search" | "heart" | "calendar" | "list" | "chat";
-export type NavItem = { href: string; label: string; icon: NavIcon };
+export type NavIcon = "home" | "search" | "heart" | "calendar" | "list" | "chat" | "user";
+/** Contador opcional ao lado do item (barra lateral) ou sobre o ícone (barra inferior). */
+export type NavBadgeKey = "interests" | "agenda" | "candidates";
+export type NavItem = { href: string; label: string; icon: NavIcon; badge?: NavBadgeKey };
 
 const workerItems: readonly NavItem[] = [
   { href: "/conta", label: "Início", icon: "home" },
   { href: "/vagas", label: "Vagas", icon: "search" },
-  { href: "/vagas/interesses", label: "Interesses", icon: "heart" },
-  { href: "/compromissos", label: "Compromissos", icon: "calendar" },
+  { href: "/vagas/interesses", label: "Interesses", icon: "heart", badge: "interests" },
+  { href: "/compromissos", label: "Agenda", icon: "calendar", badge: "agenda" },
+  { href: "/conta/perfil", label: "Perfil", icon: "user" },
 ];
 
 const hirerItems: readonly NavItem[] = [
   { href: "/conta", label: "Início", icon: "home" },
-  { href: "/vagas/minhas", label: "Minhas vagas", icon: "list" },
+  { href: "/vagas/minhas", label: "Minhas vagas", icon: "list", badge: "candidates" },
   { href: "/conversas", label: "Conversas", icon: "chat" },
-  { href: "/compromissos", label: "Compromissos", icon: "calendar" },
+  { href: "/compromissos", label: "Agenda", icon: "calendar", badge: "agenda" },
+  { href: "/conta/perfil", label: "Perfil", icon: "user" },
 ];
 
 export function accountModeOf(flags: { worker: boolean; hirer: boolean }): AccountMode | null {

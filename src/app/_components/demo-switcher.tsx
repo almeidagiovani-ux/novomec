@@ -139,9 +139,9 @@ export function DemoSwitcher() {
                   role="img"
                   aria-label="Logo fictícia do Bistrô Estação"
                 >
-                  <rect x="1" y="1" width="46" height="46" rx="14" fill="#123f34" />
-                  <circle cx="37" cy="11" r="3.5" fill="#e3aa51" />
-                  <text x="24" y="30" textAnchor="middle" fill="#fffaf0" fontSize="15" fontWeight="700" fontFamily="Arial, sans-serif">BE</text>
+                  <rect x="1" y="1" width="46" height="46" rx="14" fill="#1e1b4b" />
+                  <circle cx="37" cy="11" r="3.5" fill="#b4410e" />
+                  <text x="24" y="30" textAnchor="middle" fill="#ffeadf" fontSize="15" fontWeight="700" fontFamily="Arial, sans-serif">BE</text>
                 </svg>
               </div>
               <div className={styles.demoIdentityCopy}>

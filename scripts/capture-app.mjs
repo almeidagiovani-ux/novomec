@@ -19,7 +19,7 @@ for (const { profile, tag, pages } of plan) {
       await page.screenshot({ path: `docs/capturas/renovacao-b/${name}`, fullPage: true });
       const h1 = await page.locator("h1").count();
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
-      const current = await page.locator('nav.appNav a[aria-current="page"]').allInnerTexts();
+      const current = await page.locator('.bottomNav a[aria-current="page"], .railList a[aria-current="page"]').allInnerTexts();
       console.log(`${name}: h1=${h1} scrollHorizontal=${overflow} navAtivo=${JSON.stringify(current)}`);
     }
     await context.close();
