@@ -163,6 +163,52 @@
 .exampleTerms dt { display: inline-flex; align-items: center; gap: .3rem; color: var(--color-text-secondary); font-size: .75rem; }
 .exampleTerms dd { margin: 0; font-size: .9375rem; font-weight: 650; font-variant-numeric: tabular-nums; }
 
+/* Carrossel de exemplos ilustrativos (docs/HERO_CARROSSEL.md) */
+.carousel { min-width: 0; }
+.carouselLayer { opacity: 0; transition: opacity 500ms ease; }
+.heroMedia .carouselLayer { object-position: var(--hero-position, 78% center); }
+.carouselLayer[data-active="true"] { opacity: 1; }
+.carouselSlides { display: grid; }
+.carouselSlide { grid-area: 1 / 1; display: grid; gap: .5rem; opacity: 0; visibility: hidden; transition: opacity 500ms ease, visibility 0s linear 500ms; }
+.carouselSlide[data-active="true"] { opacity: 1; visibility: visible; transition: opacity 500ms ease; }
+.carouselControls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem .75rem; margin-top: .25rem; }
+.carouselToggle {
+  min-height: 2.75rem;
+  border: 1px solid var(--color-border-control);
+  border-radius: var(--radius-button);
+  padding: .35rem .9rem;
+  background: var(--color-surface-default);
+  color: var(--color-brand-ink);
+  font: inherit;
+  font-size: .875rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.carouselDots { display: flex; gap: .125rem; }
+.carouselDot {
+  position: relative;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.carouselDot::before {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: .625rem;
+  height: .625rem;
+  border: 2px solid var(--color-action-primary);
+  border-radius: var(--radius-chip);
+  transform: translate(-50%, -50%);
+  transition: background-color var(--motion-fast) ease, width var(--motion-fast) ease;
+}
+.carouselDot[aria-current="true"]::before { width: 1.5rem; background: var(--color-action-primary); }
+.carouselToggle:focus-visible, .carouselDot:focus-visible { outline: 3px solid var(--color-accent-warm); outline-offset: 2px; }
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
 /* Seções */
 .section { display: grid; gap: 2rem; }
 .sectionHeader { display: grid; gap: 0; }
@@ -337,6 +383,7 @@
   .hero, .split { grid-template-columns: 1fr; }
   .heroMedia { aspect-ratio: 16 / 11; }
   .heroImage { object-position: 60% center; }
+  .heroMedia .carouselLayer { object-position: var(--hero-position-mobile, 60% center); }
   .heroFigure { padding-bottom: 0; }
   .exampleCard { position: relative; right: auto; left: auto; margin: -3rem .75rem 0; }
   .steps { grid-template-columns: 1fr; gap: 1.25rem; }
@@ -350,6 +397,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .primaryCta, .secondaryCta { transition: none; }
+  .primaryCta, .secondaryCta, .carouselLayer, .carouselSlide, .carouselSlide[data-active="true"], .carouselDot::before { transition: none; }
   .primaryCta:hover { transform: none; }
 }

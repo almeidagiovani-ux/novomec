@@ -1,8 +1,9 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { getPublicSiteOrigin } from "@/domain/seo-policy";
+import { HeroCarousel } from "./_components/hero-carousel";
 import { Icon } from "./_components/icons";
+import { heroSlides } from "./_lib/hero-slides";
 import styles from "./home.module.css";
 
 const publicSiteOrigin = getPublicSiteOrigin(process.env.PUBLIC_SITE_URL, process.env.NODE_ENV);
@@ -73,28 +74,7 @@ export default function Home() {
           <p className={styles.finePrint}>Cada conta usa um único modo: trabalhar ou contratar.</p>
         </div>
 
-        <figure className={styles.heroFigure}>
-          <div className={styles.heroMedia}>
-            <Image
-              className={styles.heroImage}
-              src="/hero-cozinha.jpg"
-              alt=""
-              fill
-              sizes="(max-width: 900px) 100vw, 46vw"
-              preload
-              fetchPriority="high"
-            />
-          </div>
-          <figcaption className={styles.exampleCard} aria-label="Exemplo ilustrativo de vaga, não é uma vaga aberta">
-            <span className={styles.exampleTag}>Exemplo ilustrativo</span>
-            <strong className={styles.exampleRole}>Auxiliar de cozinha</strong>
-            <dl className={styles.exampleTerms}>
-              <div><dt><Icon name="pin" size={16} /><span>Local</span></dt><dd>Centro, Limeira</dd></div>
-              <div><dt><Icon name="clock" size={16} /><span>Horário</span></dt><dd>17h–23h</dd></div>
-              <div><dt><Icon name="money" size={16} /><span>Valor</span></dt><dd>R$ 120 pela diária</dd></div>
-            </dl>
-          </figcaption>
-        </figure>
+        <HeroCarousel slides={heroSlides} />
       </section>
 
       <section id="como-funciona" className={styles.section} aria-labelledby="steps-title">
