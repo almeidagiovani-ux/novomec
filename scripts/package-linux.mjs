@@ -5,6 +5,15 @@ import { dirname, isAbsolute, join, resolve, sep } from "node:path";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 
+const textExtensions = new Set([".sh", ".service", ".example", ".py", ".yml", ".yaml", ".md", ".json", ".ts", ".tsx", ".js", ".mjs", ".cjs", ".css", ".sql", ".conf", ".txt", ".html", ".webmanifest", ".svg"]);
+/** Arquivos de texto do pacote, por extensão ou nome conhecido. */
+function isTextPath(path) {
+  const name = path.split("/").pop() ?? "";
+  if (name === "Dockerfile" || name === ".dockerignore") return true;
+  const dot = name.lastIndexOf(".");
+  return dot > 0 && textExtensions.has(name.slice(dot).toLowerCase());
+}
+
 const root = resolve(fileURLToPath(new URL("..", import.meta.url)));
 const outputIndex = process.argv.indexOf("--out");
 const requestedOutput = outputIndex >= 0 ? process.argv[outputIndex + 1] : null;
@@ -111,6 +120,25 @@ try {
   if (files.some((path) => path.startsWith("src/app/dev/") || path.startsWith("src/app/api/demo/"))) {
     throw new Error("Development demo routes must not enter the Linux package.");
   }
+
+  // Quebras de linha do Windows quebram scripts e a comparação da unidade systemd no servidor.
+  // Normalizamos CRLF para LF nos arquivos de texto antes do manifesto (o repositório guarda LF).
+  let normalized = 0;
+  for (const path of files) {
+    if (!isTextPath(path)) continue;
+    const contents = await readFile(join(staging, path));
+    if (!contents.includes(13)) continue;
+    const text = contents.toString("utf8");
+    if (Buffer.from(text, "utf8").compare(contents) !== 0) throw new Error(`Text file is not valid UTF-8: ${path}`);
+    await writeFile(join(staging, path), text.replace(/\r\n/g, "\n"));
+    normalized += 1;
+  }
+  const crlfLeft = [];
+  for (const path of files.filter(isTextPath)) {
+    if ((await readFile(join(staging, path))).includes(13)) crlfLeft.push(path);
+  }
+  if (crlfLeft.length) throw new Error(`Carriage returns remain in text files: ${crlfLeft.join(", ")}`);
+  if (normalized) console.log(`Normalized CRLF to LF in ${normalized} text file(s).`);
 
   const manifest = [];
   for (const path of files) {

@@ -65,3 +65,13 @@ test("health endpoint reveals only a generic state and is not cacheable", () => 
   assert.match(route, /Cache-Control.*no-store/);
   assert.doesNotMatch(route, /error\.message|DATABASE_URL|password|endpoint/i);
 });
+
+test("pacote Linux sai com LF mesmo quando o checkout no Windows tem CRLF", () => {
+  const packager = read("scripts/package-linux.mjs");
+  const attributes = read(".gitattributes");
+  assert.match(attributes, /^\* text=auto eol=lf$/m);
+  assert.match(attributes, /^\*\.jpg binary$/m);
+  assert.match(packager, /function isTextPath/);
+  assert.match(packager, /"\.service", "\.example"/);
+  assert.match(packager, /Carriage returns remain in text files/);
+});
