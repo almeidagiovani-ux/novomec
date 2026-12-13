@@ -1,0 +1,51 @@
+name: Build Linux release 06f0f92
+
+on:
+  push:
+    branches: [codex/release-06f0f92-linux]
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.23.0
+      - name: Verify source and build sanitized release
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 06f0f922d465662ae8cebbe1d702b4240584b792
+          test "$(git diff --name-only HEAD^ HEAD)" = .github/workflows/release-06f0f92-linux.yml
+          mkdir "$RUNNER_TEMP/delivery" "$RUNNER_TEMP/source"
+          node scripts/package-linux.mjs --out "$RUNNER_TEMP/delivery/source.tar.gz"
+          python3 -B deploy/linux/archive-check.py verified-release "$RUNNER_TEMP/delivery/source.tar.gz"
+          tar -xzf "$RUNNER_TEMP/delivery/source.tar.gz" -C "$RUNNER_TEMP/source"
+          cd "$RUNNER_TEMP/source"
+          npm ci --include=dev --include=optional --no-audit --no-fund
+          node -e 'require("sharp"); require("postgres"); require("next/package.json")'
+          npm run build:release
+          test -f .next-release/standalone/server.js
+          mkdir -p .next-release/standalone/.next-release/static
+          cp -a .next-release/static/. .next-release/standalone/.next-release/static/
+          cp -a public .next-release/standalone/public
+          test -z "$(find .next-release/standalone \( -name '.env*' -o -name 'client_secret*.json' -o -name 'seed.ts' -o -name 'fixture-*.ts' -o -type l \) -print -quit)"
+          tar --hard-dereference -czf "$RUNNER_TEMP/delivery/runtime.tar.gz" -C .next-release standalone
+          cd "$RUNNER_TEMP/delivery"
+          printf '%s\n' 06f0f922d465662ae8cebbe1d702b4240584b792 > SOURCE-COMMIT
+          sha256sum SOURCE-COMMIT source.tar.gz runtime.tar.gz > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: novomec-06f0f92-linux
+          path: ${{ runner.temp }}/delivery/
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
