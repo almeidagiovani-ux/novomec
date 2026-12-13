@@ -71,3 +71,40 @@
 @media (max-width: 820px) { .filter { grid-template-columns: repeat(2, minmax(0, 1fr)); } .grid, .formLayout { grid-template-columns: 1fr; } }
 @media (max-width: 520px) { .filter, .formGrid { grid-template-columns: 1fr; } .wide { grid-column: auto; } .filter button, .submit { width: 100%; } .cardFooter { align-items: flex-start; flex-direction: column; } }
 @media (prefers-reduced-motion: reduce) { .primary, .secondary, .submit, .close, .cancelAction { transition: none; } }
+
+/* Recorte C: detalhe da vaga (docs/RENOVACAO_C.md) */
+.detailsPage { max-width: 52rem; }
+.detailCard { border: 1px solid var(--color-border-decorative); border-radius: var(--radius-card); padding: clamp(1.1rem, 3vw, 2rem); background: var(--color-surface-default); }
+.detailCard h1 { margin: .75rem 0 .35rem; color: var(--color-brand-ink); font-size: clamp(1.6rem, 4vw, 2.4rem); line-height: 1.1; }
+.detailFacts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin-block: 1.25rem; }
+.detailFacts > div { display: grid; gap: .2rem; border-radius: var(--radius-input); padding: .75rem .9rem; background: var(--color-surface-subtle); }
+.detailFacts span { color: var(--color-text-secondary); font-size: .8rem; }
+.detailFacts strong { color: var(--color-text-primary); }
+.detailFacts small { color: var(--color-text-secondary); }
+.detailDescription h2 { margin: 0 0 .4rem; color: var(--color-brand-ink); font-size: 1.1rem; }
+.detailDescription p { margin: 0; line-height: 1.6; white-space: pre-line; }
+.detailNextStep { display: grid; justify-items: start; gap: .75rem; margin-top: 1.5rem; border-top: 1px solid var(--color-border-decorative); padding-top: 1.25rem; }
+.detailNextStep p { margin: 0; }
+.registered { display: grid; gap: .2rem; }
+.registered strong { color: var(--color-status-success); font-size: 1.05rem; }
+.demoNotice { width: fit-content; border-radius: var(--radius-chip); padding: .35rem .75rem; background: var(--color-surface-subtle); color: var(--color-text-secondary); font-size: .85rem; font-weight: 700; }
+@media (max-width: 520px) { .detailFacts { grid-template-columns: 1fr; } .detailNextStep :is(a, button) { width: 100%; } .detailNextStep form { width: 100%; } }
+.stateTag { border-radius: var(--radius-chip); padding: .25rem .65rem; background: var(--color-surface-subtle); color: var(--color-text-secondary); font-size: .8rem; font-weight: 720; }
+.stateTag[data-tone="action"] { background: var(--color-action-primary); color: var(--color-on-action); }
+.stateTag[data-tone="waiting"] { border: 1px solid var(--amber-300); background: #fff5de; color: var(--color-accent-text); }
+.stateTag[data-tone="success"] { border: 1px solid var(--green-500); background: var(--color-surface-subtle); color: var(--green-700); }
+.groupTitle { display: flex; align-items: baseline; gap: .5rem; margin: 2rem 0 .75rem; color: var(--color-brand-ink); font-size: 1.15rem; }
+.groupTitle span { color: var(--color-text-secondary); font-size: .9rem; font-weight: 600; }
+.nextStep { margin: .75rem 0 0; border-left: 3px solid var(--color-accent-warm); padding: .5rem .75rem; background: var(--color-surface-subtle); color: var(--color-text-primary); font-weight: 650; }
+.formGroup { display: grid; gap: .9rem; margin: 0; border: 1px solid var(--color-border-decorative); border-radius: var(--radius-card); padding: 1rem 1.1rem 1.2rem; }
+.formGroup legend { display: inline-flex; align-items: center; gap: .5rem; padding-inline: .35rem; color: var(--color-brand-ink); font-family: var(--font-heading), Sora, sans-serif; font-weight: 700; }
+.formGroup legend span { display: inline-grid; width: 1.6rem; height: 1.6rem; place-items: center; border-radius: var(--radius-chip); background: var(--color-action-primary); color: var(--color-on-action); font-size: .85rem; }
+.groupHint { margin: -.25rem 0 0; color: var(--color-text-secondary); font-size: .85rem; }
+.review { border-radius: var(--radius-input); padding: 1rem; background: var(--color-surface-subtle); }
+.review h3 { margin: 0 0 .6rem; color: var(--color-brand-ink); font-size: 1rem; }
+.review dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem 1rem; margin: 0; }
+.review dl div { display: grid; gap: .1rem; }
+.review dt { color: var(--color-text-secondary); font-size: .78rem; }
+.review dd { margin: 0; font-weight: 650; overflow-wrap: anywhere; }
+.review p { margin: .75rem 0 0; color: var(--color-text-secondary); font-size: .85rem; }
+@media (max-width: 520px) { .review dl { grid-template-columns: 1fr; } }

@@ -68,7 +68,8 @@ export default async function VacancyCandidatesPage({
             {canSelect ? <form action={selectCandidateAction}>
               <input type="hidden" name="vacancyId" value={vacancy.id} />
               <input type="hidden" name="interestId" value={candidate.interestId} />
-              <button className={styles.primary} type="submit">Selecionar e enviar para aceite</button>
+              <button className={styles.primary} type="submit" aria-describedby={`select-${candidate.interestId}`}>Selecionar profissional</button>
+              <p className={styles.mutedNote} id={`select-${candidate.interestId}`}>A seleção encerra a vaga e envia o combinado para {candidate.displayName || "esta pessoa"} aceitar.</p>
             </form> : <span className={styles.payment}>Seleção indisponível</span>}
             {candidate.conversationId ? <Link className={styles.secondary} href={`/conversas/${candidate.conversationId}`}>Ver conversa · {candidate.conversationStatus === "solicitada" ? "Pendente" : candidate.conversationStatus === "aceita" ? "Aceita" : candidate.conversationStatus === "recusada" ? "Recusada" : "Encerrada"}</Link> : <form action={requestConversationAction}>
               <input type="hidden" name="interestId" value={candidate.interestId} />
