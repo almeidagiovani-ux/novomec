@@ -6,7 +6,7 @@ import { database } from "@/db/client";
 import { commitmentEvents, commitments, shiftReportContests, shiftReports } from "@/db/schema";
 import { saoPauloDate } from "@/domain/app-shell";
 import {
-  TRUST_FORMULA_VERSION, canAnswerPendingPayment, canContest, contestDeadline, getWorkEnd, hirerOutcome, isLateCancellation,
+  TRUST_FORMULA_VERSION, canAnswerPendingPayment, canContest, contestAnchor, contestDeadline, getWorkEnd, hirerOutcome, isLateCancellation,
   raterWeight, rankingScore, reportPhase, reportStatusView, reportWindow, revealedAt, validateHirerReport, validateWorkerReport,
   workerOutcome, type HirerCounts, type ReportSide, type TrustEvidence, type WorkerCounts,
 } from "@/domain/trust";
@@ -66,6 +66,8 @@ export async function getReportContext(userId: string, commitmentId: string, now
   const contestOnMine = mine ? contests.find((item) => item.reportId === mine.id) ?? null : null;
   const revealed = Boolean(info?.revealed);
   const today = saoPauloDate(now);
+  // A janela de contestação recomeça quando um "Não pagou" respondido depois fica visível.
+  const contestFrom = info && aboutMe ? contestAnchor(info.revealedAt, aboutMe) : info?.revealedAt ?? null;
   return {
     commitment: {
       id: commitment.id, status: commitment.status, functionName: commitment.functionName, functionSlug: commitment.functionSlug,
@@ -89,9 +91,9 @@ export async function getReportContext(userId: string, commitmentId: string, now
     contestOnMine: contestOnMine ? { status: contestOnMine.status, createdAt: contestOnMine.createdAt } : null,
     canContest: Boolean(revealed && aboutMe && !aboutMe.invalidatedAt && info && canContest({
       report: { side: aboutMe.side, attendance: aboutMe.attendance, payment: aboutMe.payment, subjectUserId: aboutMe.subjectUserId },
-      userId, revealed: info.revealedAt, now, alreadyContested: Boolean(contestAboutMe),
+      userId, revealed: contestFrom ?? info.revealedAt, now, alreadyContested: Boolean(contestAboutMe),
     })),
-    contestDeadline: info ? contestDeadline(info.revealedAt) : null,
+    contestDeadline: contestFrom ? contestDeadline(contestFrom) : null,
     canAnswerPayment: Boolean(mine && canAnswerPendingPayment(mine, today)),
     status: reportStatusView({ phase, mineSubmitted: Boolean(mine), revealed, contestOpen: contests.some((item) => item.status === "aberta") }),
   };
